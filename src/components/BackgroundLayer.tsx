@@ -12,7 +12,6 @@ export function BackgroundLayer() {
   const fallback = useMediaUrl(background.fallbackUrl)
   const videoRef = useRef<HTMLVideoElement>(null)
   const [videoFailed, setVideoFailed] = useState(false)
-  const [videoLoaded, setVideoLoaded] = useState(false)
 
   const baseColor = background.color === 'auto' ? 'var(--c-bg)' : background.color
   const tint = background.overlayTint === 'dark' ? '#0b0b09' : '#f6f1e6'
@@ -26,40 +25,21 @@ export function BackgroundLayer() {
   const isVideo = background.type === 'video'
   const hasVideoSource = Boolean(media.src)
 
-  const shouldShowFallback = isVideo && (videoFailed || !hasVideoSource)
+  const shouldShowFallback = isVideo && videoFailed
 
   useEffect(() => {
     const video = videoRef.current
     if (!video || !isVideo || !hasVideoSource) return
 
-    const tryPlay = () => {
-      video.play().catch(() => setVideoFailed(true))
-    }
-
-    const onInteraction = () => {
-      tryPlay()
-      window.removeEventListener('touchstart', onInteraction)
-      window.removeEventListener('click', onInteraction)
-      window.removeEventListener('keydown', onInteraction)
-    }
-
     video.addEventListener('loadeddata', () => {
-      setVideoLoaded(true)
+      video.play().catch(() => setVideoFailed(true))
     })
 
     video.addEventListener('error', () => {
       setVideoFailed(true)
     })
 
-    window.addEventListener('touchstart', onInteraction, { once: true })
-    window.addEventListener('click', onInteraction, { once: true })
-    window.addEventListener('keydown', onInteraction, { once: true })
-
-    return () => {
-      window.removeEventListener('touchstart', onInteraction)
-      window.removeEventListener('click', onInteraction)
-      window.removeEventListener('keydown', onInteraction)
-    }
+    video.play().catch(() => setVideoFailed(true))
   }, [isVideo, hasVideoSource])
 
   return (
@@ -68,7 +48,7 @@ export function BackgroundLayer() {
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
       style={{ backgroundColor: baseColor }}
     >
-      {(shouldShowFallback || (!videoLoaded && isVideo && hasVideoSource)) && fallback.src && (
+      {(shouldShowFallback || videoFailed) && fallback.src && (
         <img
           src={fallback.src}
           alt=""

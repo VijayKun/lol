@@ -1,5 +1,5 @@
 ﻿import { useState, type FormEvent } from 'react'
-import { ArrowLeft, ArrowUpRight, Inbox, Lock, Menu, Music2, Palette, Power, Upload, User } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Check, Inbox, Menu, Music2, Palette, Settings, Upload, User } from 'lucide-react'
 import { ProfileTab } from './admin/ProfileTab'
 import { AppearanceTab } from './admin/AppearanceTab'
 import { MusicTab } from './admin/MusicTab'
@@ -20,7 +20,7 @@ const TABS = [
   { key: 'socials', label: 'links', icon: ArrowUpRight },
   { key: 'stories', label: 'stories', icon: Upload },
   { key: 'inbox', label: 'inbox', icon: Inbox },
-  { key: 'settings', label: 'settings', icon: Lock },
+  { key: 'settings', label: 'settings', icon: Settings },
 ] as const
 
 function AuthGate({ onUnlock }: { onUnlock: () => void }) {
@@ -44,7 +44,7 @@ function AuthGate({ onUnlock }: { onUnlock: () => void }) {
         className="studio-card w-full max-w-[430px] animate-rise rounded-[16px] sm:rounded-[30px] p-5 sm:p-7"
       >
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] text-[var(--studio-ink)]">
-          <Lock className="h-6 w-6" strokeWidth={1.7} />
+          <Check className="h-6 w-6" strokeWidth={1.7} />
         </div>
         <p className="studio-display mt-5 text-center text-[38px] leading-[0.9] text-[var(--studio-ink)] sm:text-[48px]">
           dashboard<span className="text-[var(--studio-accent)]">.rogor</span>
@@ -110,7 +110,7 @@ function MobileMenu({ open, onClose, tab, setTab }: {
             className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] text-[var(--studio-ink)]"
             aria-label="Close menu"
           >
-            <Lock className="h-4 w-4" />
+            <Check className="h-4 w-4" />
           </button>
           <nav className="mt-16 px-4 space-y-2">
             {TABS.map((entry) => {
@@ -175,9 +175,9 @@ function Dashboard({ onLock }: { onLock: () => void }) {
             dashboard<span className="text-[var(--studio-accent)]">.rogor</span>
           </span>
 
-          <button type="button" onClick={onLock} aria-label="Lock studio" className="studio-icon-btn px-3 sm:px-4">
-            <Power className="h-4 w-4" />
-            <span className="hidden sm:inline">lock</span>
+          <button type="button" onClick={onLock} aria-label="Save studio" className="studio-icon-btn px-3 sm:px-4">
+            <Check className="h-4 w-4" />
+            <span className="hidden sm:inline">save</span>
           </button>
         </div>
 
