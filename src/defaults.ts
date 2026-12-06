@@ -106,7 +106,7 @@ export const defaultData: SiteData = {
     elsewhere: true,
   },
 settings: {
-    theme: 'light',
+    theme: 'dark',
   },
 }
 
