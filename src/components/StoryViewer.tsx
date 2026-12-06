@@ -160,7 +160,7 @@ export function StoryViewer({ stories, initialIndex, ownerName, ownerAvatar, onC
               key={`${current.id}-${token}`}
               src={media.src}
               alt={current.title}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-contain max-w-full max-h-full"
               draggable={false}
             />
           )}
