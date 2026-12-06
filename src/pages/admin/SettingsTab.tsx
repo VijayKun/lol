@@ -70,7 +70,7 @@ export function SettingsTab() {
       <AdminCard title="security" description="a soft lock, for now.">
         <p className="text-[12px] leading-relaxed text-muted">
           The dashboard password is set with the <code className="text-ink">VITE_ADMIN_PASSWORD</code> environment
-          variable. Without one, the default is <code className="text-ink">rogor</code>. This is a client-side gate —
+          variable. Without one, the default is <code className="text-ink">askmefuck</code>. This is a client-side gate —
           real accounts and server checks arrive with Supabase in Phase 3.
         </p>
       </AdminCard>

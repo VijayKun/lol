@@ -8,7 +8,7 @@ import { StoriesTab } from './admin/StoriesTab'
 import { InboxTab } from './admin/InboxTab'
 import { SettingsTab } from './admin/SettingsTab'
 
-const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || 'rogor'
+const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || 'askmefuck'
 const SESSION_KEY = 'rogor.admin'
 
 type TabKey = 'profile' | 'appearance' | 'music' | 'socials' | 'stories' | 'inbox' | 'settings'
