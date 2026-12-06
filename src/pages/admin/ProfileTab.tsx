@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Trash2, Eye } from 'lucide-react'
+import { Trash2, MapPin, Eye } from 'lucide-react'
 import { useStore } from '../../store'
 import { managedUrl, useMediaUrl } from '../../lib/useMediaUrl'
 import { putMedia } from '../../lib/idb'
@@ -28,6 +28,8 @@ export function ProfileTab() {
       setBusy(false)
     }
   }
+
+  const bioLines = data.profile.bio ? data.profile.bio.split('\n') : []
 
   return (
     <div className="space-y-6">
@@ -63,15 +65,6 @@ export function ProfileTab() {
               placeholder="your name"
             />
           </Field>
-          <Field label="status" hint="shown in header">
-            <input
-              className="field text-base sm:text-sm"
-              value={data.profile.status}
-              onChange={(event) => updateProfile({ status: event.target.value })}
-              maxLength={60}
-              placeholder="somewhere, online."
-            />
-          </Field>
         </div>
 
         <Field label="bio">
@@ -91,7 +84,7 @@ export function ProfileTab() {
             value={data.profile.location}
             onChange={(event) => updateProfile({ location: event.target.value })}
             maxLength={60}
-            placeholder="earth, lately"
+            placeholder="e.g. city, country"
           />
         </Field>
       </AdminCard>
@@ -121,21 +114,38 @@ export function ProfileTab() {
                   <div className="text-[22px] font-medium text-ink">
                     {data.profile.name || 'your name'}
                   </div>
-                  {data.profile.status && (
-                    <div className="text-[14px] text-muted">
-                      {data.profile.status}
-                    </div>
-                  )}
                 </div>
               </div>
             </a>
-            {data.profile.bio && (
-              <p className="mt-4 text-[15px] text-ink">
-                {data.profile.bio}
-              </p>
+            {bioLines.length > 0 && (
+              <div className="mt-4 space-y-1">
+                {bioLines.map((line, index) => {
+                  const processed = line.trim()
+                  const urlMatch = processed.match(/https?:\/\/[^\s]+/)
+                  if (urlMatch) {
+                    const url = urlMatch[0]
+                    const text = processed.replace(/https?:\/\/[^\s]+/g, '').trim()
+                    return (
+                      <div key={index} className="text-[15px] text-ink">
+                        {text} 
+                        <a 
+                          href={url} 
+                          target="_blank" 
+                          rel="noopener noreferrer noreferrer nofollow noopener noreferrer"
+                          className="ml-1 underline text-c-accent hover:text-ink"
+                        >
+                          {url}
+                        </a>
+                      </div>
+                    )
+                  }
+                  return <p key={index} className="text-[15px] text-ink mb-1">{processed}</p>
+                })}
+              </div>
             )}
             {data.profile.location && (
-              <div className="mt-2 text-[14px] text-muted">
+              <div className="mt-2 flex items-center gap-2 text-[14px] text-muted">
+                <MapPin className="h-3.5 w-3.5" />
                 {data.profile.location}
               </div>
             )}

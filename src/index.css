@@ -684,3 +684,16 @@
     scroll-behavior: auto !important;
   }
 }
+
+.bio-link {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.bio-link:hover {
+  color: var(--c-ink);
+  opacity: 0.85;
+}

@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, X } from 'lucide-react'
+import { Check, X, MapPin } from 'lucide-react'
 import { useStore } from '../store'
 import { useMediaUrl } from '../lib/useMediaUrl'
+
+function processBio(bio: string): string {
+  const urlRegex = /(https?:\/\/[^\s]+)/g
+  let processed = bio.replace(urlRegex, (url) => {
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer noreferrer nofollow noopener noreferrer" className="bio-link">${url}</a>`
+  })
+  return processed
+}
 
 export function ProfileSection() {
   const { data } = useStore()
@@ -30,6 +38,8 @@ export function ProfileSection() {
       window.removeEventListener('keydown', onKey)
     }
   }, [photoOpen])
+
+  const bioLines = data.profile.bio ? data.profile.bio.split('\n') : []
 
   return (
     <>
@@ -67,15 +77,25 @@ export function ProfileSection() {
           {data.profile.name}
         </h1>
 
-        {data.profile.bio && (
-          <p className="mt-4 max-w-[34ch] text-[17px] leading-relaxed text-muted sm:text-[18px]">
-            {data.profile.bio}
-          </p>
+        {bioLines.length > 0 && (
+          <div className="mt-4 max-w-[34ch] text-center">
+            {bioLines.map((line, index) => {
+              const processed = processBio(line.trim())
+              const isLink = processed.includes('<a href=')
+              return (
+                <p 
+                  key={index}
+                  className="mb-2 text-[17px] leading-relaxed text-muted sm:text-[18px]"
+                  dangerouslySetInnerHTML={{ __html: isLink ? processed : line }}
+                />
+              )
+            })}
+          </div>
         )}
 
         {data.profile.location && (
-          <p className="mt-5 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.2em] text-muted/90">
-            <span className="h-1.5 w-1.5 rounded-full bg-blush" />
+          <p className="mt-5 flex items-center gap-2 text-[12px] uppercase tracking-[0.2em] text-muted/90">
+            <MapPin className="h-3.5 w-3.5" />
             {data.profile.location}
           </p>
         )}
@@ -96,8 +116,8 @@ export function ProfileSection() {
               autoFocus
               className="absolute right-[calc(0.75rem_+_env(safe-area-inset-right))] top-[calc(0.75rem_+_env(safe-area-inset-top))] z-20 grid h-11 w-11 place-items-center rounded-full bg-ink/10 text-ink/80 backdrop-blur transition hover:bg-ink/20 hover:text-ink active:scale-95"
             >
-            <X className="h-6 w-6" />
-          </button>
+              <X className="h-6 w-6" />
+            </button>
           <img
             src={avatar.src}
             alt={`${data.profile.name} profile photo`}
