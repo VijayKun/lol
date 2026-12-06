@@ -6,7 +6,7 @@ import { socialTile } from '../../lib/socialTile'
 import { BrandIcon } from '../../components/BrandIcon'
 import { AdminCard } from './fields'
 
-const ICONS: SocialIcon[] = ['instagram', 'x', 'telegram', 'mail', 'github', 'tiktok', 'youtube', 'link']
+const ICONS: SocialIcon[] = ['instagram', 'x', 'threads', 'pinterest', 'github', 'tiktok', 'youtube', 'link']
 
 export function SocialsTab() {
   const { data, addSocial, updateSocial, removeSocial, moveSocial } = useStore()

@@ -31,11 +31,11 @@ export const defaultData: SiteData = {
     artworkUrl: '/sample/album.svg',
     audioUrl: '/audio/carmichael-gone.mp3',
   },
-  socials: [
-    { id: 'social-instagram', label: 'Instagram', url: 'https://instagram.com/rogor', icon: 'instagram' },
-    { id: 'social-x', label: 'X', url: 'https://x.com/rogor', icon: 'x' },
-    { id: 'social-telegram', label: 'Telegram', url: 'https://t.me/rogor', icon: 'telegram' },
-    { id: 'social-email', label: 'Email', url: 'mailto:hello@rogor.fun', icon: 'mail' },
+socials: [
+    { id: 'social-instagram', label: 'Instagram', url: 'https://www.instagram.com/0ojon', icon: 'instagram' },
+    { id: 'social-x', label: 'X', url: 'https://x.com/V1jayy', icon: 'x' },
+    { id: 'social-threads', label: 'Threads', url: 'https://www.threads.com/@V1jayys', icon: 'threads' },
+    { id: 'social-pinterest', label: 'Pinterest', url: 'https://www.pinterest.com/0ojon', icon: 'pinterest' },
   ],
   stories: [
     {

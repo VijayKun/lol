@@ -1,5 +1,5 @@
 ﻿import { useId } from 'react'
-import { Link as LinkIcon, Mail } from 'lucide-react'
+import { Link as LinkIcon } from 'lucide-react'
 import type { SocialIcon } from '../types'
 
 interface BrandIconProps {
@@ -9,13 +9,12 @@ interface BrandIconProps {
 }
 
 export function BrandIcon({ icon, className = 'h-5 w-5', mono = false }: BrandIconProps) {
-  const gradientId = `rogor-ig-${useId().replace(/:/g, '')}`
+  const gradientId = `rogor-${icon}-${useId().replace(/:/g, '')}`
+  const stroke = mono ? 'currentColor' : `url(#${gradientId})`
 
-  if (icon === 'mail') return <Mail className={className} strokeWidth={1.6} aria-hidden="true" />
   if (icon === 'link') return <LinkIcon className={className} strokeWidth={1.6} aria-hidden="true" />
 
   if (icon === 'instagram') {
-    const stroke = mono ? 'currentColor' : `url(#${gradientId})`
     return (
       <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
         <defs>
@@ -40,10 +39,33 @@ export function BrandIcon({ icon, className = 'h-5 w-5', mono = false }: BrandIc
     )
   }
 
-  if (icon === 'telegram') {
+  if (icon === 'threads' || icon === 'pinterest') {
+    if (icon === 'threads') {
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id={gradientId} x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#f7b23b" />
+              <stop offset="0.45" stopColor="#e0477e" />
+              <stop offset="1" stopColor="#8a3ab9" />
+            </linearGradient>
+          </defs>
+          <circle cx="12" cy="12" r="10" stroke={stroke} strokeWidth="1.7" />
+          <path d="M7 10.5c0-1.1.9-2 2-2h3v3H9v4h4V9h3V7H9c-1.1 0-2 .9-2 2v4.5H7v-7Z" stroke={stroke} strokeWidth="1.7" />
+        </svg>
+      )
+    }
+
     return (
-      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
-        <path d="M21.94 4.3 18.7 19.54c-.24 1.07-.87 1.33-1.76.83l-4.87-3.59-2.35 2.26c-.26.26-.48.48-.99.48l.35-4.95 9.02-8.15c.39-.35-.08-.54-.6-.2L6.13 13.1 1.35 11.6c-1.04-.32-1.06-1.04.22-1.54L20.2 3.16c.87-.31 1.63.2 1.74 1.14Z" />
+      <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id={gradientId} x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#cb4c3f" />
+            <stop offset="0.45" stopColor="#e60023" />
+            <stop offset="1" stopColor="#f7b23b" />
+          </linearGradient>
+        </defs>
+        <path d="M21 4H3v16h18V4Z" stroke={stroke} strokeWidth="1.7" />
       </svg>
     )
   }
@@ -73,4 +95,42 @@ export function BrandIcon({ icon, className = 'h-5 w-5', mono = false }: BrandIc
   }
 
   return <LinkIcon className={className} strokeWidth={1.6} aria-hidden="true" />
+}
+
+export function SocialTile({ icon }: { icon: SocialIcon }) {
+  if (icon === 'threads' || icon === 'pinterest') {
+    const gradientId = `social-${icon}-${useId().replace(/:/g, '')}`
+    const stroke = `url(#${gradientId})`
+
+    if (icon === 'threads') {
+      return (
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id={gradientId} x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#f7b23b" />
+              <stop offset="0.45" stopColor="#e0477e" />
+              <stop offset="1" stopColor="#8a3ab9" />
+            </linearGradient>
+          </defs>
+          <circle cx="12" cy="12" r="10" stroke={stroke} strokeWidth="1.7" />
+          <path d="M7 10.5c0-1.1.9-2 2-2h3v3H9v4h4V9h3V7H9c-1.1 0-2 .9-2 2v4.5H7v-7Z" stroke={stroke} strokeWidth="1.7" />
+        </svg>
+      )
+    }
+
+    return (
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id={gradientId} x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#cb4c3f" />
+            <stop offset="0.45" stopColor="#e60023" />
+            <stop offset="1" stopColor="#f7b23b" />
+          </linearGradient>
+        </defs>
+        <path d="M21 4H3v16h18V4Z" stroke={stroke} strokeWidth="1.7" />
+      </svg>
+    )
+  }
+
+  return null
 }
