@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Admin } from './pages/Admin'
 import { Home } from './pages/Home'
+import { setHasInteracted } from './components/AmbientAudio'
 
 type Route = 'home' | 'admin'
 
@@ -12,7 +13,9 @@ function readRoute(): Route {
 }
 
 export default function App() {
-  const [route, setRoute] = useState<Route>(readRoute)
+  const [route, setRoute] = useState<Route>(readRoute())
+  const [showOverlay, setShowOverlay] = useState(true)
+  const [ready, setReady] = useState(false)
 
   useEffect(() => {
     const sync = () => setRoute(readRoute())
@@ -24,5 +27,42 @@ export default function App() {
     }
   }, [])
 
-  return route === 'admin' ? <Admin /> : <Home />
+  const handleInteraction = () => {
+    setHasInteracted(true)
+    setShowOverlay(false)
+    setTimeout(() => setReady(true), 300)
+  }
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowOverlay(false)
+      setTimeout(() => setReady(true), 300)
+    }, 3000)
+    return () => clearTimeout(timer)
+  }, [])
+
+  const children = route === 'admin' ? <Admin /> : <Home />
+
+  return (
+    <>
+      {showOverlay && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center cursor-pointer"
+          onClick={handleInteraction}
+          onTouchStart={handleInteraction}
+          role="button"
+          tabIndex={0}
+          aria-label="Click to continue"
+        >
+          <div className="text-center">
+            <div className="mb-4 text-3xl font-bold text-white">rogor.fun</div>
+            <div className="text-gray-400">click to continue</div>
+          </div>
+        </div>
+      )}
+      <div style={{ opacity: ready ? 1 : 0, transition: 'opacity 0.5s ease' }}>
+        {children}
+      </div>
+    </>
+  )
 }

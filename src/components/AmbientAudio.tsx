@@ -3,6 +3,12 @@ import { Volume2, VolumeX } from 'lucide-react'
 import { useStore } from '../store'
 import { useMediaUrl } from '../lib/useMediaUrl'
 
+let hasInteracted = false
+
+export function setHasInteracted(value: boolean) {
+  hasInteracted = value
+}
+
 export function AmbientAudio() {
   const { data } = useStore()
   const audio = useMediaUrl(data.track.audioUrl)
@@ -27,14 +33,18 @@ export function AmbientAudio() {
       document.removeEventListener('keydown', onInteraction, true)
     }
 
-    document.addEventListener('touchstart', onInteraction, true)
-    document.addEventListener('click', onInteraction, true)
-    document.addEventListener('keydown', onInteraction, true)
-
     const isDesktop = window.matchMedia('(pointer: fine)').matches
+    
     if (isDesktop && window.innerWidth >= 640) {
       tryPlay()
       setPlaying(true)
+    } else if (hasInteracted) {
+      tryPlay()
+      setPlaying(true)
+    } else {
+      document.addEventListener('touchstart', onInteraction, true)
+      document.addEventListener('click', onInteraction, true)
+      document.addEventListener('keydown', onInteraction, true)
     }
 
     return () => {
@@ -67,7 +77,7 @@ export function AmbientAudio() {
         ref={ref}
         src={audio.src}
         loop
-        muted={true}
+        muted={false}
         playsInline
         preload="auto"
         onPlay={() => setPlaying(true)}
