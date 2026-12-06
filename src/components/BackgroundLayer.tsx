@@ -35,20 +35,28 @@ export function BackgroundLayer() {
       video.play().catch(() => setVideoFailed(true))
     }
 
-    tryPlay()
+    const onCanPlay = () => {
+      tryPlay()
+    }
 
     const onInteraction = () => {
       tryPlay()
       window.removeEventListener('touchstart', onInteraction)
       window.removeEventListener('click', onInteraction)
+      window.removeEventListener('keydown', onInteraction)
     }
 
+    video.addEventListener('canplaythrough', onCanPlay)
+    
     window.addEventListener('touchstart', onInteraction, { once: true })
     window.addEventListener('click', onInteraction, { once: true })
+    window.addEventListener('keydown', onInteraction, { once: true })
 
     return () => {
+      video.removeEventListener('canplaythrough', onCanPlay)
       window.removeEventListener('touchstart', onInteraction)
       window.removeEventListener('click', onInteraction)
+      window.removeEventListener('keydown', onInteraction)
     }
   }, [isVideo, hasVideoSource])
 
