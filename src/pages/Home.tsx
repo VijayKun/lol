@@ -1,5 +1,4 @@
-import { BackgroundLayer } from '../components/BackgroundLayer'
-import { FloatingSocials } from '../components/FloatingSocials'
+﻿import { BackgroundLayer } from '../components/BackgroundLayer'
 import { Header } from '../components/Header'
 import { InteractionSection } from '../components/InteractionSection'
 import { ProfileSection } from '../components/ProfileSection'
@@ -17,7 +16,7 @@ export function Home() {
       <BackgroundLayer />
 
       <div className="relative px-0 pb-[calc(7.5rem_+_env(safe-area-inset-bottom))] pt-[calc(0.75rem_+_env(safe-area-inset-top))] sm:px-6 sm:pb-10 sm:pt-12">
-        <article className="glass-panel mx-auto min-h-svh w-full max-w-[680px] px-5 py-6 sm:min-h-0 sm:rounded-[32px] sm:px-12 sm:py-14">
+        <article className="profile-panel mx-auto min-h-svh w-full max-w-[680px] px-5 py-6 sm:min-h-0 sm:rounded-[32px] sm:px-12 sm:py-14">
           <Header />
 
           <div className="mt-8 sm:mt-11">
@@ -35,8 +34,6 @@ export function Home() {
         </article>
       </div>
 
-      <FloatingSocials />
-
       {data.background.grain && (
         <div
           aria-hidden="true"
@@ -47,3 +44,4 @@ export function Home() {
     </div>
   )
 }
+

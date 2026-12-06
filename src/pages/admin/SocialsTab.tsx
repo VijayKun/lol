@@ -15,8 +15,8 @@ export function SocialsTab() {
     <AdminCard
       title="social links"
       description="these appear as floating icons — right side on desktop, a soft bar on mobile."
-      action={
-        <button type="button" onClick={addSocial} className="btn-ghost w-full sm:w-auto">
+action={
+        <button type="button" onClick={addSocial} className="btn-ghost w-full sm:w-auto min-h-[44px] text-[14px] sm:text-[13px]">
           <Plus className="h-4 w-4" />
           add
         </button>
@@ -26,12 +26,12 @@ export function SocialsTab() {
         <p className="py-4 text-center text-[14px] text-muted">no links yet. add one above.</p>
       )}
 
-      {data.socials.map((social, index) => (
-        <div key={social.id} className="rounded-[18px] border border-line bg-bg p-3.5 sm:p-4">
-          <div className="flex items-center gap-2.5">
+{data.socials.map((social, index) => (
+        <div key={social.id} className="rounded-[18px] border border-line bg-bg p-3 sm:p-4">
+          <div className="flex items-center gap-2">
             <span
               className={cn(
-                'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/30 bg-gradient-to-br text-white',
+                'grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/30 bg-gradient-to-br text-bg',
                 socialTile(social.icon),
               )}
             >
@@ -39,7 +39,7 @@ export function SocialsTab() {
             </span>
 
             <input
-              className="field min-w-0 flex-1"
+              className="field min-w-0 flex-1 text-base sm:text-sm"
               value={social.label}
               onChange={(event) => updateSocial(social.id, { label: event.target.value })}
               placeholder="Label"
@@ -47,7 +47,7 @@ export function SocialsTab() {
               aria-label="Label"
             />
 
-            <div className="flex shrink-0 items-center gap-0.5">
+            <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
                 onClick={() => moveSocial(social.id, -1)}
@@ -79,7 +79,7 @@ export function SocialsTab() {
 
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             <select
-              className="field appearance-none"
+              className="field appearance-none text-base sm:text-sm"
               value={social.icon}
               onChange={(event) => updateSocial(social.id, { icon: event.target.value as SocialIcon })}
               aria-label="Icon"
@@ -91,7 +91,7 @@ export function SocialsTab() {
               ))}
             </select>
             <input
-              className="field w-full"
+              className="field w-full text-base sm:text-sm"
               value={social.url}
               onChange={(event) => updateSocial(social.id, { url: event.target.value })}
               placeholder="https://example.com/you"

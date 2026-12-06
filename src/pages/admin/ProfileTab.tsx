@@ -28,19 +28,19 @@ export function ProfileTab() {
     }
   }
 
-  return (
+return (
     <AdminCard title="profile" description="the quiet introduction at the top of the page.">
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border border-line bg-surface-2">
           {avatar.src && <img src={avatar.src} alt="" className="h-full w-full object-cover" />}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <UploadButton accept="image/*" label="upload photo" busy={busy} onFile={uploadAvatar} />
+          <UploadButton accept="image/*" label="photo" busy={busy} onFile={uploadAvatar} />
           {data.profile.avatarUrl && (
             <button
               type="button"
               onClick={() => updateProfile({ avatarUrl: '' })}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 py-2 text-[13px] text-muted transition hover:text-ink"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12px] text-muted transition hover:text-ink"
             >
               <Trash2 className="h-4 w-4" />
               remove
@@ -54,7 +54,7 @@ export function ProfileTab() {
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="name">
           <input
-            className="field"
+            className="field text-base sm:text-sm"
             value={data.profile.name}
             onChange={(event) => updateProfile({ name: event.target.value })}
             maxLength={40}
@@ -63,7 +63,7 @@ export function ProfileTab() {
         </Field>
         <Field label="status" hint="optional — shown in the top right.">
           <input
-            className="field"
+            className="field text-base sm:text-sm"
             value={data.profile.status}
             onChange={(event) => updateProfile({ status: event.target.value })}
             maxLength={60}
@@ -74,7 +74,7 @@ export function ProfileTab() {
 
       <Field label="bio">
         <textarea
-          className="field resize-none"
+          className="field resize-none text-base sm:text-sm"
           rows={3}
           value={data.profile.bio}
           onChange={(event) => updateProfile({ bio: event.target.value })}
@@ -85,7 +85,7 @@ export function ProfileTab() {
 
       <Field label="location">
         <input
-          className="field"
+          className="field text-base sm:text-sm"
           value={data.profile.location}
           onChange={(event) => updateProfile({ location: event.target.value })}
           maxLength={60}

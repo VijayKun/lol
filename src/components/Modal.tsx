@@ -32,7 +32,7 @@ export function Modal({ open, onClose, title, subtitle, children }: ModalProps) 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6">
       <div
-        className="absolute inset-0 animate-fade-in bg-black/40 backdrop-blur-md"
+        className="absolute inset-0 animate-fade-in bg-ink/40 backdrop-blur-md"
         onClick={onClose}
         aria-hidden="true"
       />

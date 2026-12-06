@@ -1,6 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store'
 import { useMediaUrl } from '../lib/useMediaUrl'
+
+const DEFAULT_MOBILE_VIDEO = '/dtla-night-540.mp4'
+const DEFAULT_DESKTOP_VIDEO = '/dtla-night.mp4'
+
+type NetworkInformation = {
+  saveData?: boolean
+  effectiveType?: string
+}
 
 export function BackgroundLayer() {
   const { data } = useStore()
@@ -9,20 +17,36 @@ export function BackgroundLayer() {
   const fallback = useMediaUrl(background.fallbackUrl)
   const videoRef = useRef<HTMLVideoElement>(null)
   const [videoFailed, setVideoFailed] = useState(false)
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false)
 
   useEffect(() => {
     setVideoFailed(false)
-  }, [background.mediaUrl])
+    setShouldLoadVideo(false)
 
-  useEffect(() => {
-    if (background.type !== 'video') return
-    const video = videoRef.current
-    if (!video) return
-    video.play().catch(() => undefined)
+    if (background.type !== 'video' || !media.src) return
+
+    const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const saveData = connection?.saveData
+    const slowNetwork = /(^|-)2g$/.test(connection?.effectiveType ?? '')
+    if (reducedMotion || saveData || slowNetwork) return
+
+    const timer = window.setTimeout(
+      () => setShouldLoadVideo(true),
+      window.matchMedia('(max-width: 639px)').matches ? 700 : 250,
+    )
+    return () => window.clearTimeout(timer)
   }, [background.type, media.src])
 
   useEffect(() => {
-    if (background.type !== 'video') return
+    if (!shouldLoadVideo || background.type !== 'video') return
+    const video = videoRef.current
+    if (!video) return
+    video.play().catch(() => undefined)
+  }, [background.type, media.src, shouldLoadVideo])
+
+  useEffect(() => {
+    if (!shouldLoadVideo || background.type !== 'video') return
     const retry = () => {
       const video = videoRef.current
       if (video && video.paused) video.play().catch(() => undefined)
@@ -35,7 +59,19 @@ export function BackgroundLayer() {
       window.removeEventListener('touchstart', retry)
       window.removeEventListener('keydown', retry)
     }
-  }, [background.type, media.src])
+  }, [background.type, media.src, shouldLoadVideo])
+
+  useEffect(() => {
+    if (!shouldLoadVideo) return
+    const onVisibility = () => {
+      const video = videoRef.current
+      if (!video) return
+      if (document.hidden) video.pause()
+      else video.play().catch(() => undefined)
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [shouldLoadVideo])
 
   const baseColor = background.color === 'auto' ? 'var(--c-bg)' : background.color
   const tint = background.overlayTint === 'dark' ? '#0b0b09' : '#f6f1e6'
@@ -45,7 +81,9 @@ export function BackgroundLayer() {
     transform: background.blur > 0 ? 'scale(1.06)' : undefined,
   }
 
-  const showVideo = background.type === 'video' && Boolean(media.src) && !videoFailed
+  const isDefaultVideo = media.src === DEFAULT_MOBILE_VIDEO
+  const showVideo =
+    background.type === 'video' && Boolean(media.src) && !videoFailed && shouldLoadVideo
   const showImage = background.type === 'image' && Boolean(media.src)
   const showFallback = background.type === 'video' && Boolean(fallback.src)
 
@@ -62,6 +100,7 @@ export function BackgroundLayer() {
           className="absolute inset-0 h-full w-full object-cover"
           style={mediaStyle}
           decoding="async"
+          fetchPriority="high"
         />
       )}
 
@@ -79,7 +118,7 @@ export function BackgroundLayer() {
         <video
           key={media.src}
           ref={videoRef}
-          src={media.src}
+          src={isDefaultVideo ? undefined : media.src}
           poster={fallback.src || undefined}
           className="absolute inset-0 h-full w-full object-cover"
           style={mediaStyle}
@@ -90,7 +129,14 @@ export function BackgroundLayer() {
           preload="auto"
           disablePictureInPicture
           onError={() => setVideoFailed(true)}
-        />
+        >
+          {isDefaultVideo && (
+            <>
+              <source src={DEFAULT_DESKTOP_VIDEO} media="(min-width: 640px)" type="video/mp4" />
+              <source src={DEFAULT_MOBILE_VIDEO} type="video/mp4" />
+            </>
+          )}
+        </video>
       )}
 
       {showOverlay && (

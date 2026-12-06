@@ -16,10 +16,10 @@ export function AdminCard({
     <section className="studio-card rounded-[24px] p-4 sm:p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div>
-          <h2 className="studio-display text-[30px] leading-[0.95] text-[var(--studio-ink)] sm:text-[36px]">
+          <h2 className="studio-display text-[26px] leading-[0.95] text-[var(--studio-ink)] sm:text-[32px]">
             {title}
           </h2>
-          {description && <p className="mt-2 max-w-[52ch] text-[13.5px] text-[var(--studio-muted)]">{description}</p>}
+          {description && <p className="mt-2 max-w-[48ch] text-[13px] text-[var(--studio-muted)]">{description}</p>}
         </div>
         {action}
       </div>
@@ -55,12 +55,12 @@ export function Toggle({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="flex w-full items-center justify-between gap-4 rounded-[18px] border border-[var(--studio-line)] bg-[var(--studio-panel)] px-4 py-4 text-left transition hover:border-[var(--studio-line-strong)]"
+      className="flex w-full items-center justify-between gap-4 rounded-[18px] border border-[var(--studio-line)] bg-[var(--studio-panel)] px-4 py-3 text-left transition hover:border-[var(--studio-line-strong)] min-h-[44px]"
     >
       <span>
-        <span className="block text-[15px] text-[var(--studio-ink)]">{label}</span>
+        <span className="block text-[14px] text-[var(--studio-ink)] sm:text-[15px]">{label}</span>
         {description && (
-          <span className="mt-1 block text-[12.5px] leading-snug text-[var(--studio-muted)]">{description}</span>
+          <span className="mt-1 block text-[12px] leading-snug text-[var(--studio-muted)]">{description}</span>
         )}
       </span>
       <span
@@ -110,7 +110,7 @@ export function UploadButton({
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={busy}
-        className="btn-ghost disabled:opacity-50"
+        className="btn-ghost disabled:opacity-50 min-h-[44px] px-3 text-[13px] sm:text-[14px]"
       >
         <Upload className="h-4 w-4" />
         {busy ? 'uploading…' : label}

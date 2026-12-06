@@ -28,7 +28,7 @@ function StoryThumb({
       className="group flex w-[82px] shrink-0 snap-start flex-col items-center gap-2.5 active:scale-95 sm:w-[92px]"
       aria-label={`Open story: ${story.title}`}
     >
-      <span className="story-ring block rounded-full p-[2.5px] transition duration-300 group-hover:shadow-[0_12px_30px_-14px_rgba(0,0,0,0.65)]">
+      <span className="story-ring block rounded-full p-[2.5px] transition duration-300 group-hover:shadow-[0_12px_30px_-14px_var(--c-ink)]">
         <span className="block rounded-full bg-bg p-[3.5px]">
           <span className="relative block h-[66px] w-[66px] overflow-hidden rounded-full bg-surface sm:h-[76px] sm:w-[76px]">
             <img

@@ -35,7 +35,8 @@ export function AmbientAudio() {
     }
 
     events.forEach((event) => document.addEventListener(event, onGesture, true))
-    start()
+    const coarsePointer = window.matchMedia('(pointer: coarse)').matches
+    if (!coarsePointer && window.innerWidth >= 640) start()
 
     return () => {
       disposed = true
@@ -68,10 +69,9 @@ export function AmbientAudio() {
       <audio
         ref={ref}
         src={audio.src}
-        autoPlay
         loop
         playsInline
-        preload="auto"
+        preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         className="hidden"

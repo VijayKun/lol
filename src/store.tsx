@@ -22,6 +22,7 @@ const STATUS_MIGRATION_KEY = 'rogor.profile.status-clean.v1'
 const AVATAR_MIGRATION_KEY = 'rogor.avatar.photo.v1'
 const NAME_MIGRATION_KEY = 'rogor.profile.name-vijay.v1'
 const BACKGROUND_MIGRATION_KEY = 'rogor.background.dtla.v1'
+const BACKGROUND_SIZE_MIGRATION_KEY = 'rogor.background.mobile-video.v1'
 
 function mergeData(raw: unknown): SiteData {
   if (!raw || typeof raw !== 'object') return defaultData
@@ -44,8 +45,8 @@ function loadData(): SiteData {
     const raw = localStorage.getItem(STORAGE_KEY)
     const data = raw ? mergeData(JSON.parse(raw)) : structuredClone(defaultData)
 
-    if (localStorage.getItem(THEME_MIGRATION_KEY) !== '1') {
-      data.settings.theme = 'dark'
+if (localStorage.getItem(THEME_MIGRATION_KEY) !== '1') {
+      data.settings.theme = 'light'
       localStorage.setItem(THEME_MIGRATION_KEY, '1')
     }
 
@@ -98,6 +99,19 @@ function loadData(): SiteData {
         }
       }
       localStorage.setItem(BACKGROUND_MIGRATION_KEY, '1')
+    }
+
+    if (localStorage.getItem(BACKGROUND_SIZE_MIGRATION_KEY) !== '1') {
+      if (
+        data.background.type === 'video' &&
+        (data.background.mediaUrl === '/dtla-night.mp4' || data.background.mediaUrl === '/dtla-night-540.mp4')
+      ) {
+        data.background.mediaUrl = defaultData.background.mediaUrl
+        if (!data.background.fallbackUrl) {
+          data.background.fallbackUrl = defaultData.background.fallbackUrl
+        }
+      }
+      localStorage.setItem(BACKGROUND_SIZE_MIGRATION_KEY, '1')
     }
 
     if (localStorage.getItem(AVATAR_MIGRATION_KEY) !== '1') {
@@ -299,4 +313,5 @@ export function useStore(): StoreValue {
   if (!context) throw new Error('useStore must be used inside StoreProvider')
   return context
 }
+
 

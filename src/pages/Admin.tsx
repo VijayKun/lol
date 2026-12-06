@@ -39,17 +39,17 @@ function AuthGate({ onUnlock }: { onUnlock: () => void }) {
 
   return (
     <div className="studio grid min-h-svh place-items-center px-4 py-10">
-      <form
+<form
         onSubmit={submit}
-        className="studio-card w-full max-w-[430px] animate-rise rounded-[30px] p-6 sm:p-9"
+        className="studio-card w-full max-w-[430px] animate-rise rounded-[30px] p-5 sm:p-7"
       >
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] text-[var(--studio-ink)]">
           <Lock className="h-6 w-6" strokeWidth={1.7} />
         </div>
-        <p className="studio-display mt-5 text-center text-[46px] leading-[0.9] text-[var(--studio-ink)] sm:text-[54px]">
+        <p className="studio-display mt-5 text-center text-[38px] leading-[0.9] text-[var(--studio-ink)] sm:text-[48px]">
           studio<span className="text-[var(--studio-accent)]">.rogor</span>
         </p>
-        <p className="mt-3 text-center text-[14px] text-[var(--studio-muted)]">a small door, just for you.</p>
+        <p className="mt-3 text-center text-[13px] text-[var(--studio-muted)]">a small door, just for you.</p>
 
         <input
           type="password"
@@ -61,7 +61,7 @@ function AuthGate({ onUnlock }: { onUnlock: () => void }) {
           placeholder="password"
           autoFocus
           aria-label="Password"
-          className="field mt-6 text-center"
+          className="field mt-5 text-center"
         />
 
         {error && (
@@ -108,7 +108,7 @@ function Dashboard({ onLock }: { onLock: () => void }) {
           </button>
         </div>
 
-        <nav className="mx-auto grid max-w-4xl grid-cols-4 gap-1.5 px-3 pb-3 sm:flex sm:gap-2 sm:overflow-x-auto sm:px-6">
+<nav className="mx-auto grid max-w-4xl grid-cols-2 sm:grid-cols-4 gap-1.5 px-3 pb-3 sm:flex sm:gap-2 sm:overflow-x-auto sm:px-6">
           {TABS.map((entry) => {
             const Icon = entry.icon
             const active = tab === entry.key
@@ -119,7 +119,7 @@ function Dashboard({ onLock }: { onLock: () => void }) {
                 onClick={() => setTab(entry.key)}
                 data-active={active}
                 aria-pressed={active}
-                className="studio-tab flex min-h-[54px] touch-manipulation flex-col items-center justify-center gap-1 rounded-[14px] px-2 py-1.5 text-[10.5px] sm:min-h-11 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:py-2 sm:text-[12.5px]"
+                className="studio-tab flex min-h-[48px] touch-manipulation flex-col items-center justify-center gap-1 rounded-[12px] px-2 py-1.5 text-[11px] sm:min-h-11 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:py-2 sm:text-[12.5px]"
               >
                 <Icon className="h-4 w-4" />
                 {entry.label}

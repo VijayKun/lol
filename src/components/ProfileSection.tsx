@@ -89,13 +89,13 @@ export function ProfileSection() {
           onClick={closePhoto}
           className="fixed inset-0 z-[60] flex animate-fade-in items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
         >
-          <button
-            type="button"
-            onClick={closePhoto}
-            aria-label="Close profile photo"
-            autoFocus
-            className="absolute right-[calc(0.75rem_+_env(safe-area-inset-right))] top-[calc(0.75rem_+_env(safe-area-inset-top))] z-20 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white/80 backdrop-blur transition hover:bg-white/20 hover:text-white active:scale-95"
-          >
+<button
+              type="button"
+              onClick={closePhoto}
+              aria-label="Close profile photo"
+              autoFocus
+              className="absolute right-[calc(0.75rem_+_env(safe-area-inset-right))] top-[calc(0.75rem_+_env(safe-area-inset-top))] z-20 grid h-11 w-11 place-items-center rounded-full bg-ink/10 text-ink/80 backdrop-blur transition hover:bg-ink/20 hover:text-ink active:scale-95"
+            >
             <X className="h-6 w-6" />
           </button>
           <img

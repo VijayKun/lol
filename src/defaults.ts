@@ -1,4 +1,4 @@
-import type { SiteData } from './types'
+﻿import type { SiteData } from './types'
 
 export const STORY_FALLBACKS = [
   '/sample/story-1.svg',
@@ -17,8 +17,8 @@ export const defaultData: SiteData = {
   background: {
     type: 'video',
     color: 'auto',
-    mediaUrl: '/dtla-night.mp4',
-    fallbackUrl: '',
+    mediaUrl: '/dtla-night-540.mp4',
+    fallbackUrl: '/dtla-night-poster.jpg',
     blur: 0,
     overlay: 0.35,
     overlayTint: 'dark',
@@ -105,7 +105,8 @@ export const defaultData: SiteData = {
     confessions: true,
     elsewhere: true,
   },
-  settings: {
-    theme: 'dark',
+settings: {
+    theme: 'light',
   },
 }
+

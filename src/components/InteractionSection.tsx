@@ -38,7 +38,7 @@ export function InteractionSection() {
               className="pointer-events-none absolute -right-10 -top-12 h-32 w-32 rounded-full bg-blush/25 blur-3xl transition duration-500 group-hover:scale-125 group-hover:bg-blush/40"
             />
 
-            <span className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/25 bg-gradient-to-br from-[#f7b23b] via-[#e0477e] to-[#8a3ab9] text-white shadow-[0_14px_30px_-12px_rgba(224,71,126,0.85)] sm:h-12 sm:w-12">
+            <span className="relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/25 bg-gradient-to-br from-[#f7b23b] via-[#e0477e] to-[#8a3ab9] text-bg shadow-[0_14px_30px_-12px_rgba(224,71,126,0.85)] sm:h-12 sm:w-12">
               <PenLine className="h-5 w-5" strokeWidth={1.7} />
             </span>
 
@@ -51,7 +51,7 @@ export function InteractionSection() {
               </span>
             </span>
 
-            <span className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-bg shadow-[0_10px_24px_-12px_rgba(0,0,0,0.9)] transition duration-300 group-hover:scale-105 group-hover:-rotate-3 sm:h-10 sm:w-10">
+            <span className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-bg shadow-[0_10px_24px_-12px_rgba(53,51,47,0.9)] transition duration-300 group-hover:scale-105 group-hover:-rotate-3 sm:h-10 sm:w-10">
               <ArrowUpRight className="h-4 w-4 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:h-[18px] sm:w-[18px]" />
             </span>
           </button>
@@ -67,8 +67,8 @@ export function InteractionSection() {
                 rel="noopener noreferrer"
                 aria-label={social.label}
                 title={social.label}
-                className={cn(
-                  'grid h-12 w-12 place-items-center rounded-full border border-white/30 bg-gradient-to-br text-white backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:scale-110 hover:brightness-110 active:scale-95',
+className={cn(
+                  'grid h-12 w-12 place-items-center rounded-full border border-ink/30 bg-gradient-to-br text-bg backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:scale-110 hover:brightness-110 active:scale-95',
                   socialTile(social.icon),
                 )}
               >

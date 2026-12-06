@@ -173,22 +173,35 @@ export function AppearanceTab() {
                 onClick={() => patch({ color })}
                 aria-label={`Use ${color}`}
                 className={cn(
-                  'h-9 w-9 rounded-full border transition',
+                  'h-10 w-10 rounded-full border transition',
                   draft.color === color ? 'border-ink ring-2 ring-ink/20' : 'border-line',
                 )}
                 style={{ backgroundColor: color }}
               />
             ))}
-            <label className="ml-1 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-line px-3 py-2 text-[13px] text-muted">
+            <button
+              type="button"
+              onClick={() => {
+                const color = prompt('Enter hex color (e.g., #ffffff)', draft.color === 'auto' ? '#ffffff' : draft.color)
+                if (color && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(color)) {
+                  patch({ color })
+                }
+              }}
+              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-line px-3 py-2 text-[13px] text-muted"
+            >
               custom
-              <input
-                type="color"
-                value={draft.color === 'auto' ? '#050505' : draft.color}
-                onChange={(event) => patch({ color: event.target.value })}
-                className="h-6 w-6 cursor-pointer border-0 bg-transparent p-0"
-                aria-label="Custom color"
-              />
-            </label>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                const color = draft.color === 'auto' ? '#ffffff' : draft.color
+                navigator.clipboard.writeText(color).catch(() => {})
+              }}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line px-3 py-2 text-[12px] text-muted hover:bg-bg"
+              title="Copy color code"
+            >
+              copy
+            </button>
           </div>
         </Field>
       )}

@@ -8,7 +8,7 @@ export function SettingsTab() {
   const [confirming, setConfirming] = useState(false)
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <AdminCard title="sections" description="choose what the page shows. hidden sections disappear completely.">
         <Toggle
           label="stories"
@@ -37,12 +37,12 @@ export function SettingsTab() {
       </AdminCard>
 
       <AdminCard title="appearance" description="the palette switches the whole site, gently.">
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <button
             type="button"
             onClick={() => updateSettings({ theme: 'light' })}
             className={[
-              'flex items-center justify-center gap-2 rounded-[14px] border px-4 py-3 text-[12.5px] transition',
+              'flex items-center justify-center gap-2 rounded-[12px] sm:rounded-[14px] border px-4 py-2.5 text-[13px] sm:text-[14px] transition min-h-[44px]',
               data.settings.theme === 'light'
                 ? 'border-ink bg-bg text-ink'
                 : 'border-line bg-bg/50 text-muted hover:text-ink',
@@ -55,7 +55,7 @@ export function SettingsTab() {
             type="button"
             onClick={() => updateSettings({ theme: 'dark' })}
             className={[
-              'flex items-center justify-center gap-2 rounded-[14px] border px-4 py-3 text-[12.5px] transition',
+              'flex items-center justify-center gap-2 rounded-[12px] sm:rounded-[14px] border px-4 py-2.5 text-[13px] sm:text-[14px] transition min-h-[44px]',
               data.settings.theme === 'dark'
                 ? 'border-ink bg-bg text-ink'
                 : 'border-line bg-bg/50 text-muted hover:text-ink',
@@ -83,23 +83,23 @@ export function SettingsTab() {
 
       <AdminCard title="danger zone" description="start over, with the sample content.">
         {confirming ? (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col sm:flex-row items-center gap-2">
             <button
               type="button"
               onClick={() => {
                 resetAll()
                 setConfirming(false)
               }}
-              className="btn-primary"
+              className="btn-primary w-full sm:w-auto"
             >
               yes, reset everything
             </button>
-            <button type="button" onClick={() => setConfirming(false)} className="btn-ghost">
+            <button type="button" onClick={() => setConfirming(false)} className="btn-ghost w-full sm:w-auto">
               cancel
             </button>
           </div>
         ) : (
-          <button type="button" onClick={() => setConfirming(true)} className="btn-ghost">
+          <button type="button" onClick={() => setConfirming(true)} className="btn-ghost w-full sm:w-auto">
             <RotateCcw className="h-3.5 w-3.5" />
             reset everything
           </button>
