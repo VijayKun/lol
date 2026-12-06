@@ -13,17 +13,21 @@ export function AdminCard({
   children: ReactNode
 }) {
   return (
-    <section className="studio-card rounded-[24px] p-4 sm:p-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+    <section className="studio-card rounded-[16px] sm:rounded-[24px] p-4 sm:p-5">
+      <div className="flex flex-col gap-2.5 sm:gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div>
-          <h2 className="studio-display text-[26px] leading-[0.95] text-[var(--studio-ink)] sm:text-[32px]">
+          <h2 className="studio-display text-[24px] sm:text-[30px] leading-[0.95] text-[var(--studio-ink)]">
             {title}
           </h2>
-          {description && <p className="mt-2 max-w-[48ch] text-[13px] text-[var(--studio-muted)]">{description}</p>}
+          {description && (
+            <p className="mt-1.5 max-w-[48ch] text-[12px] sm:text-[13px] text-[var(--studio-muted)]">
+              {description}
+            </p>
+          )}
         </div>
         {action}
       </div>
-      <div className="mt-4 space-y-4 sm:mt-5">{children}</div>
+      <div className="mt-3.5 sm:mt-4 space-y-4">{children}</div>
     </section>
   )
 }

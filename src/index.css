@@ -218,79 +218,103 @@
 
   .studio-card {
     position: relative;
-    border: 1px solid transparent;
-    background:
-      linear-gradient(145deg, rgba(255, 255, 255, 0.12), transparent 46%),
-      var(--studio-panel);
+    border: 1px solid var(--studio-line);
+    background: var(--studio-panel);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      0 26px 70px -46px var(--studio-shadow);
-    -webkit-backdrop-filter: blur(30px) saturate(175%);
-    backdrop-filter: blur(30px) saturate(175%);
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 16px 50px -24px var(--studio-shadow);
   }
 
-  .studio-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-      135deg,
-      var(--studio-line-strong),
-      transparent 32%,
-      var(--studio-glow-b) 66%,
-      var(--studio-accent)
-    );
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    opacity: 0.52;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
+  @media (min-width: 640px) {
+    .studio-card {
+      border: 1px solid transparent;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.12), transparent 46%),
+        var(--studio-panel);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 26px 70px -46px var(--studio-shadow);
+      -webkit-backdrop-filter: blur(30px) saturate(175%);
+      backdrop-filter: blur(30px) saturate(175%);
+      border-radius: 24px;
+    }
+
+    .studio-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        var(--studio-line-strong),
+        transparent 32%,
+        var(--studio-glow-b) 66%,
+        var(--studio-accent)
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0.52;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .studio-card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: 2;
+      border-radius: inherit;
+      background-image:
+        radial-gradient(circle at 5% 7%, var(--studio-spark-a) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 95% 6%, var(--studio-spark-b) 0 1.2px, transparent 1.9px),
+        radial-gradient(circle at 98% 53%, var(--studio-spark-a) 0 0.9px, transparent 1.6px),
+        radial-gradient(circle at 91% 95%, var(--studio-spark-b) 0 1px, transparent 1.7px),
+        radial-gradient(circle at 8% 93%, var(--studio-spark-a) 0 1.1px, transparent 1.8px),
+        radial-gradient(circle at 1% 46%, var(--studio-spark-b) 0 0.9px, transparent 1.6px);
+      background-repeat: no-repeat;
+      opacity: 0.5;
+      pointer-events: none;
+      animation: studio-sparkle 5.5s ease-in-out infinite;
+    }
+
+    .studio-card:hover::before {
+      opacity: 0.85;
+    }
   }
 
-  .studio-card::after {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    z-index: 2;
-    border-radius: inherit;
-    background-image:
-      radial-gradient(circle at 5% 7%, var(--studio-spark-a) 0 1px, transparent 1.7px),
-      radial-gradient(circle at 95% 6%, var(--studio-spark-b) 0 1.2px, transparent 1.9px),
-      radial-gradient(circle at 98% 53%, var(--studio-spark-a) 0 0.9px, transparent 1.6px),
-      radial-gradient(circle at 91% 95%, var(--studio-spark-b) 0 1px, transparent 1.7px),
-      radial-gradient(circle at 8% 93%, var(--studio-spark-a) 0 1.1px, transparent 1.8px),
-      radial-gradient(circle at 1% 46%, var(--studio-spark-b) 0 0.9px, transparent 1.6px);
-    background-repeat: no-repeat;
-    opacity: 0.5;
-    pointer-events: none;
-    animation: studio-sparkle 5.5s ease-in-out infinite;
-  }
-
-  .studio-card:hover::before {
-    opacity: 0.85;
+  @media (max-width: 639px) {
+    .studio-card {
+      border-radius: 16px;
+    }
   }
 
   .studio-header {
     border-color: var(--studio-line);
-    background: color-mix(in srgb, var(--studio-bg) 74%, transparent);
-    -webkit-backdrop-filter: blur(30px) saturate(170%);
-    backdrop-filter: blur(30px) saturate(170%);
+    background: color-mix(in srgb, var(--studio-bg) 60%, transparent);
+  }
+
+  @media (min-width: 640px) {
+    .studio-header {
+      -webkit-backdrop-filter: blur(30px) saturate(170%);
+      backdrop-filter: blur(30px) saturate(170%);
+    }
   }
 
   .studio-tab {
     border: 1px solid var(--studio-line);
-    background: color-mix(in srgb, var(--studio-panel) 58%, transparent);
+    background: var(--studio-panel);
     color: var(--studio-muted);
     transition:
       background-color 0.2s ease,
       border-color 0.2s ease,
       color 0.2s ease,
       transform 0.15s ease;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
   }
 
   .studio-tab:hover {
@@ -299,14 +323,20 @@
   }
 
   .studio-tab:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
   }
 
   .studio-tab[data-active="true"] {
     border-color: transparent;
     background: var(--studio-accent);
     color: var(--studio-accent-ink);
-    box-shadow: 0 14px 32px -16px color-mix(in srgb, var(--studio-accent) 72%, transparent);
+    box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--studio-accent) 60%, transparent);
+  }
+
+  @media (min-width: 640px) {
+    .studio-tab:hover::before {
+      opacity: 0.85;
+    }
   }
 
   .studio-icon-btn {
