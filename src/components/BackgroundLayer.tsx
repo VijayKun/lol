@@ -33,7 +33,7 @@ export function BackgroundLayer() {
 
     const timer = window.setTimeout(
       () => setShouldLoadVideo(true),
-      window.matchMedia('(max-width: 639px)').matches ? 700 : 250,
+      window.matchMedia('(max-width: 639px)').matches ? 500 : 250,
     )
     return () => window.clearTimeout(timer)
   }, [background.type, media.src])
@@ -81,11 +81,12 @@ export function BackgroundLayer() {
     transform: background.blur > 0 ? 'scale(1.06)' : undefined,
   }
 
-  const isDefaultVideo = media.src === DEFAULT_MOBILE_VIDEO
-  const showVideo =
-    background.type === 'video' && Boolean(media.src) && !videoFailed && shouldLoadVideo
+  const isDefaultVideo = media.src === DEFAULT_MOBILE_VIDEO || media.src === DEFAULT_DESKTOP_VIDEO
+  const showVideo = background.type === 'video' && Boolean(media.src) && !videoFailed
   const showImage = background.type === 'image' && Boolean(media.src)
   const showFallback = background.type === 'video' && Boolean(fallback.src)
+
+  const shouldPlayVideo = showVideo && shouldLoadVideo
 
   return (
     <div
@@ -93,7 +94,7 @@ export function BackgroundLayer() {
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
       style={{ backgroundColor: baseColor }}
     >
-      {showFallback && (
+      {showVideo && !shouldPlayVideo && showFallback && (
         <img
           src={fallback.src}
           alt=""
@@ -104,17 +105,18 @@ export function BackgroundLayer() {
         />
       )}
 
-      {showImage && (
+      {showFallback && !showVideo && (
         <img
-          src={media.src}
+          src={fallback.src}
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
           style={mediaStyle}
           decoding="async"
+          fetchPriority="high"
         />
       )}
 
-      {showVideo && (
+      {showVideo && shouldPlayVideo && (
         <video
           key={media.src}
           ref={videoRef}
@@ -126,17 +128,28 @@ export function BackgroundLayer() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           disablePictureInPicture
+          onLoadedData={() => {}}
           onError={() => setVideoFailed(true)}
         >
           {isDefaultVideo && (
             <>
-              <source src={DEFAULT_DESKTOP_VIDEO} media="(min-width: 640px)" type="video/mp4" />
-              <source src={DEFAULT_MOBILE_VIDEO} type="video/mp4" />
+              <source src={DEFAULT_DESKTOP_VIDEO} media="(min-width: 640px)" />
+              <source src={DEFAULT_MOBILE_VIDEO} />
             </>
           )}
         </video>
+      )}
+
+      {showImage && (
+        <img
+          src={media.src}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+          style={mediaStyle}
+          decoding="async"
+        />
       )}
 
       {showOverlay && (
