@@ -32,10 +32,10 @@ export const defaultData: SiteData = {
     audioUrl: '/audio/carmichael-gone.mp3',
   },
 socials: [
-    { id: 'social-instagram', label: 'Instagram', url: 'https://www.instagram.com/0ojon', icon: 'instagram' },
+    { id: 'social-instagram', label: 'Instagram', url: 'https://www.instagram.com/0ojon?knvt=MXcxdTZsazIyMDdqOQ==', icon: 'instagram' },
     { id: 'social-x', label: 'X', url: 'https://x.com/V1jayy', icon: 'x' },
-    { id: 'social-threads', label: 'Threads', url: 'https://www.threads.com/@V1jayys', icon: 'threads' },
-    { id: 'social-pinterest', label: 'Pinterest', url: 'https://www.pinterest.com/0ojon', icon: 'pinterest' },
+    { id: 'social-threads', label: 'Threads', url: 'https://www.threads.com/@v1jayys', icon: 'threads' },
+    { id: 'social-pinterest', label: 'Pinterest', url: 'https://pin.it/2D7lC6Kup', icon: 'pinterest' },
   ],
   stories: [
     {
