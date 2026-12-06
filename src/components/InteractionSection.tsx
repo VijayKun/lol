@@ -34,29 +34,46 @@ export function InteractionSection() {
   if (options.length === 0) return null
 
   const close = () => setPanel(null)
+  const glows = ['bg-blush/20', 'bg-lilac/20', 'bg-mist/20']
 
   return (
-    <section aria-label="Interactions" className="mt-12 sm:mt-16">
+    <section aria-label="Interactions" className="mt-14 sm:mt-16">
       <SectionLabel>little things</SectionLabel>
 
-      <div className="mt-4">
+      <div className="mt-5 space-y-3 sm:mt-6 sm:space-y-4">
         {options.map((option, index) => (
           <button
             key={option.key}
             type="button"
             onClick={() => setPanel(option.key)}
-            className="group flex w-full items-center gap-4 border-b border-line py-5 text-left first:border-t sm:py-6"
+            className="group relative w-full overflow-hidden rounded-[24px] border border-line bg-surface/55 p-5 text-left transition duration-300 hover:border-line-strong hover:bg-surface active:scale-[0.995] sm:p-6"
           >
-            <span className="w-6 shrink-0 font-serif text-[13px] tabular-nums text-muted">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block font-serif text-[23px] leading-tight text-ink transition duration-300 group-hover:italic sm:text-[26px]">
-                {option.title}
+            <span
+              aria-hidden="true"
+              className={[
+                'pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full blur-3xl transition duration-500 group-hover:scale-125',
+                glows[index % glows.length],
+              ].join(' ')}
+            />
+
+            <span className="relative flex items-start gap-4">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[14px] border border-line bg-bg/70 font-serif text-[16px] tabular-nums text-muted sm:h-12 sm:w-12 sm:text-[17px]">
+                {String(index + 1).padStart(2, '0')}
               </span>
-              <span className="mt-1 block text-[12px] text-muted">{option.description}</span>
+
+              <span className="min-w-0 flex-1">
+                <span className="block font-serif text-[26px] font-medium leading-[1.05] tracking-[-0.02em] text-ink sm:text-[30px]">
+                  {option.title}
+                </span>
+                <span className="mt-2 block text-[15px] leading-relaxed text-muted">
+                  {option.description}
+                </span>
+              </span>
+
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-muted transition duration-300 group-hover:border-transparent group-hover:bg-accent group-hover:text-accent-ink">
+                <ArrowUpRight className="h-5 w-5 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
             </span>
-            <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
           </button>
         ))}
       </div>

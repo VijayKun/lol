@@ -40,16 +40,16 @@ export function ProfileTab() {
             <button
               type="button"
               onClick={() => updateProfile({ avatarUrl: '' })}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[11px] text-muted transition hover:text-ink"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 py-2 text-[13px] text-muted transition hover:text-ink"
             >
-              <Trash2 className="h-3.5 w-3.5" />
+              <Trash2 className="h-4 w-4" />
               remove
             </button>
           )}
         </div>
       </div>
 
-      {error && <p className="text-[11px] text-[#b4574a]">{error}</p>}
+      {error && <p className="text-[13px] text-[#e08578]">{error}</p>}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="name">
@@ -61,7 +61,7 @@ export function ProfileTab() {
             placeholder="your name"
           />
         </Field>
-        <Field label="status" hint="shown in the top right, next to the dot.">
+        <Field label="status" hint="optional — shown in the top right.">
           <input
             className="field"
             value={data.profile.status}

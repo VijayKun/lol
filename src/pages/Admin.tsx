@@ -41,13 +41,13 @@ function AuthGate({ onUnlock }: { onUnlock: () => void }) {
     <div className="grid min-h-svh place-items-center bg-bg px-4">
       <form
         onSubmit={submit}
-        className="w-full max-w-[380px] animate-rise rounded-[22px] border border-line bg-surface-2 p-7 shadow-soft"
+        className="w-full max-w-[420px] animate-rise rounded-[24px] border border-line bg-surface-2 p-8 shadow-soft"
       >
-        <div className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-bg text-ink">
-          <Lock className="h-4 w-4" />
+        <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-bg text-ink">
+          <Lock className="h-6 w-6" />
         </div>
-        <h1 className="mt-5 text-center font-serif text-[28px] leading-none text-ink">studio</h1>
-        <p className="mt-1.5 text-center text-[12px] text-muted">a small door, just for you.</p>
+        <h1 className="mt-5 text-center font-serif text-[34px] font-semibold leading-none text-ink">studio</h1>
+        <p className="mt-2 text-center text-[14px] text-muted">a small door, just for you.</p>
 
         <input
           type="password"
@@ -62,14 +62,14 @@ function AuthGate({ onUnlock }: { onUnlock: () => void }) {
           className="field mt-5 text-center"
         />
 
-        {error && <p className="mt-2 text-center text-[11.5px] text-[#b4574a]">not quite. try again.</p>}
+        {error && <p className="mt-2 text-center text-[13px] text-[#e08578]">not quite. try again.</p>}
 
         <button type="submit" className="btn-primary mt-3 w-full">
           unlock
         </button>
         <a
           href="#/"
-          className="mt-4 block text-center text-[10.5px] uppercase tracking-[0.18em] text-muted transition hover:text-ink"
+          className="mt-4 inline-flex min-h-11 w-full items-center justify-center text-[12px] uppercase tracking-[0.16em] text-muted transition hover:text-ink"
         >
           back to the site
         </a>
@@ -87,20 +87,20 @@ function Dashboard({ onLock }: { onLock: () => void }) {
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <a
             href="#/"
-            className="inline-flex items-center gap-2 text-[10.5px] uppercase tracking-[0.18em] text-muted transition hover:text-ink"
+            className="inline-flex min-h-11 items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-muted transition hover:text-ink"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-4 w-4" />
             site
           </a>
-          <span className="font-serif text-[18px] leading-none text-ink">
+          <span className="font-serif text-[22px] font-semibold leading-none text-ink">
             studio<span className="text-muted">.rogor</span>
           </span>
           <button
             type="button"
             onClick={onLock}
-            className="inline-flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.18em] text-muted transition hover:text-ink"
+            className="inline-flex min-h-11 items-center gap-1.5 text-[12px] uppercase tracking-[0.16em] text-muted transition hover:text-ink"
           >
-            <Power className="h-3.5 w-3.5" />
+            <Power className="h-4 w-4" />
             lock
           </button>
         </div>
@@ -115,13 +115,13 @@ function Dashboard({ onLock }: { onLock: () => void }) {
                 type="button"
                 onClick={() => setTab(entry.key)}
                 className={[
-                  'inline-flex min-h-10 shrink-0 touch-manipulation items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] transition active:scale-95',
+                  'inline-flex min-h-11 shrink-0 touch-manipulation items-center gap-2 rounded-full border px-4 py-2 text-[12.5px] transition active:scale-95',
                   active
                     ? 'border-ink bg-accent text-accent-ink'
                     : 'border-line text-muted hover:border-line-strong hover:text-ink',
                 ].join(' ')}
               >
-                <Icon className="h-3.5 w-3.5" />
+                <Icon className="h-4 w-4" />
                 {entry.label}
               </button>
             )
@@ -129,7 +129,7 @@ function Dashboard({ onLock }: { onLock: () => void }) {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-3xl px-4 py-7 sm:px-6 sm:py-9">
         {tab === 'profile' && <ProfileTab />}
         {tab === 'appearance' && <AppearanceTab />}
         {tab === 'music' && <MusicTab />}

@@ -15,6 +15,11 @@ import type {
 import { moveItem, uid } from './lib/utils'
 
 const STORAGE_KEY = 'rogor.data.v1'
+const THEME_MIGRATION_KEY = 'rogor.theme.black.v1'
+const TRACK_MIGRATION_KEY = 'rogor.track.carmichael.v1'
+const PROFILE_MIGRATION_KEY = 'rogor.profile.clean.v1'
+const STATUS_MIGRATION_KEY = 'rogor.profile.status-clean.v1'
+const AVATAR_MIGRATION_KEY = 'rogor.avatar.photo.v1'
 
 function mergeData(raw: unknown): SiteData {
   if (!raw || typeof raw !== 'object') return defaultData
@@ -35,9 +40,49 @@ function mergeData(raw: unknown): SiteData {
 function loadData(): SiteData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    return raw ? mergeData(JSON.parse(raw)) : defaultData
+    const data = raw ? mergeData(JSON.parse(raw)) : structuredClone(defaultData)
+
+    if (localStorage.getItem(THEME_MIGRATION_KEY) !== '1') {
+      data.settings.theme = 'dark'
+      localStorage.setItem(THEME_MIGRATION_KEY, '1')
+    }
+
+    if (localStorage.getItem(TRACK_MIGRATION_KEY) !== '1') {
+      if (!data.track.audioUrl) {
+        data.track.audioUrl = defaultData.track.audioUrl
+        if (!data.track.title) data.track.title = defaultData.track.title
+        if (!data.track.artist) data.track.artist = defaultData.track.artist
+      }
+      localStorage.setItem(TRACK_MIGRATION_KEY, '1')
+    }
+
+    if (localStorage.getItem(PROFILE_MIGRATION_KEY) !== '1') {
+      if (data.profile.bio === 'a collection of little things — soft light, late songs, and the quiet in between.') {
+        data.profile.bio = ''
+      }
+      if (data.profile.location === 'earth, lately') {
+        data.profile.location = ''
+      }
+      localStorage.setItem(PROFILE_MIGRATION_KEY, '1')
+    }
+
+    if (localStorage.getItem(STATUS_MIGRATION_KEY) !== '1') {
+      if (data.profile.status === 'somewhere, online.') {
+        data.profile.status = ''
+      }
+      localStorage.setItem(STATUS_MIGRATION_KEY, '1')
+    }
+
+    if (localStorage.getItem(AVATAR_MIGRATION_KEY) !== '1') {
+      if (!data.profile.avatarUrl || data.profile.avatarUrl === '/sample/avatar.svg') {
+        data.profile.avatarUrl = '/avatar.jpg'
+      }
+      localStorage.setItem(AVATAR_MIGRATION_KEY, '1')
+    }
+
+    return data
   } catch {
-    return defaultData
+    return structuredClone(defaultData)
   }
 }
 

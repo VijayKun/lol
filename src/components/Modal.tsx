@@ -32,7 +32,7 @@ export function Modal({ open, onClose, title, subtitle, children }: ModalProps) 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6">
       <div
-        className="absolute inset-0 animate-fade-in bg-[#2b2521]/40 backdrop-blur-[3px]"
+        className="absolute inset-0 animate-fade-in bg-black/65 backdrop-blur-[3px]"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -43,24 +43,24 @@ export function Modal({ open, onClose, title, subtitle, children }: ModalProps) 
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="relative z-10 flex max-h-[92svh] w-full max-w-[440px] animate-rise flex-col overflow-hidden rounded-t-[26px] border border-line bg-surface-2 shadow-soft outline-none sm:rounded-[22px]"
+        className="relative z-10 flex max-h-[92svh] w-full max-w-[480px] animate-rise flex-col overflow-hidden rounded-t-[28px] border border-line bg-surface-2 shadow-soft outline-none sm:rounded-[24px]"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-line px-6 pb-4 pt-6 sm:px-7">
+        <div className="flex items-start justify-between gap-4 border-b border-line px-6 pb-5 pt-6 sm:px-7">
           <div>
-            <h2 className="font-serif text-[27px] leading-none text-ink">{title}</h2>
-            {subtitle && <p className="mt-2 text-[12.5px] text-muted">{subtitle}</p>}
+            <h2 className="font-serif text-[32px] font-medium leading-none text-ink">{title}</h2>
+            {subtitle && <p className="mt-2.5 text-[15px] text-muted">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted transition hover:bg-bg hover:text-ink active:scale-95"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted transition hover:bg-bg hover:text-ink active:scale-95"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="overflow-y-auto overscroll-contain px-6 py-5 pb-[calc(1.25rem_+_env(safe-area-inset-bottom))] sm:px-7 sm:pb-5">
+        <div className="overflow-y-auto overscroll-contain px-6 py-6 pb-[calc(1.5rem_+_env(safe-area-inset-bottom))] sm:px-7 sm:pb-6">
           {children}
         </div>
       </div>

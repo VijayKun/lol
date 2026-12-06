@@ -62,19 +62,19 @@ export function MusicPlayer() {
 
   if (!track.audioUrl) {
     return (
-      <section aria-label="Music" className="rounded-[20px] border border-line bg-surface/70 p-3.5 shadow-soft sm:p-4">
-        <div className="flex items-center gap-3.5">
+      <section aria-label="Music" className="rounded-[22px] border border-line bg-surface/70 p-4 shadow-soft sm:p-5">
+        <div className="flex items-center gap-4">
           <img
             src={artwork.src || FALLBACK_ARTWORK}
             alt=""
-            className="h-14 w-14 shrink-0 rounded-[12px] object-cover opacity-90"
+            className="h-[68px] w-[68px] shrink-0 rounded-[16px] object-cover opacity-90 sm:h-[76px] sm:w-[76px]"
           />
           <div className="min-w-0 flex-1">
-            <p className="text-[9.5px] uppercase tracking-[0.22em] text-muted">now playing</p>
-            <p className="font-serif text-[19px] leading-tight text-ink">nothing yet</p>
-            <p className="truncate text-[12px] text-muted">a song will live here soon.</p>
+            <p className="text-[11px] uppercase tracking-[0.2em] text-muted">music</p>
+            <p className="font-serif text-[24px] font-medium leading-tight text-ink">nothing yet</p>
+            <p className="truncate text-[14px] text-muted">a song will live here soon.</p>
           </div>
-          <Music2 className="h-4 w-4 shrink-0 text-muted" strokeWidth={1.5} />
+          <Music2 className="h-6 w-6 shrink-0 text-muted" strokeWidth={1.5} />
         </div>
       </section>
     )
@@ -86,12 +86,12 @@ export function MusicPlayer() {
   return (
     <section
       aria-label="Music player"
-      className="rounded-[20px] border border-line bg-surface/75 p-3.5 shadow-soft backdrop-blur-sm sm:p-4"
+      className="rounded-[22px] border border-line bg-surface/75 p-4 shadow-soft backdrop-blur-sm sm:p-5"
     >
       <audio
         ref={audioRef}
         src={audio.src || undefined}
-        preload="metadata"
+        preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
@@ -107,12 +107,12 @@ export function MusicPlayer() {
         }}
       />
 
-      <div className="flex items-center gap-3.5">
+      <div className="flex items-center gap-4">
         <div className="relative shrink-0">
           <img
             src={artwork.src || FALLBACK_ARTWORK}
             alt=""
-            className="h-14 w-14 rounded-[12px] object-cover shadow-sm"
+            className="h-[72px] w-[72px] rounded-[16px] object-cover shadow-sm sm:h-[80px] sm:w-[80px]"
           />
           {playing && (
             <span className="absolute -bottom-1 -right-1 grid h-4 w-4 place-items-center rounded-full bg-bg shadow-sm">
@@ -126,9 +126,13 @@ export function MusicPlayer() {
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="text-[9.5px] uppercase tracking-[0.22em] text-muted">now playing</p>
-          <p className="truncate font-serif text-[19px] leading-tight text-ink">{track.title || 'Untitled'}</p>
-          <p className="truncate text-[12px] text-muted">{track.artist || 'Unknown artist'}</p>
+          <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
+            {playing ? 'now playing' : 'press play'}
+          </p>
+          <p className="line-clamp-2 font-serif text-[24px] font-medium leading-tight text-ink sm:text-[26px]">
+            {track.title || 'Untitled'}
+          </p>
+          <p className="truncate text-[14px] text-muted">{track.artist || 'Unknown artist'}</p>
         </div>
 
         <button
@@ -136,20 +140,20 @@ export function MusicPlayer() {
           onClick={toggle}
           disabled={audio.loading || !audio.src}
           aria-label={playing ? 'Pause music' : 'Play music'}
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-accent text-accent-ink shadow-soft transition hover:scale-[1.04] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+          className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-accent text-accent-ink shadow-soft transition hover:scale-[1.04] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {audio.loading ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <Loader2 className="h-6 w-6 animate-spin" />
           ) : playing ? (
-            <Pause className="h-4 w-4" fill="currentColor" />
+            <Pause className="h-6 w-6" fill="currentColor" />
           ) : (
-            <Play className="ml-0.5 h-4 w-4" fill="currentColor" />
+            <Play className="ml-0.5 h-6 w-6" fill="currentColor" />
           )}
         </button>
       </div>
 
-      <div className="mt-3 flex items-center gap-2.5">
-        <span className="w-8 text-right text-[10px] tabular-nums text-muted">{formatTime(time)}</span>
+      <div className="mt-4 flex items-center gap-3">
+        <span className="w-9 text-right text-[12px] tabular-nums text-muted">{formatTime(time)}</span>
         <input
           type="range"
           min={0}
@@ -163,16 +167,16 @@ export function MusicPlayer() {
             background: `linear-gradient(to right, var(--c-ink) ${progress}%, var(--c-line) ${progress}%)`,
           }}
         />
-        <span className="w-8 text-[10px] tabular-nums text-muted">{formatTime(duration)}</span>
+        <span className="w-9 text-[12px] tabular-nums text-muted">{formatTime(duration)}</span>
 
-        <div className="hidden items-center gap-1.5 sm:flex">
+        <div className="hidden items-center gap-2 sm:flex">
           <button
             type="button"
             onClick={() => setMuted((value) => !value)}
             aria-label={muted ? 'Unmute' : 'Mute'}
-            className="grid h-7 w-7 place-items-center text-muted transition hover:text-ink"
+            className="grid h-10 w-10 place-items-center text-muted transition hover:text-ink"
           >
-            {muted || volume === 0 ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            {muted || volume === 0 ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
           </button>
           <input
             type="range"
@@ -182,7 +186,7 @@ export function MusicPlayer() {
             value={muted ? 0 : volume}
             onChange={changeVolume}
             aria-label="Volume"
-            className="music-range w-14"
+            className="music-range w-20"
             style={{
               background: `linear-gradient(to right, var(--c-ink) ${volumePercent}%, var(--c-line) ${volumePercent}%)`,
             }}
@@ -193,14 +197,14 @@ export function MusicPlayer() {
           type="button"
           onClick={() => setMuted((value) => !value)}
           aria-label={muted ? 'Unmute' : 'Mute'}
-          className="grid h-8 w-8 place-items-center text-muted transition hover:text-ink sm:hidden"
+          className="grid h-11 w-11 place-items-center text-muted transition hover:text-ink sm:hidden"
         >
-          {muted || volume === 0 ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+          {muted || volume === 0 ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
         </button>
       </div>
 
       {error && (
-        <p className="mt-2 text-[11px] text-muted">
+        <p className="mt-2 text-[13px] text-muted">
           This track couldn't be played. Try again, or replace it in the admin dashboard.
         </p>
       )}

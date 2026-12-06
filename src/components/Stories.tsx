@@ -25,12 +25,12 @@ function StoryThumb({
     <button
       type="button"
       onClick={onOpen}
-      className="group flex w-[72px] shrink-0 snap-start flex-col items-center gap-2 active:scale-95 sm:w-[82px]"
+      className="group flex w-[82px] shrink-0 snap-start flex-col items-center gap-2.5 active:scale-95 sm:w-[92px]"
       aria-label={`Open story: ${story.title}`}
     >
-      <span className="story-ring block rounded-full p-[2px] transition duration-300 group-hover:shadow-[0_12px_30px_-14px_rgba(53,51,47,0.45)]">
-        <span className="block rounded-full bg-bg p-[3px]">
-          <span className="relative block h-[58px] w-[58px] overflow-hidden rounded-full bg-surface sm:h-[66px] sm:w-[66px]">
+      <span className="story-ring block rounded-full p-[2.5px] transition duration-300 group-hover:shadow-[0_12px_30px_-14px_rgba(0,0,0,0.65)]">
+        <span className="block rounded-full bg-bg p-[3.5px]">
+          <span className="relative block h-[66px] w-[66px] overflow-hidden rounded-full bg-surface sm:h-[76px] sm:w-[76px]">
             <img
               src={src}
               alt=""
@@ -43,7 +43,7 @@ function StoryThumb({
           </span>
         </span>
       </span>
-      <span className="w-full truncate text-center text-[11px] text-muted transition group-hover:text-ink">
+      <span className="w-full truncate text-center text-[13px] text-muted transition group-hover:text-ink">
         {story.title}
       </span>
     </button>
@@ -60,7 +60,7 @@ export function Stories() {
     <section aria-label="Stories">
       <SectionLabel>stories</SectionLabel>
 
-      <div className="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3.5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:justify-center sm:gap-5 sm:scroll-px-0 sm:px-0">
+      <div className="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:justify-center sm:gap-5 sm:scroll-px-0 sm:px-0">
         {data.stories.map((story, index) => (
           <StoryThumb key={story.id} story={story} index={index} onOpen={() => setOpenIndex(index)} />
         ))}

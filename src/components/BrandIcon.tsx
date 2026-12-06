@@ -7,7 +7,7 @@ interface BrandIconProps {
   className?: string
 }
 
-export function BrandIcon({ icon, className = 'h-4 w-4' }: BrandIconProps) {
+export function BrandIcon({ icon, className = 'h-5 w-5' }: BrandIconProps) {
   const gradientId = `rogor-ig-${useId().replace(/:/g, '')}`
 
   if (icon === 'mail') return <Mail className={className} strokeWidth={1.6} aria-hidden="true" />

@@ -27,11 +27,11 @@ export function MessageForm({ open, onClose }: { open: boolean; onClose: () => v
     <Modal open={open} onClose={onClose} title="leave a message" subtitle="a small note, kept gently.">
       {sent ? (
         <div className="py-4 text-center">
-          <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-lilac/50 text-ink">
-            <Check className="h-5 w-5" strokeWidth={1.6} />
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-lilac/50 text-ink">
+            <Check className="h-6 w-6" strokeWidth={1.7} />
           </div>
-          <p className="mt-4 font-serif text-[22px] text-ink">your message is here.</p>
-          <p className="mt-2 text-[13px] text-muted">thank you for leaving a trace.</p>
+          <p className="mt-4 font-serif text-[26px] font-medium text-ink">your message is here.</p>
+          <p className="mt-2 text-[15px] text-muted">thank you for leaving a trace.</p>
           <button type="button" onClick={onClose} className="btn-primary mt-6 w-full sm:w-auto">
             close
           </button>
@@ -66,11 +66,11 @@ export function MessageForm({ open, onClose }: { open: boolean; onClose: () => v
               placeholder="say hello…"
               className="field resize-none"
             />
-            <div className="mt-1 flex justify-end text-[10.5px] text-muted">{text.length}/600</div>
+            <div className="mt-1 flex justify-end text-[12px] text-muted">{text.length}/600</div>
           </div>
 
           <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[11px] text-muted">be kind, always.</p>
+            <p className="text-[13px] text-muted">be kind, always.</p>
             <button
               type="submit"
               disabled={text.trim().length < 2}

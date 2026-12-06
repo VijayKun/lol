@@ -124,7 +124,7 @@ export function StoryViewer({ stories, initialIndex, ownerName, ownerAvatar, onC
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b0b09]/93 p-0 backdrop-blur-[2px] sm:p-6">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-0 backdrop-blur-[2px] sm:p-6">
       <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
 
       <div
@@ -133,12 +133,12 @@ export function StoryViewer({ stories, initialIndex, ownerName, ownerAvatar, onC
         role="dialog"
         aria-modal="true"
         aria-label={`Stories from ${ownerName}`}
-        className="relative z-10 flex h-svh w-full max-w-[432px] animate-fade-in flex-col overflow-hidden overscroll-contain bg-[#0b0b09] outline-none sm:h-[min(92svh,820px)] sm:rounded-[20px] sm:shadow-soft"
+        className="relative z-10 flex h-svh w-full max-w-[432px] animate-fade-in flex-col overflow-hidden overscroll-contain bg-black outline-none sm:h-[min(92svh,820px)] sm:rounded-[24px] sm:shadow-soft"
       >
         <div className="absolute inset-0 overflow-hidden bg-[#141310]">
           {!media.src ? (
             <div className="grid h-full w-full place-items-center text-white/40">
-              <Loader2 className="h-5 w-5 animate-spin" />
+              <Loader2 className="h-6 w-6 animate-spin" />
             </div>
           ) : current.mediaType === 'video' ? (
             <video
@@ -179,11 +179,11 @@ export function StoryViewer({ stories, initialIndex, ownerName, ownerAvatar, onC
         </div>
 
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 z-30 flex gap-1 px-3"
+          className="pointer-events-none absolute inset-x-0 top-0 z-30 flex gap-1.5 px-3"
           style={{ paddingTop: 'max(0.75rem, env(safe-area-inset-top))' }}
         >
           {stories.map((story, storyIndex) => (
-            <div key={story.id} className="h-[2px] flex-1 overflow-hidden rounded-full bg-white/25">
+            <div key={story.id} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/25">
               {storyIndex < index && <div className="h-full w-full bg-white/90" />}
               {storyIndex === index &&
                 (current.mediaType === 'image' ? (
@@ -210,29 +210,29 @@ export function StoryViewer({ stories, initialIndex, ownerName, ownerAvatar, onC
           className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center gap-2.5 px-4"
           style={{ paddingTop: 'calc(env(safe-area-inset-top) + 2.4rem)' }}
         >
-          <div className="h-8 w-8 shrink-0 overflow-hidden rounded-full bg-white/20 ring-1 ring-white/50">
+          <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-white/20 ring-1 ring-white/50">
             {avatar.src && <img src={avatar.src} alt="" className="h-full w-full object-cover" />}
           </div>
           <div className="min-w-0 flex-1 leading-tight text-white">
-            <p className="truncate text-[13px] font-medium">{ownerName}</p>
-            <p className="text-[10.5px] text-white/60">{formatRelative(current.createdAt)}</p>
+            <p className="truncate text-[15px] font-semibold">{ownerName}</p>
+            <p className="text-[12px] text-white/60">{formatRelative(current.createdAt)}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close stories"
-            className="pointer-events-auto grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 active:scale-95"
+            className="pointer-events-auto grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 active:scale-95"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
         <div
           className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-5"
-          style={{ paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
+          style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}
         >
-          <p className="font-serif text-[21px] italic leading-tight text-white/95">{current.title}</p>
-          <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-white/50">
+          <p className="font-serif text-[26px] font-medium leading-tight text-white/95">{current.title}</p>
+          <p className="mt-1.5 text-[12px] uppercase tracking-[0.18em] text-white/50">
             {index + 1} / {stories.length}
           </p>
         </div>

@@ -9,20 +9,22 @@ export function Header() {
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="font-serif text-[21px] leading-none tracking-[0.01em] text-ink"
+        className="font-serif text-[26px] font-semibold leading-none tracking-[-0.02em] text-ink sm:text-[28px]"
         aria-label="rogor.fun — back to top"
       >
         rogor<span className="text-muted">.fun</span>
       </button>
 
       <div className="flex items-center gap-2 sm:gap-3">
-        <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-muted sm:text-[10.5px]">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/30" />
-            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-ink/70" />
+        {data.profile.status && (
+          <span className="flex items-center gap-2 text-[11.5px] uppercase tracking-[0.16em] text-muted sm:text-[12px]">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ink/30" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-ink/70" />
+            </span>
+            <span className="max-w-[36vw] truncate">{data.profile.status}</span>
           </span>
-          <span className="max-w-[42vw] truncate">{data.profile.status}</span>
-        </span>
+        )}
         <ThemeToggle />
       </div>
     </header>

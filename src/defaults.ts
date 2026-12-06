@@ -9,10 +9,10 @@ export const STORY_FALLBACKS = [
 export const defaultData: SiteData = {
   profile: {
     name: 'Rogor',
-    bio: 'a collection of little things — soft light, late songs, and the quiet in between.',
-    avatarUrl: '/sample/avatar.svg',
-    location: 'earth, lately',
-    status: 'somewhere, online.',
+    bio: '',
+    avatarUrl: '/avatar.jpg',
+    location: '',
+    status: '',
   },
   background: {
     type: 'color',
@@ -26,10 +26,10 @@ export const defaultData: SiteData = {
   },
   track: {
     id: 'track-slot',
-    title: '',
-    artist: '',
+    title: 'you know this place is never gonna change',
+    artist: 'Carmichael',
     artworkUrl: '/sample/album.svg',
-    audioUrl: '',
+    audioUrl: '/audio/carmichael-gone.mp3',
   },
   socials: [
     { id: 'social-instagram', label: 'Instagram', url: 'https://instagram.com/rogor', icon: 'instagram' },
@@ -107,6 +107,6 @@ export const defaultData: SiteData = {
     elsewhere: true,
   },
   settings: {
-    theme: 'light',
+    theme: 'dark',
   },
 }

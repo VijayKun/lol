@@ -11,9 +11,9 @@ export function ThemeToggle() {
       onClick={() => updateSettings({ theme: dark ? 'light' : 'dark' })}
       aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
       title={dark ? 'Light' : 'Dark'}
-      className="grid h-10 w-10 place-items-center rounded-full text-muted transition hover:text-ink active:scale-95 sm:h-8 sm:w-8"
+      className="grid h-11 w-11 place-items-center rounded-full text-muted transition hover:text-ink active:scale-95 sm:h-10 sm:w-10"
     >
-      {dark ? <Sun className="h-[17px] w-[17px]" strokeWidth={1.5} /> : <Moon className="h-[17px] w-[17px]" strokeWidth={1.5} />}
+      {dark ? <Sun className="h-5 w-5" strokeWidth={1.6} /> : <Moon className="h-5 w-5" strokeWidth={1.6} />}
     </button>
   )
 }

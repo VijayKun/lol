@@ -16,7 +16,7 @@ function brandColor(icon: SocialIcon): string {
     case 'tiktok':
       return 'text-[#141414]'
     default:
-      return 'text-ink'
+      return 'text-[#141414]'
   }
 }
 
@@ -33,7 +33,7 @@ export function FloatingSocials() {
     <>
       <nav
         aria-label="Social links"
-        className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-2.5 sm:flex lg:right-8"
+        className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col gap-3 sm:flex lg:right-8"
       >
         {links.map((social) => (
           <a
@@ -42,12 +42,12 @@ export function FloatingSocials() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={social.label}
-            className={cn(chipClass, 'h-10 w-10')}
+            className={cn(chipClass, 'h-12 w-12')}
           >
             <span className={cn('transition-transform duration-300 group-hover:scale-110', brandColor(social.icon))}>
-              <BrandIcon icon={social.icon} className="h-[18px] w-[18px]" />
+              <BrandIcon icon={social.icon} className="h-[22px] w-[22px]" />
             </span>
-            <span className="pointer-events-none absolute right-full mr-3 -translate-x-1 whitespace-nowrap rounded-full bg-ink px-2.5 py-1 text-[9.5px] uppercase tracking-[0.16em] text-bg opacity-0 shadow-soft transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100">
+            <span className="pointer-events-none absolute right-full mr-3 -translate-x-1 whitespace-nowrap rounded-full bg-ink px-3 py-1.5 text-[11px] uppercase tracking-[0.14em] text-bg opacity-0 shadow-soft transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100">
               {social.label}
             </span>
           </a>
@@ -59,7 +59,7 @@ export function FloatingSocials() {
         className="fixed inset-x-0 z-40 flex justify-center sm:hidden"
         style={{ bottom: 'calc(0.85rem + env(safe-area-inset-bottom))' }}
       >
-        <div className="flex items-center gap-2 rounded-full border border-white/60 bg-white/70 px-3 py-2 shadow-[0_16px_40px_-18px_rgba(53,51,47,0.5)] backdrop-blur-md">
+        <div className="flex items-center gap-2.5 rounded-full border border-white/60 bg-white/75 px-3.5 py-2.5 shadow-[0_16px_40px_-18px_rgba(0,0,0,0.8)] backdrop-blur-md">
           {links.map((social) => (
             <a
               key={social.id}
@@ -67,10 +67,10 @@ export function FloatingSocials() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.label}
-              className={cn(chipClass, 'h-10 w-10 border-white/50 bg-white/50 shadow-none')}
+              className={cn(chipClass, 'h-12 w-12 border-white/50 bg-white/60 shadow-none')}
             >
               <span className={cn('transition-transform duration-300 group-hover:scale-110', brandColor(social.icon))}>
-                <BrandIcon icon={social.icon} className="h-[18px] w-[18px]" />
+                <BrandIcon icon={social.icon} className="h-[22px] w-[22px]" />
               </span>
             </a>
           ))}
