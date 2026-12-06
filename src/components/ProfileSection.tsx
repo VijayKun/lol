@@ -43,7 +43,7 @@ export function ProfileSection() {
               aria-label="View profile photo"
               className="group block cursor-zoom-in rounded-full border border-line bg-surface/60 p-2 shadow-soft backdrop-blur-2xl transition hover:border-line-strong active:scale-[0.99]"
             >
-              <span className="block h-28 w-28 overflow-hidden rounded-full bg-surface sm:h-32 sm:w-32">
+              <span className="block h-28 w-28 overflow-hidden rounded-full bg-surface ring-2 ring-line sm:h-32 sm:w-32">
                 <img
                   src={avatar.src}
                   alt={data.profile.name}
@@ -54,12 +54,12 @@ export function ProfileSection() {
               </span>
             </button>
           ) : (
-            <div className="rounded-full border border-line bg-surface/60 p-2 shadow-soft backdrop-blur-2xl">
+            <div className="rounded-full border border-line bg-surface/60 p-2 shadow-soft backdrop-blur-2xl ring-2 ring-line sm:ring-4">
               <div className="h-28 w-28 animate-pulse rounded-full bg-surface-2 sm:h-32 sm:w-32" />
             </div>
           )}
-          <span className="absolute -bottom-0.5 -right-0.5 grid h-7 w-7 place-items-center rounded-full border-2 border-bg bg-[#2870DF] text-white shadow-sm">
-            <Check className="h-3.5 w-3.5 stroke-[3]" />
+            <span className="absolute -bottom-0.5 -right-0.5 grid h-7 w-7 animate-bounce delay-300 place-items-center rounded-full border-2 border-bg bg-[#2870DF] text-white shadow-sm">
+            <Check className="h-3.5 w-3.5 stroke-[3] animate-pulse" />
           </span>
         </div>
 
