@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Volume2 } from 'lucide-react'
+import { Volume2, VolumeX } from 'lucide-react'
 import { useStore } from '../store'
 import { useMediaUrl } from '../lib/useMediaUrl'
 
@@ -15,12 +15,14 @@ export function AmbientAudio() {
 
     element.volume = 0.7
 
-    const tryPlay = () => {
+    const tryPlayUnmuted = () => {
+      element.muted = false
       element.play().catch(() => undefined)
     }
 
     const onInteraction = () => {
-      tryPlay()
+      tryPlayUnmuted()
+      setPlaying(true)
       document.removeEventListener('touchstart', onInteraction, true)
       document.removeEventListener('click', onInteraction, true)
       document.removeEventListener('keydown', onInteraction, true)
@@ -32,7 +34,8 @@ export function AmbientAudio() {
 
     const isDesktop = window.matchMedia('(pointer: fine)').matches
     if (isDesktop && window.innerWidth >= 640) {
-      tryPlay()
+      tryPlayUnmuted()
+      setPlaying(true)
     }
 
     return () => {
@@ -48,7 +51,7 @@ export function AmbientAudio() {
     if (!element) return
 
     if (playing) {
-      element.muted = true
+      element.pause()
       setPlaying(false)
       return
     }
@@ -66,7 +69,7 @@ export function AmbientAudio() {
         ref={ref}
         src={audio.src}
         loop
-        muted={true}
+        muted={false}
         playsInline
         preload="auto"
         onPlay={() => setPlaying(true)}
@@ -76,11 +79,15 @@ export function AmbientAudio() {
       <button
         type="button"
         onClick={toggle}
-        aria-label="Play music"
-        title="Play music"
+        aria-label={playing ? 'Pause music' : 'Play music'}
+        title={playing ? 'Pause music' : 'Play music'}
         className="grid h-11 w-11 place-items-center rounded-full text-muted transition hover:text-ink active:scale-95 sm:h-10 sm:w-10"
       >
-        <Volume2 className="h-5 w-5" strokeWidth={1.6} />
+        {playing ? (
+          <VolumeX className="h-5 w-5" strokeWidth={1.6} />
+        ) : (
+          <Volume2 className="h-5 w-5" strokeWidth={1.6} />
+        )}
       </button>
     </>
   )
