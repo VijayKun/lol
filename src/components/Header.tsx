@@ -1,7 +1,5 @@
 import { Eye } from 'lucide-react'
 import { useStore } from '../store'
-import { AmbientAudio } from './AmbientAudio'
-import { ThemeToggle } from './ThemeToggle'
 
 export function Header() {
   const { data } = useStore()
@@ -13,14 +11,12 @@ export function Header() {
         <button
           type="button"
           aria-label="View visitor count"
-          className="grid h-8 w-8 place-items-center rounded-full border border-line bg-surface/60 text-muted transition hover:text-ink active:scale-95"
+          className="relative grid h-8 w-8 place-items-center rounded-full border border-line bg-surface/60 text-muted transition hover:text-ink active:scale-95"
         >
           <Eye className="h-4 w-4" />
-          {visitorCount > 0 && (
-            <span className="absolute -top-1 -right-1 flex h-4.5 w-4.5 items-center justify-center rounded-full text-[10px] font-medium text-bg bg-ink">
-              {visitorCount > 99 ? '99+' : visitorCount}
-            </span>
-          )}
+          <div className="absolute -bottom-6 -left-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-medium text-bg bg-ink">
+            {visitorCount > 0 ? visitorCount : '0'}
+          </div>
         </button>
         
         {data.profile.status && (
@@ -32,11 +28,6 @@ export function Header() {
             <span className="max-w-[36vw] truncate">{data.profile.status}</span>
           </span>
         )}
-      </div>
-      
-      <div className="flex items-center gap-2">
-        {data.features.music && <AmbientAudio />}
-        <ThemeToggle />
       </div>
     </header>
   )
