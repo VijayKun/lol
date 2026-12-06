@@ -108,21 +108,27 @@ export function ProfileTab() {
 
         {showPreview && (
           <div className="rounded-[16px] border border-line bg-surface p-5">
-            <div className="flex items-center gap-4">
-              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-line bg-surface-strong">
-                {avatar.src && <img src={avatar.src} alt="" className="h-full w-full object-cover" />}
-              </div>
-              <div>
-                <div className="text-[22px] font-medium text-ink">
-                  {data.profile.name || 'your name'}
+            <a
+              href="#/"
+              className="block"
+              title="View your public profile"
+            >
+              <div className="flex items-center gap-4">
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-line bg-surface-strong">
+                  {avatar.src && <img src={avatar.src} alt="" className="h-full w-full object-cover" />}
                 </div>
-                {data.profile.status && (
-                  <div className="text-[14px] text-muted">
-                    {data.profile.status}
+                <div>
+                  <div className="text-[22px] font-medium text-ink">
+                    {data.profile.name || 'your name'}
                   </div>
-                )}
+                  {data.profile.status && (
+                    <div className="text-[14px] text-muted">
+                      {data.profile.status}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
+            </a>
             {data.profile.bio && (
               <p className="mt-4 text-[15px] text-ink">
                 {data.profile.bio}

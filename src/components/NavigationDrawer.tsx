@@ -81,7 +81,7 @@ export function NavigationDrawer({
 
   if (!open) return null
   
-  return (
+return (
     <>
       <div
         className="fixed inset-0 z-40 bg-black/60"
@@ -90,7 +90,7 @@ export function NavigationDrawer({
       />
       <aside
         ref={drawerRef}
-        className="fixed inset-y-0 left-0 z-50 w-[70%] max-w-[320px] bg-[#102744] transform transition-transform duration-300 ease-out translate-x-0"
+        className="fixed inset-y-0 left-0 z-50 w-[80%] max-w-[360px] bg-[#102744] transform transition-transform duration-300 ease-out translate-x-0"
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-[#243651] p-4">
@@ -129,7 +129,7 @@ export function NavigationDrawer({
                         onClose()
                       }}
                       className={cn(
-                        'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors',
+                        'flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left transition-colors',
                         isActive
                           ? 'bg-[#2870DF]/15 text-[#2870DF] font-medium'
                           : 'text-[#91A5C2] hover:bg-[#243651]/50 hover:text-[#E6EDF7]'
@@ -137,11 +137,11 @@ export function NavigationDrawer({
                     >
                       <Icon
                         className={cn(
-                          'h-5 w-5',
+                          'h-6 w-6',
                           isActive ? 'text-[#2870DF]' : 'text-[#91A5C2]'
                         )}
                       />
-                      <span className="text-sm leading-tight">{item.label}</span>
+                      <span className="text-base font-medium leading-tight">{item.label}</span>
                     </button>
                   )
                 })}
@@ -152,10 +152,10 @@ export function NavigationDrawer({
           <div className="border-t border-[#243651] p-4">
             <button
               type="button"
-              className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors text-[#91A5C2] hover:bg-[#243651]/50 hover:text-[#E6EDF7]"
+              className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left transition-colors text-[#91A5C2] hover:bg-[#243651]/50 hover:text-[#E6EDF7]"
             >
-              <LogOut className="h-5 w-5" />
-              <span className="text-sm">Logout</span>
+              <LogOut className="h-6 w-6" />
+              <span className="text-base font-medium">Logout</span>
             </button>
           </div>
         </div>
