@@ -39,33 +39,18 @@ export function BrandIcon({ icon, className = 'h-5 w-5', mono = false }: BrandIc
     )
   }
 
-  if (icon === 'threads' || icon === 'pinterest') {
-    if (icon === 'threads') {
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id={gradientId} x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#f7b23b" />
-              <stop offset="0.45" stopColor="#e0477e" />
-              <stop offset="1" stopColor="#8a3ab9" />
-            </linearGradient>
-          </defs>
-          <circle cx="12" cy="12" r="10" stroke={stroke} strokeWidth="1.7" />
-          <path d="M7 10.5c0-1.1.9-2 2-2h3v3H9v4h4V9h3V7H9c-1.1 0-2 .9-2 2v4.5H7v-7Z" stroke={stroke} strokeWidth="1.7" />
-        </svg>
-      )
-    }
-
+  if (icon === 'threads') {
     return (
-      <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id={gradientId} x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#cb4c3f" />
-            <stop offset="0.45" stopColor="#e60023" />
-            <stop offset="1" stopColor="#f7b23b" />
-          </linearGradient>
-        </defs>
-        <path d="M21 4H3v16h18V4Z" stroke={stroke} strokeWidth="1.7" />
+      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.48 2 2 6.48 2 12c0 4.53 2.96 8.35 7 9.79v-6.57L8.5 15h7l-1-5h-5V8h6V6.21C17.04 5.43 18.82 4 21 4v4l-3.5 2 1 5h5V12c0 3.31-2.69 6-6 6v4c4.42 0 8-3.58 8-8 0-3.58-2.33-6.61-5.5-7.47V6C18.87 5.26 20 4.15 20 3" />
+      </svg>
+    )
+  }
+
+  if (icon === 'pinterest') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.58 2 2 6.58 2 12c0 4.1 2.65 7.57 6.23 9.01-.09-.78-.17-2.01.04-2.92.18-.79 1.03-5.03 1.03-5.03s-.83-1.71-2.54-2.1c-.86-.35-1.8-.3-2.63-.06-.78.18-1.24.82-1.24 1.58 0 1.77 1.14 3.08 2.58 3.08.78 0 1.5-.65 1.5-1.44 0-.77-.55-2.06-1.58-2.42-.61-.31-1.25.03-1.25.68 0 .53.56.96.77 1.24.22.28.29.53.29.82-.06 3.18-3.31 4.92-6.65 5.38-.4.35-.9.7-.9 1.28 0 .95.3 1.73.75 2.14-.73.17-1.48.74-1.48 1.67 0 1.2.98 2.19 2.3 2.19.61 0 1.18-.32 1.44-.77.61 1.18 2.36 1.82 4.12 1.82 5.43 0 8-4.56 8-10.58 0-5.75-4.25-10.44-10-10.44Z" />
       </svg>
     )
   }
@@ -99,35 +84,21 @@ export function BrandIcon({ icon, className = 'h-5 w-5', mono = false }: BrandIc
 
 export function SocialTile({ icon }: { icon: SocialIcon }) {
   if (icon === 'threads' || icon === 'pinterest') {
-    const gradientId = `social-${icon}-${useId().replace(/:/g, '')}`
-    const stroke = `url(#${gradientId})`
-
-    if (icon === 'threads') {
-      return (
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id={gradientId} x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="#f7b23b" />
-              <stop offset="0.45" stopColor="#e0477e" />
-              <stop offset="1" stopColor="#8a3ab9" />
-            </linearGradient>
-          </defs>
-          <circle cx="12" cy="12" r="10" stroke={stroke} strokeWidth="1.7" />
-          <path d="M7 10.5c0-1.1.9-2 2-2h3v3H9v4h4V9h3V7H9c-1.1 0-2 .9-2 2v4.5H7v-7Z" stroke={stroke} strokeWidth="1.7" />
-        </svg>
-      )
-    }
-
+    const tileGradientId = `social-${icon}-${useId().replace(/:/g, '')}`
     return (
-      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <defs>
-          <linearGradient id={gradientId} x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#cb4c3f" />
-            <stop offset="0.45" stopColor="#e60023" />
-            <stop offset="1" stopColor="#f7b23b" />
+          <linearGradient id={tileGradientId} x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#f7b23b" />
+            <stop offset="0.45" stopColor="#e0477e" />
+            <stop offset="1" stopColor="#8a3ab9" />
           </linearGradient>
         </defs>
-        <path d="M21 4H3v16h18V4Z" stroke={stroke} strokeWidth="1.7" />
+        {icon === 'threads' ? (
+          <path d="M12 2C6.48 2 2 6.48 2 12c0 4.53 2.96 8.35 7 9.79v-6.57L8.5 15h7l-1-5h-5V8h6V6.21C17.04 5.43 18.82 4 21 4v4l-3.5 2 1 5h5V12c0 3.31-2.69 6-6 6v4c4.42 0 8-3.58 8-8 0-3.58-2.33-6.61-5.5-7.47V6C18.87 5.26 20 4.15 20 3" />
+        ) : (
+          <path d="M12 2C6.58 2 2 6.58 2 12c0 4.1 2.65 7.57 6.23 9.01-.09-.78-.17-2.01.04-2.92.18-.79 1.03-5.03 1.03-5.03s-.83-1.71-2.54-2.1c-.86-.35-1.8-.3-2.63-.06-.78.18-1.24.82-1.24 1.58 0 1.77 1.14 3.08 2.58 3.08.78 0 1.5-.65 1.5-1.44 0-.77-.55-2.06-1.58-2.42-.61-.31-1.25.03-1.25.68 0 .53.56.96.77 1.24.22.28.29.53.29.82-.06 3.18-3.31 4.92-6.65 5.38-.4.35-.9.7-.9 1.28 0 .95.3 1.73.75 2.14-.73.17-1.48.74-1.48 1.67 0 1.2.98 2.19 2.3 2.19.61 0 1.18-.32 1.44-.77.61 1.18 2.36 1.82 4.12 1.82 5.43 0 8-4.56 8-10.58 0-5.75-4.25-10.44-10-10.44Z" />
+        )}
       </svg>
     )
   }
