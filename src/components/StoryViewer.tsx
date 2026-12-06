@@ -147,7 +147,10 @@ export function StoryViewer({ stories, initialIndex, ownerName, ownerAvatar, onC
               src={media.src}
               className="absolute inset-0 h-full w-full object-cover"
               playsInline
+              muted
               autoPlay
+              loop
+              preload="metadata"
               onTimeUpdate={(event) => {
                 const { currentTime, duration } = event.currentTarget
                 setVideoProgress(duration > 0 ? currentTime / duration : 0)
