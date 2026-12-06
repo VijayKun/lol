@@ -15,7 +15,6 @@ import type {
 import { moveItem, uid } from './lib/utils'
 
 const STORAGE_KEY = 'rogor.data.v1'
-const THEME_MIGRATION_KEY = 'rogor.theme.black.v1'
 const TRACK_MIGRATION_KEY = 'rogor.track.carmichael.v1'
 const PROFILE_MIGRATION_KEY = 'rogor.profile.clean.v1'
 const STATUS_MIGRATION_KEY = 'rogor.profile.status-clean.v1'
@@ -44,11 +43,6 @@ function loadData(): SiteData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     const data = raw ? mergeData(JSON.parse(raw)) : structuredClone(defaultData)
-
-if (localStorage.getItem(THEME_MIGRATION_KEY) !== '1') {
-      data.settings.theme = 'light'
-      localStorage.setItem(THEME_MIGRATION_KEY, '1')
-    }
 
     if (localStorage.getItem(TRACK_MIGRATION_KEY) !== '1') {
       if (!data.track.audioUrl) {

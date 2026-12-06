@@ -98,8 +98,8 @@ function Dashboard({ onLock }: { onLock: () => void }) {
             <span className="hidden sm:inline">site</span>
           </a>
 
-          <span className="studio-display text-[25px] leading-none text-[var(--studio-ink)] sm:text-[28px]">
-            studio<span className="text-[var(--studio-accent)]">.rogor</span>
+<span className="studio-display text-[25px] leading-none text-[var(--studio-ink)] sm:text-[28px]">
+            dashboard<span className="text-[var(--studio-accent)]">.rogor</span>
           </span>
 
           <button type="button" onClick={onLock} aria-label="Lock studio" className="studio-icon-btn px-3 sm:px-4">
