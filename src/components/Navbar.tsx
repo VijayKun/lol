@@ -1,5 +1,6 @@
 import { Bell, Menu, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
+import { useStore } from '../store'
 
 export function Navbar({
   onMenuClick,
@@ -11,6 +12,8 @@ export function Navbar({
   initials?: string
 }) {
   const [showUserMenu, setShowUserMenu] = useState(false)
+  const { data } = useStore()
+  const messageCount = data.messages.filter((m) => m.name || m.text).length
 
   return (
     <header className="fixed top-0 z-40 h-14 w-full border-b border-[#243651] bg-[#111D35] px-4 sm:px-6">
@@ -27,10 +30,18 @@ export function Navbar({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-full border border-[#243651] bg-[#102744] text-[#E6EDF7] hover:bg-[#2870DF]/20"
-            aria-label="Notifications"
+            className="relative grid h-10 w-10 place-items-center rounded-full border border-[#243651] bg-[#102744] text-[#E6EDF7] hover:bg-[#2870DF]/20"
+            aria-label={`Notifications${messageCount > 0 ? ` (${messageCount})` : ''}`}
           >
             <Bell className="h-5 w-5" />
+            {messageCount > 0 && (
+              <span
+                className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#2870DF] text-[10px] font-medium text-[#102744]"
+                aria-hidden="true"
+              >
+                {messageCount > 9 ? '9+' : messageCount}
+              </span>
+            )}
           </button>
 
           <div className="relative">
@@ -57,6 +68,15 @@ export function Navbar({
 
             {showUserMenu && (
               <div className="absolute right-0 mt-2 w-48 rounded-xl border border-[#243651] bg-[#102744] p-2 shadow-lg">
+                {messageCount > 0 && (
+                  <button
+                    type="button"
+                    className="w-full rounded-lg px-3 py-2 mb-1 text-left text-sm text-[#E6EDF7] transition-colors hover:bg-[#243651]/50"
+                  >
+                    <div className="font-medium">New messages ({messageCount})</div>
+                    <div className="text-xs text-[#91A5C2]">Visitors have left notes</div>
+                  </button>
+                )}
                 <button
                   type="button"
                   className="w-full rounded-lg px-3 py-2 text-left text-sm text-[#E6EDF7] transition-colors hover:bg-[#243651]/50"

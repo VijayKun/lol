@@ -2,11 +2,7 @@ import {
   BookOpen,
   LogOut,
   MessageCircle,
-  Palette,
-  Star,
   User,
-  Share2,
-  Settings as SettingsIcon,
   type LucideIcon,
 } from 'lucide-react'
 import { useEffect, useRef } from 'react'
@@ -31,27 +27,12 @@ type NavigationItem = {
 
 const navigationGroups: NavigationGroup[] = [
   {
-    label: 'MAIN',
+    label: 'NAVIGATION',
     items: [
-      { key: 'profile', label: 'My Profile', icon: User },
-      { key: 'appearance', label: 'Customize Profile', icon: Palette },
+      { key: 'profile', label: 'Profile', icon: User },
+      { key: 'appearance', label: 'Customize Profile', icon: AudioWaveform },
+      { key: 'inbox', label: 'Inbox', icon: MessageCircle },
       { key: 'stories', label: 'Stories', icon: BookOpen },
-    ],
-  },
-  {
-    label: 'INTERACTIONS',
-    items: [
-      { key: 'inbox', label: 'Messages', icon: MessageCircle },
-      { key: 'socials', label: 'Social Links', icon: Share2 },
-      { key: 'confessions', label: 'Confessions', icon: Star },
-    ],
-  },
-  {
-    label: 'ACCOUNT',
-    items: [
-      { key: 'music', label: 'Background Music', icon: AudioWaveform },
-      { key: 'settings', label: 'Account Settings', icon: SettingsIcon },
-      { key: 'theme', label: 'Appearance', icon: Palette },
     ],
   },
 ]
