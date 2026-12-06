@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </defs>
+  <rect width="480" height="480" fill="#d9d3c7" />
+  <circle cx="240" cy="240" r="206" fill="#cfc7b8" />
+  <circle cx="240" cy="240" r="168" fill="#e8e3d9" />
+  <circle cx="240" cy="240" r="168" fill="none" stroke="#252520" stroke-opacity="0.12" stroke-width="1.5" />
+  <text x="244" y="322" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="250" fill="#252520" text-anchor="middle">r</text>
+  <circle cx="372" cy="120" r="5" fill="#85837c" />
+  <rect width="480" height="480" filter="url(#grain)" opacity="0.06" />
+</svg>

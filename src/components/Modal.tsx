@@ -1,0 +1,69 @@
+import { useEffect, useRef, type ReactNode } from 'react'
+import { X } from 'lucide-react'
+
+interface ModalProps {
+  open: boolean
+  onClose: () => void
+  title: string
+  subtitle?: string
+  children: ReactNode
+}
+
+export function Modal({ open, onClose, title, subtitle, children }: ModalProps) {
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    panelRef.current?.focus()
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open, onClose])
+
+  if (!open) return null
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6">
+      <div
+        className="absolute inset-0 animate-fade-in bg-[#2b2521]/40 backdrop-blur-[3px]"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className="relative z-10 flex max-h-[92svh] w-full max-w-[440px] animate-rise flex-col overflow-hidden rounded-t-[26px] border border-line bg-surface-2 shadow-soft outline-none sm:rounded-[22px]"
+      >
+        <div className="flex items-start justify-between gap-4 border-b border-line px-6 pb-4 pt-6 sm:px-7">
+          <div>
+            <h2 className="font-serif text-[27px] leading-none text-ink">{title}</h2>
+            {subtitle && <p className="mt-2 text-[12.5px] text-muted">{subtitle}</p>}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted transition hover:bg-bg hover:text-ink active:scale-95"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="overflow-y-auto overscroll-contain px-6 py-5 pb-[calc(1.25rem_+_env(safe-area-inset-bottom))] sm:px-7 sm:pb-5">
+          {children}
+        </div>
+      </div>
+    </div>
+  )
+}

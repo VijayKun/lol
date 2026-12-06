@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3e6dc" />
+      <stop offset="1" stop-color="#e6cdc6" />
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </defs>
+  <rect width="720" height="1280" fill="url(#sky4)" />
+  <circle cx="230" cy="330" r="170" fill="#efd6c6" opacity="0.85" />
+  <circle cx="500" cy="470" r="210" fill="#e2c3c6" opacity="0.6" />
+  <path d="M0 900 C180 820 360 980 720 880 L720 1280 L0 1280 Z" fill="#d8bdb4" opacity="0.55" />
+  <text x="60" y="1210" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="34" fill="#5a4f49" opacity="0.75">slow sunday</text>
+  <rect width="720" height="1280" filter="url(#grain)" opacity="0.07" />
+</svg>
