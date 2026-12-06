@@ -1,5 +1,5 @@
 ﻿import { useState, type FormEvent } from 'react'
-import { ArrowLeft, ArrowUpRight, Inbox, Lock, Music2, Palette, Power, Upload, User } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Inbox, Lock, Menu, Music2, Palette, Power, Upload, User } from 'lucide-react'
 import { ProfileTab } from './admin/ProfileTab'
 import { AppearanceTab } from './admin/AppearanceTab'
 import { MusicTab } from './admin/MusicTab'
@@ -39,15 +39,15 @@ function AuthGate({ onUnlock }: { onUnlock: () => void }) {
 
   return (
     <div className="studio grid min-h-svh place-items-center px-4 py-10">
-<form
+      <form
         onSubmit={submit}
-        className="studio-card w-full max-w-[430px] animate-rise rounded-[30px] p-5 sm:p-7"
+        className="studio-card w-full max-w-[430px] animate-rise rounded-[16px] sm:rounded-[30px] p-5 sm:p-7"
       >
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] text-[var(--studio-ink)]">
           <Lock className="h-6 w-6" strokeWidth={1.7} />
         </div>
         <p className="studio-display mt-5 text-center text-[38px] leading-[0.9] text-[var(--studio-ink)] sm:text-[48px]">
-          studio<span className="text-[var(--studio-accent)]">.rogor</span>
+          dashboard<span className="text-[var(--studio-accent)]">.rogor</span>
         </p>
         <p className="mt-3 text-center text-[13px] text-[var(--studio-muted)]">a small door, just for you.</p>
 
@@ -65,7 +65,7 @@ function AuthGate({ onUnlock }: { onUnlock: () => void }) {
         />
 
         {error && (
-          <p className="mt-2 text-center text-[13px] text-[var(--studio-spark-b)]">not quite. try again.</p>
+          <p className="mt-2 text-center text-[13px] text-[var(--studio-muted)]">not quite. try again.</p>
         )}
 
         <button type="submit" className="btn-primary mt-3 w-full">
@@ -82,23 +82,96 @@ function AuthGate({ onUnlock }: { onUnlock: () => void }) {
   )
 }
 
+function MobileMenu({ open, onClose, tab, setTab }: { 
+  open: boolean
+  onClose: () => void
+  tab: TabKey
+  setTab: (tab: TabKey) => void
+}) {
+  return (
+    <>
+      {open && (
+        <div
+          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm animate-fade-in"
+          onClick={onClose}
+          aria-hidden="true"
+        />
+      )}
+      <div
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-studio-panel shadow-xl transform transition-transform duration-300 ease-out ${
+          open ? 'translate-x-0' : '-translate-x-full'
+        }`}
+        aria-hidden={!open}
+      >
+        <div className="relative">
+          <button
+            type="button"
+            onClick={onClose}
+            className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] text-[var(--studio-ink)]"
+            aria-label="Close menu"
+          >
+            <Lock className="h-4 w-4" />
+          </button>
+          <nav className="mt-16 px-4 space-y-2">
+            {TABS.map((entry) => {
+              const Icon = entry.icon
+              const active = tab === entry.key
+              return (
+                <button
+                  key={entry.key}
+                  type="button"
+                  onClick={() => {
+                    setTab(entry.key)
+                    onClose()
+                  }}
+                  data-active={active}
+                  aria-pressed={active}
+                  className="flex w-full items-center gap-3 rounded-[12px] border px-4 py-3 text-left transition"
+                  style={{
+                    backgroundColor: active ? 'var(--studio-accent)' : 'var(--studio-panel)',
+                    borderColor: 'var(--studio-line)',
+                    color: active ? 'var(--studio-accent-ink)' : 'var(--studio-ink)',
+                  }}
+                >
+                  <Icon className="h-5 w-5" />
+                  <span className="text-[15px]">{entry.label}</span>
+                </button>
+              )
+            })}
+          </nav>
+        </div>
+      </div>
+    </>
+  )
+}
+
 function Dashboard({ onLock }: { onLock: () => void }) {
   const [tab, setTab] = useState<TabKey>('profile')
+  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <div className="studio min-h-svh">
       <header className="studio-header sticky top-0 z-20 border-b">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 pb-2.5 pt-3 sm:px-6">
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            className="sm:hidden inline-flex h-10 w-10 place-items-center rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] text-[var(--studio-ink)]"
+            aria-label="Open menu"
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+
           <a
             href="#/"
             aria-label="Back to the site"
-            className="studio-icon-btn px-3 sm:px-4"
+            className="studio-icon-btn px-3 sm:px-4 hidden sm:inline-flex"
           >
             <ArrowLeft className="h-4 w-4" />
             <span className="hidden sm:inline">site</span>
           </a>
 
-<span className="studio-display text-[25px] leading-none text-[var(--studio-ink)] sm:text-[28px]">
+          <span className="studio-display text-[25px] leading-none text-[var(--studio-ink)] sm:text-[28px]">
             dashboard<span className="text-[var(--studio-accent)]">.rogor</span>
           </span>
 
@@ -108,7 +181,7 @@ function Dashboard({ onLock }: { onLock: () => void }) {
           </button>
         </div>
 
-<nav className="mx-auto grid max-w-4xl grid-cols-2 sm:grid-cols-4 gap-1.5 px-3 pb-3 sm:flex sm:gap-2 sm:overflow-x-auto sm:px-6">
+        <nav className="mx-auto grid grid-cols-2 gap-1.5 px-3 pb-3 sm:grid-cols-4 sm:flex sm:gap-2 sm:overflow-x-auto sm:px-6">
           {TABS.map((entry) => {
             const Icon = entry.icon
             const active = tab === entry.key
@@ -119,7 +192,7 @@ function Dashboard({ onLock }: { onLock: () => void }) {
                 onClick={() => setTab(entry.key)}
                 data-active={active}
                 aria-pressed={active}
-                className="studio-tab flex min-h-[48px] touch-manipulation flex-col items-center justify-center gap-1 rounded-[12px] px-2 py-1.5 text-[11px] sm:min-h-11 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:py-2 sm:text-[12.5px]"
+                className="studio-tab flex min-h-[44px] touch-manipulation flex-col items-center justify-center gap-1 rounded-[12px] px-2 py-1.5 text-[11px] sm:min-h-11 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:py-2 sm:text-[12.5px]"
               >
                 <Icon className="h-4 w-4" />
                 {entry.label}
@@ -128,6 +201,13 @@ function Dashboard({ onLock }: { onLock: () => void }) {
           })}
         </nav>
       </header>
+
+      <MobileMenu
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        tab={tab}
+        setTab={setTab}
+      />
 
       <main className="mx-auto max-w-4xl px-3.5 pb-24 pt-5 sm:px-6 sm:py-9">
         {tab === 'profile' && <ProfileTab />}
