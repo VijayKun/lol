@@ -18,6 +18,26 @@ export function BackgroundLayer() {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [videoFailed, setVideoFailed] = useState(false)
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false)
+  const [canAutoplay, setCanAutoplay] = useState(false)
+
+  useEffect(() => {
+    const onFirstInteraction = () => {
+      setCanAutoplay(true)
+      window.removeEventListener('touchstart', onFirstInteraction)
+      window.removeEventListener('click', onFirstInteraction)
+      window.removeEventListener('keydown', onFirstInteraction)
+    }
+
+    window.addEventListener('touchstart', onFirstInteraction, { passive: true })
+    window.addEventListener('click', onFirstInteraction, { passive: true })
+    window.addEventListener('keydown', onFirstInteraction, { passive: true })
+
+    return () => {
+      window.removeEventListener('touchstart', onFirstInteraction)
+      window.removeEventListener('click', onFirstInteraction)
+      window.removeEventListener('keydown', onFirstInteraction)
+    }
+  }, [])
 
   useEffect(() => {
     setVideoFailed(false)
@@ -33,7 +53,7 @@ export function BackgroundLayer() {
 
     const timer = window.setTimeout(
       () => setShouldLoadVideo(true),
-      window.matchMedia('(max-width: 639px)').matches ? 500 : 250,
+      window.matchMedia('(max-width: 639px)').matches ? 300 : 250,
     )
     return () => window.clearTimeout(timer)
   }, [background.type, media.src])
@@ -42,18 +62,36 @@ export function BackgroundLayer() {
     if (!shouldLoadVideo || background.type !== 'video') return
     const video = videoRef.current
     if (!video) return
-    video.play().catch(() => undefined)
-  }, [background.type, media.src, shouldLoadVideo])
+
+    const tryPlay = () => {
+      video.play().catch(() => setVideoFailed(true))
+    }
+
+    if (canAutoplay) {
+      tryPlay()
+    } else {
+      const onInteraction = () => {
+        tryPlay()
+        window.removeEventListener('touchstart', onInteraction)
+        window.removeEventListener('click', onInteraction)
+      }
+      window.addEventListener('touchstart', onInteraction, { once: true })
+      window.addEventListener('click', onInteraction, { once: true })
+    }
+  }, [background.type, media.src, shouldLoadVideo, canAutoplay])
 
   useEffect(() => {
     if (!shouldLoadVideo || background.type !== 'video') return
+    const video = videoRef.current
+    if (!video) return
+
     const retry = () => {
-      const video = videoRef.current
-      if (video && video.paused) video.play().catch(() => undefined)
+      if (video.paused) video.play().catch(() => undefined)
     }
     window.addEventListener('pointerdown', retry, { once: true })
     window.addEventListener('touchstart', retry, { once: true })
     window.addEventListener('keydown', retry, { once: true })
+
     return () => {
       window.removeEventListener('pointerdown', retry)
       window.removeEventListener('touchstart', retry)
@@ -128,7 +166,7 @@ export function BackgroundLayer() {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           disablePictureInPicture
           onLoadedData={() => {}}
           onError={() => setVideoFailed(true)}
