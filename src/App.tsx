@@ -48,8 +48,14 @@ export default function App() {
       {showOverlay && (
         <div
           className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center cursor-pointer"
-          onClick={handleInteraction}
-          onTouchStart={handleInteraction}
+          onClick={(e) => {
+            e.stopPropagation()
+            handleInteraction()
+          }}
+          onTouchStart={(e) => {
+            e.stopPropagation()
+            handleInteraction()
+          }}
           role="button"
           tabIndex={0}
           aria-label="Click to continue"
