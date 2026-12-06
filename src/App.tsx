@@ -37,7 +37,7 @@ export default function App() {
     const timer = setTimeout(() => {
       setShowOverlay(false)
       setTimeout(() => setReady(true), 300)
-    }, 3000)
+    }, 10000)
     return () => clearTimeout(timer)
   }, [])
 
@@ -46,8 +46,8 @@ export default function App() {
   return (
     <>
       {showOverlay && (
-        <div
-          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center cursor-pointer"
+        <div 
+          className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center cursor-pointer"
           onClick={(e) => {
             e.stopPropagation()
             handleInteraction()
@@ -59,6 +59,7 @@ export default function App() {
           role="button"
           tabIndex={0}
           aria-label="Click to continue"
+          style={{ backdropFilter: 'blur(12px)' }}
         >
           <div className="text-center">
             <div className="mb-4 text-3xl font-bold text-white">rogor.fun</div>

@@ -1,9 +1,11 @@
+import { Users } from 'lucide-react'
 import { useStore } from '../store'
 import { AmbientAudio } from './AmbientAudio'
 import { ThemeToggle } from './ThemeToggle'
 
 export function Header() {
   const { data } = useStore()
+  const visitorCount = data.messages.filter((m) => m.name || m.text).length
 
   return (
     <header className="flex items-center justify-end gap-2 sm:gap-3">
@@ -17,6 +19,18 @@ export function Header() {
         </span>
       )}
       {data.features.music && <AmbientAudio />}
+      {visitorCount > 0 && (
+        <button
+          type="button"
+          aria-label={`View ${visitorCount} visitor message${visitorCount > 1 ? 's' : ''}`}
+          className="grid h-8 w-8 place-items-center rounded-full border border-line bg-surface/60 text-muted transition hover:text-ink active:scale-95"
+        >
+          <Users className="h-4 w-4" />
+          <span className="absolute -top-1 -right-1 flex h-4.5 w-4.5 items-center justify-center rounded-full text-[10px] font-medium text-bg bg-ink">
+            {visitorCount > 99 ? '99+' : visitorCount}
+          </span>
+        </button>
+      )}
       <ThemeToggle />
     </header>
   )
