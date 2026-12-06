@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+﻿import { useRef, type ReactNode } from 'react'
 import { Upload } from 'lucide-react'
 
 export function AdminCard({
@@ -13,15 +13,17 @@ export function AdminCard({
   children: ReactNode
 }) {
   return (
-    <section className="rounded-[18px] border border-line bg-surface/55 p-5 shadow-soft sm:p-6">
-      <div className="flex items-start justify-between gap-4">
+    <section className="studio-card rounded-[24px] p-4 sm:p-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div>
-          <h2 className="font-serif text-[26px] font-medium leading-none text-ink">{title}</h2>
-          {description && <p className="mt-2 text-[14px] text-muted">{description}</p>}
+          <h2 className="studio-display text-[30px] leading-[0.95] text-[var(--studio-ink)] sm:text-[36px]">
+            {title}
+          </h2>
+          {description && <p className="mt-2 max-w-[52ch] text-[13.5px] text-[var(--studio-muted)]">{description}</p>}
         </div>
         {action}
       </div>
-      <div className="mt-5 space-y-4">{children}</div>
+      <div className="mt-4 space-y-4 sm:mt-5">{children}</div>
     </section>
   )
 }
@@ -31,7 +33,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
     <div>
       <span className="label">{label}</span>
       {children}
-      {hint && <p className="mt-1.5 text-[12px] text-muted">{hint}</p>}
+      {hint && <p className="mt-1.5 text-[12px] text-[var(--studio-muted)]">{hint}</p>}
     </div>
   )
 }
@@ -53,16 +55,18 @@ export function Toggle({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="flex w-full items-center justify-between gap-4 rounded-[16px] border border-line bg-bg px-4 py-3.5 text-left transition hover:border-line-strong"
+      className="flex w-full items-center justify-between gap-4 rounded-[18px] border border-[var(--studio-line)] bg-[var(--studio-panel)] px-4 py-4 text-left transition hover:border-[var(--studio-line-strong)]"
     >
       <span>
-        <span className="block text-[15px] text-ink">{label}</span>
-        {description && <span className="mt-1 block text-[13px] text-muted">{description}</span>}
+        <span className="block text-[15px] text-[var(--studio-ink)]">{label}</span>
+        {description && (
+          <span className="mt-1 block text-[12.5px] leading-snug text-[var(--studio-muted)]">{description}</span>
+        )}
       </span>
       <span
         className={[
           'relative h-6 w-11 shrink-0 rounded-full transition',
-          checked ? 'bg-accent' : 'bg-line-strong',
+          checked ? 'bg-[var(--studio-accent)]' : 'bg-[var(--studio-line-strong)]',
         ].join(' ')}
       >
         <span

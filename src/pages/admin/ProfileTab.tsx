@@ -49,7 +49,7 @@ export function ProfileTab() {
         </div>
       </div>
 
-      {error && <p className="text-[13px] text-[#e08578]">{error}</p>}
+      {error && <p className="text-[13px] text-[var(--studio-spark-b)]">{error}</p>}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="name">
@@ -95,3 +95,4 @@ export function ProfileTab() {
     </AdminCard>
   )
 }
+

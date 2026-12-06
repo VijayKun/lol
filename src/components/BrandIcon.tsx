@@ -1,19 +1,21 @@
-import { useId } from 'react'
+﻿import { useId } from 'react'
 import { Link as LinkIcon, Mail } from 'lucide-react'
 import type { SocialIcon } from '../types'
 
 interface BrandIconProps {
   icon: SocialIcon
   className?: string
+  mono?: boolean
 }
 
-export function BrandIcon({ icon, className = 'h-5 w-5' }: BrandIconProps) {
+export function BrandIcon({ icon, className = 'h-5 w-5', mono = false }: BrandIconProps) {
   const gradientId = `rogor-ig-${useId().replace(/:/g, '')}`
 
   if (icon === 'mail') return <Mail className={className} strokeWidth={1.6} aria-hidden="true" />
   if (icon === 'link') return <LinkIcon className={className} strokeWidth={1.6} aria-hidden="true" />
 
   if (icon === 'instagram') {
+    const stroke = mono ? 'currentColor' : `url(#${gradientId})`
     return (
       <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
         <defs>
@@ -23,17 +25,9 @@ export function BrandIcon({ icon, className = 'h-5 w-5' }: BrandIconProps) {
             <stop offset="1" stopColor="#8a3ab9" />
           </linearGradient>
         </defs>
-        <rect
-          x="2.4"
-          y="2.4"
-          width="19.2"
-          height="19.2"
-          rx="5.4"
-          stroke={`url(#${gradientId})`}
-          strokeWidth="1.7"
-        />
-        <circle cx="12" cy="12" r="4.2" stroke={`url(#${gradientId})`} strokeWidth="1.7" />
-        <circle cx="17.2" cy="6.8" r="1.2" fill={`url(#${gradientId})`} />
+        <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="5.4" stroke={stroke} strokeWidth="1.7" />
+        <circle cx="12" cy="12" r="4.2" stroke={stroke} strokeWidth="1.7" />
+        <circle cx="17.2" cy="6.8" r="1.2" fill={stroke} />
       </svg>
     )
   }

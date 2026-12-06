@@ -18,7 +18,7 @@ export function SettingsTab() {
         />
         <Toggle
           label="music"
-          description="the little now-playing card."
+          description="background song, starts on arrival."
           checked={data.features.music}
           onChange={(value) => updateFeatures({ music: value })}
         />
@@ -27,12 +27,6 @@ export function SettingsTab() {
           description="anonymous notes form."
           checked={data.features.confessions}
           onChange={(value) => updateFeatures({ confessions: value })}
-        />
-        <Toggle
-          label="messages"
-          description="open message form."
-          checked={data.features.messages}
-          onChange={(value) => updateFeatures({ messages: value })}
         />
         <Toggle
           label="social links"

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { ArrowLeft, ArrowUpRight, Inbox, Lock, Music2, Palette, Power, Upload, User } from 'lucide-react'
 import { ProfileTab } from './admin/ProfileTab'
 import { AppearanceTab } from './admin/AppearanceTab'
@@ -38,16 +38,18 @@ function AuthGate({ onUnlock }: { onUnlock: () => void }) {
   }
 
   return (
-    <div className="grid min-h-svh place-items-center bg-bg px-4">
+    <div className="studio grid min-h-svh place-items-center px-4 py-10">
       <form
         onSubmit={submit}
-        className="w-full max-w-[420px] animate-rise rounded-[24px] border border-line bg-surface-2 p-8 shadow-soft"
+        className="studio-card w-full max-w-[430px] animate-rise rounded-[30px] p-6 sm:p-9"
       >
-        <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-bg text-ink">
-          <Lock className="h-6 w-6" />
+        <div className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] text-[var(--studio-ink)]">
+          <Lock className="h-6 w-6" strokeWidth={1.7} />
         </div>
-        <h1 className="mt-5 text-center font-serif text-[34px] font-semibold leading-none text-ink">studio</h1>
-        <p className="mt-2 text-center text-[14px] text-muted">a small door, just for you.</p>
+        <p className="studio-display mt-5 text-center text-[46px] leading-[0.9] text-[var(--studio-ink)] sm:text-[54px]">
+          studio<span className="text-[var(--studio-accent)]">.rogor</span>
+        </p>
+        <p className="mt-3 text-center text-[14px] text-[var(--studio-muted)]">a small door, just for you.</p>
 
         <input
           type="password"
@@ -59,17 +61,19 @@ function AuthGate({ onUnlock }: { onUnlock: () => void }) {
           placeholder="password"
           autoFocus
           aria-label="Password"
-          className="field mt-5 text-center"
+          className="field mt-6 text-center"
         />
 
-        {error && <p className="mt-2 text-center text-[13px] text-[#e08578]">not quite. try again.</p>}
+        {error && (
+          <p className="mt-2 text-center text-[13px] text-[var(--studio-spark-b)]">not quite. try again.</p>
+        )}
 
         <button type="submit" className="btn-primary mt-3 w-full">
           unlock
         </button>
         <a
           href="#/"
-          className="mt-4 inline-flex min-h-11 w-full items-center justify-center text-[12px] uppercase tracking-[0.16em] text-muted transition hover:text-ink"
+          className="mt-4 inline-flex min-h-11 w-full items-center justify-center text-[12px] uppercase tracking-[0.16em] text-[var(--studio-muted)] transition hover:text-[var(--studio-ink)]"
         >
           back to the site
         </a>
@@ -82,30 +86,29 @@ function Dashboard({ onLock }: { onLock: () => void }) {
   const [tab, setTab] = useState<TabKey>('profile')
 
   return (
-    <div className="min-h-svh bg-bg">
-      <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <div className="studio min-h-svh">
+      <header className="studio-header sticky top-0 z-20 border-b">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 pb-2.5 pt-3 sm:px-6">
           <a
             href="#/"
-            className="inline-flex min-h-11 items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-muted transition hover:text-ink"
+            aria-label="Back to the site"
+            className="studio-icon-btn px-3 sm:px-4"
           >
             <ArrowLeft className="h-4 w-4" />
-            site
+            <span className="hidden sm:inline">site</span>
           </a>
-          <span className="font-serif text-[22px] font-semibold leading-none text-ink">
-            studio<span className="text-muted">.rogor</span>
+
+          <span className="studio-display text-[25px] leading-none text-[var(--studio-ink)] sm:text-[28px]">
+            studio<span className="text-[var(--studio-accent)]">.rogor</span>
           </span>
-          <button
-            type="button"
-            onClick={onLock}
-            className="inline-flex min-h-11 items-center gap-1.5 text-[12px] uppercase tracking-[0.16em] text-muted transition hover:text-ink"
-          >
+
+          <button type="button" onClick={onLock} aria-label="Lock studio" className="studio-icon-btn px-3 sm:px-4">
             <Power className="h-4 w-4" />
-            lock
+            <span className="hidden sm:inline">lock</span>
           </button>
         </div>
 
-        <nav className="no-scrollbar mx-auto flex max-w-3xl gap-1.5 overflow-x-auto px-4 pb-2.5 sm:px-6">
+        <nav className="mx-auto grid max-w-4xl grid-cols-4 gap-1.5 px-3 pb-3 sm:flex sm:gap-2 sm:overflow-x-auto sm:px-6">
           {TABS.map((entry) => {
             const Icon = entry.icon
             const active = tab === entry.key
@@ -114,12 +117,9 @@ function Dashboard({ onLock }: { onLock: () => void }) {
                 key={entry.key}
                 type="button"
                 onClick={() => setTab(entry.key)}
-                className={[
-                  'inline-flex min-h-11 shrink-0 touch-manipulation items-center gap-2 rounded-full border px-4 py-2 text-[12.5px] transition active:scale-95',
-                  active
-                    ? 'border-ink bg-accent text-accent-ink'
-                    : 'border-line text-muted hover:border-line-strong hover:text-ink',
-                ].join(' ')}
+                data-active={active}
+                aria-pressed={active}
+                className="studio-tab flex min-h-[54px] touch-manipulation flex-col items-center justify-center gap-1 rounded-[14px] px-2 py-1.5 text-[10.5px] sm:min-h-11 sm:flex-row sm:gap-2 sm:rounded-full sm:px-4 sm:py-2 sm:text-[12.5px]"
               >
                 <Icon className="h-4 w-4" />
                 {entry.label}
@@ -129,7 +129,7 @@ function Dashboard({ onLock }: { onLock: () => void }) {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-3xl px-4 py-7 sm:px-6 sm:py-9">
+      <main className="mx-auto max-w-4xl px-3.5 pb-24 pt-5 sm:px-6 sm:py-9">
         {tab === 'profile' && <ProfileTab />}
         {tab === 'appearance' && <AppearanceTab />}
         {tab === 'music' && <MusicTab />}

@@ -32,7 +32,7 @@ export function Modal({ open, onClose, title, subtitle, children }: ModalProps) 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6">
       <div
-        className="absolute inset-0 animate-fade-in bg-black/65 backdrop-blur-[3px]"
+        className="absolute inset-0 animate-fade-in bg-black/40 backdrop-blur-md"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -43,7 +43,7 @@ export function Modal({ open, onClose, title, subtitle, children }: ModalProps) 
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="relative z-10 flex max-h-[92svh] w-full max-w-[480px] animate-rise flex-col overflow-hidden rounded-t-[28px] border border-line bg-surface-2 shadow-soft outline-none sm:rounded-[24px]"
+        className="glass-strong relative z-10 flex max-h-[92svh] w-full max-w-[480px] animate-rise flex-col overflow-hidden rounded-t-[28px] outline-none sm:rounded-[24px]"
       >
         <div className="flex items-start justify-between gap-4 border-b border-line px-6 pb-5 pt-6 sm:px-7">
           <div>

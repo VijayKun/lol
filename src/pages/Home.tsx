@@ -1,11 +1,8 @@
 import { BackgroundLayer } from '../components/BackgroundLayer'
 import { FloatingSocials } from '../components/FloatingSocials'
-import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
 import { InteractionSection } from '../components/InteractionSection'
-import { MusicPlayer } from '../components/MusicPlayer'
 import { ProfileSection } from '../components/ProfileSection'
-import { SectionLabel } from '../components/SectionLabel'
 import { Stories } from '../components/Stories'
 import { useStore } from '../store'
 
@@ -14,21 +11,13 @@ const GRAIN =
 
 export function Home() {
   const { data } = useStore()
-  const framed = data.background.type !== 'color' || data.background.color !== 'auto'
 
   return (
     <div className="relative min-h-svh">
       <BackgroundLayer />
 
       <div className="relative px-0 pb-[calc(7.5rem_+_env(safe-area-inset-bottom))] pt-[calc(0.75rem_+_env(safe-area-inset-top))] sm:px-6 sm:pb-10 sm:pt-12">
-        <article
-          className={[
-            'mx-auto min-h-svh w-full max-w-[680px] px-5 py-6 sm:min-h-0 sm:px-12 sm:py-14',
-            framed
-              ? 'bg-bg/90 backdrop-blur-[2px] sm:rounded-[14px] sm:border sm:border-line sm:bg-bg sm:shadow-soft sm:backdrop-blur-none'
-              : 'bg-bg',
-          ].join(' ')}
-        >
+        <article className="glass-panel mx-auto min-h-svh w-full max-w-[680px] px-5 py-6 sm:min-h-0 sm:rounded-[32px] sm:px-12 sm:py-14">
           <Header />
 
           <div className="mt-8 sm:mt-11">
@@ -41,18 +30,8 @@ export function Home() {
             </div>
           )}
 
-          {data.features.music && (
-            <div className="mt-10 sm:mt-14">
-              <SectionLabel>listen</SectionLabel>
-              <div className="mt-4">
-                <MusicPlayer />
-              </div>
-            </div>
-          )}
-
           <InteractionSection />
 
-          <Footer />
         </article>
       </div>
 

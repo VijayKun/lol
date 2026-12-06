@@ -72,7 +72,6 @@ export interface Features {
   music: boolean
   stories: boolean
   confessions: boolean
-  messages: boolean
   elsewhere: boolean
 }
 

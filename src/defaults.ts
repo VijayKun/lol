@@ -8,19 +8,19 @@ export const STORY_FALLBACKS = [
 
 export const defaultData: SiteData = {
   profile: {
-    name: 'Rogor',
+    name: 'Vijay',
     bio: '',
     avatarUrl: '/avatar.jpg',
     location: '',
     status: '',
   },
   background: {
-    type: 'color',
+    type: 'video',
     color: 'auto',
-    mediaUrl: '',
+    mediaUrl: '/dtla-night.mp4',
     fallbackUrl: '',
     blur: 0,
-    overlay: 0.4,
+    overlay: 0.35,
     overlayTint: 'dark',
     grain: true,
   },
@@ -103,7 +103,6 @@ export const defaultData: SiteData = {
     music: true,
     stories: true,
     confessions: true,
-    messages: true,
     elsewhere: true,
   },
   settings: {

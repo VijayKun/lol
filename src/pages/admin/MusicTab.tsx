@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Check, Trash2 } from 'lucide-react'
 import { useStore } from '../../store'
 import type { Track } from '../../types'
@@ -59,14 +59,14 @@ export function MusicTab() {
   }
 
   return (
-    <AdminCard title="music" description="the small song card. nothing plays until a visitor presses play.">
-      <div className="flex items-center gap-4 rounded-[14px] border border-line bg-bg p-3.5">
-        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[12px] border border-line bg-surface-2">
+    <AdminCard title="music" description="the background song. it starts when someone opens the page.">
+      <div className="flex items-center gap-4 rounded-[18px] border border-[var(--studio-line)] bg-[var(--studio-panel)] p-3.5 backdrop-blur-xl">
+        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[14px] border border-[var(--studio-line)] bg-[var(--studio-panel-strong)]">
           {artwork.src && <img src={artwork.src} alt="" className="h-full w-full object-cover" />}
         </div>
         <div className="min-w-0 flex-1">
           <p className="text-[9.5px] uppercase tracking-[0.22em] text-muted">now playing</p>
-          <p className="truncate font-serif text-[19px] leading-tight text-ink">
+          <p className="studio-display truncate text-[22px] leading-tight text-[var(--studio-ink)]">
             {draft.title || 'nothing yet'}
           </p>
           <p className="truncate text-[12px] text-muted">{draft.artist || 'a song will live here'}</p>
@@ -100,7 +100,7 @@ export function MusicTab() {
         </Field>
       </div>
 
-      <Field label="audio file" hint="upload your own track. it never autoplays with sound.">
+      <Field label="audio file" hint="upload your own track. browsers may wait for a first tap before sound starts.">
         <div className="flex flex-wrap items-center gap-2">
           <UploadButton
             accept="audio/*"
@@ -134,7 +134,7 @@ export function MusicTab() {
         </div>
       </Field>
 
-      {error && <p className="text-[11px] text-[#b4574a]">{error}</p>}
+      {error && <p className="text-[11px] text-[var(--studio-spark-b)]">{error}</p>}
 
       <div className="flex flex-wrap items-center gap-2 pt-1">
         <button type="button" onClick={publish} className="btn-primary">
@@ -154,3 +154,4 @@ export function MusicTab() {
     </AdminCard>
   )
 }
+

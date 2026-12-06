@@ -1,6 +1,8 @@
-import { ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react'
+﻿import { ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react'
 import { useStore } from '../../store'
 import type { SocialIcon } from '../../types'
+import { cn } from '../../lib/utils'
+import { socialTile } from '../../lib/socialTile'
 import { BrandIcon } from '../../components/BrandIcon'
 import { AdminCard } from './fields'
 
@@ -14,7 +16,7 @@ export function SocialsTab() {
       title="social links"
       description="these appear as floating icons — right side on desktop, a soft bar on mobile."
       action={
-        <button type="button" onClick={addSocial} className="btn-ghost">
+        <button type="button" onClick={addSocial} className="btn-ghost w-full sm:w-auto">
           <Plus className="h-4 w-4" />
           add
         </button>
@@ -25,34 +27,25 @@ export function SocialsTab() {
       )}
 
       {data.socials.map((social, index) => (
-        <div key={social.id} className="rounded-[16px] border border-line bg-bg p-4">
-          <div className="flex items-center gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink">
-              <BrandIcon icon={social.icon} className="h-5 w-5" />
+        <div key={social.id} className="rounded-[18px] border border-line bg-bg p-3.5 sm:p-4">
+          <div className="flex items-center gap-2.5">
+            <span
+              className={cn(
+                'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/30 bg-gradient-to-br text-white',
+                socialTile(social.icon),
+              )}
+            >
+              <BrandIcon icon={social.icon} mono className="h-5 w-5" />
             </span>
 
-            <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
-              <input
-                className="field"
-                value={social.label}
-                onChange={(event) => updateSocial(social.id, { label: event.target.value })}
-                placeholder="Label"
-                maxLength={40}
-                aria-label="Label"
-              />
-              <select
-                className="field appearance-none"
-                value={social.icon}
-                onChange={(event) => updateSocial(social.id, { icon: event.target.value as SocialIcon })}
-                aria-label="Icon"
-              >
-                {ICONS.map((icon) => (
-                  <option key={icon} value={icon}>
-                    {icon}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <input
+              className="field min-w-0 flex-1"
+              value={social.label}
+              onChange={(event) => updateSocial(social.id, { label: event.target.value })}
+              placeholder="Label"
+              maxLength={40}
+              aria-label="Label"
+            />
 
             <div className="flex shrink-0 items-center gap-0.5">
               <button
@@ -84,13 +77,27 @@ export function SocialsTab() {
             </div>
           </div>
 
-          <input
-            className="field mt-2 w-full"
-            value={social.url}
-            onChange={(event) => updateSocial(social.id, { url: event.target.value })}
-            placeholder="https://example.com/you"
-            aria-label="URL"
-          />
+          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+            <select
+              className="field appearance-none"
+              value={social.icon}
+              onChange={(event) => updateSocial(social.id, { icon: event.target.value as SocialIcon })}
+              aria-label="Icon"
+            >
+              {ICONS.map((icon) => (
+                <option key={icon} value={icon}>
+                  {icon}
+                </option>
+              ))}
+            </select>
+            <input
+              className="field w-full"
+              value={social.url}
+              onChange={(event) => updateSocial(social.id, { url: event.target.value })}
+              placeholder="https://example.com/you"
+              aria-label="URL"
+            />
+          </div>
         </div>
       ))}
     </AdminCard>

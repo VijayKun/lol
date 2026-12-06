@@ -1,13 +1,11 @@
-import { useEffect, useState, type FormEvent } from 'react'
+﻿import { useEffect, useState, type FormEvent } from 'react'
 import { Check } from 'lucide-react'
 import { useStore } from '../store'
-import { CONFESSION_CATEGORIES } from '../types'
 import { Modal } from './Modal'
 
 export function ConfessionForm({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { addConfession } = useStore()
   const [text, setText] = useState('')
-  const [category, setCategory] = useState<string>('thought')
   const [sent, setSent] = useState(false)
   const [cooldown, setCooldown] = useState(false)
 
@@ -19,7 +17,7 @@ export function ConfessionForm({ open, onClose }: { open: boolean; onClose: () =
     event.preventDefault()
     const value = text.trim()
     if (value.length < 2 || cooldown) return
-    addConfession(value, category)
+    addConfession(value)
     setText('')
     setSent(true)
     setCooldown(true)
@@ -49,7 +47,7 @@ export function ConfessionForm({ open, onClose }: { open: boolean; onClose: () =
               id="confession-text"
               value={text}
               onChange={(event) => setText(event.target.value)}
-              rows={5}
+              rows={6}
               maxLength={1000}
               placeholder="say it here — no name attached."
               className="field resize-none"
@@ -58,24 +56,6 @@ export function ConfessionForm({ open, onClose }: { open: boolean; onClose: () =
               <span>anonymous</span>
               <span>{text.length}/1000</span>
             </div>
-          </div>
-
-          <div>
-            <label htmlFor="confession-category" className="label">
-              a category
-            </label>
-            <select
-              id="confession-category"
-              value={category}
-              onChange={(event) => setCategory(event.target.value)}
-              className="field appearance-none"
-            >
-              {CONFESSION_CATEGORIES.map((option) => (
-                <option key={option} value={option}>
-                  {option}
-                </option>
-              ))}
-            </select>
           </div>
 
           <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">

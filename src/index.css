@@ -23,20 +23,25 @@
 }
 
 :root {
-  --c-bg: #f8f5ef;
-  --c-surface: #f0ebe2;
-  --c-surface-2: #f3eee6;
-  --c-ink: #35332f;
-  --c-muted: #999187;
-  --c-line: rgba(53, 51, 47, 0.12);
-  --c-line-strong: rgba(53, 51, 47, 0.24);
-  --c-accent: #35332f;
+  --c-bg: #f1ede5;
+  --c-surface: rgba(255, 255, 255, 0.55);
+  --c-surface-2: rgba(255, 255, 255, 0.7);
+  --c-ink: #2f2d29;
+  --c-muted: #756e64;
+  --c-line: rgba(47, 45, 41, 0.14);
+  --c-line-strong: rgba(47, 45, 41, 0.28);
+  --c-accent: #2f2d29;
   --c-accent-ink: #f8f5ef;
   --pastel-pink: #e7c3c7;
   --pastel-lavender: #cec4e3;
   --pastel-blue: #bacbdb;
   --pastel-sage: #c4cfba;
   --pastel-peach: #eed0b8;
+  --glass-panel-bg: rgba(255, 255, 255, 0.38);
+  --glass-panel-strong: rgba(255, 255, 255, 0.68);
+  --glass-card-bg: rgba(255, 255, 255, 0.35);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-sheen: rgba(255, 255, 255, 0.55);
   --soft-shadow: 0 24px 60px -30px rgba(53, 51, 47, 0.28);
   color-scheme: light;
   font-synthesis: none;
@@ -46,22 +51,88 @@
 }
 
 .dark {
-  --c-bg: #050505;
-  --c-surface: #0d0d0f;
-  --c-surface-2: #121214;
-  --c-ink: #f5f3ef;
-  --c-muted: #918e88;
-  --c-line: rgba(245, 243, 239, 0.1);
-  --c-line-strong: rgba(245, 243, 239, 0.24);
-  --c-accent: #f5f3ef;
-  --c-accent-ink: #050505;
+  --c-bg: #08080a;
+  --c-surface: rgba(255, 255, 255, 0.06);
+  --c-surface-2: rgba(255, 255, 255, 0.09);
+  --c-ink: #f7f5f1;
+  --c-muted: #b4b0a9;
+  --c-line: rgba(255, 255, 255, 0.16);
+  --c-line-strong: rgba(255, 255, 255, 0.3);
+  --c-accent: #f7f5f1;
+  --c-accent-ink: #08080a;
   --pastel-pink: #c98f96;
   --pastel-lavender: #b3a7d6;
   --pastel-blue: #93aec4;
   --pastel-sage: #a8b89a;
   --pastel-peach: #d6a986;
-  --soft-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+  --glass-panel-bg: rgba(14, 14, 17, 0.32);
+  --glass-panel-strong: rgba(18, 18, 21, 0.58);
+  --glass-card-bg: rgba(255, 255, 255, 0.07);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
+  --glass-sheen: rgba(255, 255, 255, 0.1);
+  --soft-shadow: 0 30px 90px -40px rgba(0, 0, 0, 0.9);
   color-scheme: dark;
+}
+
+.studio {
+  --font-studio-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-studio-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --studio-bg: #f4efe4;
+  --studio-panel: rgba(255, 255, 255, 0.6);
+  --studio-panel-strong: rgba(255, 255, 255, 0.84);
+  --studio-ink: #211e17;
+  --studio-muted: #6f685a;
+  --studio-line: rgba(33, 30, 23, 0.13);
+  --studio-line-strong: rgba(33, 30, 23, 0.26);
+  --studio-accent: #5b3df0;
+  --studio-accent-ink: #ffffff;
+  --studio-glow-a: rgba(255, 205, 99, 0.34);
+  --studio-glow-b: rgba(244, 145, 196, 0.26);
+  --studio-glow-c: rgba(127, 219, 184, 0.24);
+  --studio-spark-a: rgba(91, 61, 240, 0.95);
+  --studio-spark-b: rgba(255, 126, 187, 0.95);
+  --studio-shadow: rgba(75, 55, 28, 0.2);
+  --c-bg: var(--studio-bg);
+  --c-surface: var(--studio-panel);
+  --c-surface-2: var(--studio-panel-strong);
+  --c-ink: var(--studio-ink);
+  --c-muted: var(--studio-muted);
+  --c-line: var(--studio-line);
+  --c-line-strong: var(--studio-line-strong);
+  --c-accent: var(--studio-accent);
+  --c-accent-ink: var(--studio-accent-ink);
+  color: var(--studio-ink);
+  background-color: var(--studio-bg);
+  background-image:
+    radial-gradient(72% 54% at 4% -8%, var(--studio-glow-a), transparent 70%),
+    radial-gradient(58% 48% at 102% 2%, var(--studio-glow-b), transparent 72%),
+    radial-gradient(70% 52% at 48% 112%, var(--studio-glow-c), transparent 70%);
+  background-repeat: no-repeat;
+  font-family: var(--font-studio-sans);
+}
+
+.dark .studio {
+  --studio-bg: #0b0a11;
+  --studio-panel: rgba(28, 25, 38, 0.6);
+  --studio-panel-strong: rgba(24, 21, 33, 0.86);
+  --studio-ink: #f6f1ff;
+  --studio-muted: #aba2c0;
+  --studio-line: rgba(255, 255, 255, 0.14);
+  --studio-line-strong: rgba(255, 255, 255, 0.3);
+  --studio-accent: #d8ff72;
+  --studio-accent-ink: #111309;
+  --studio-glow-a: rgba(132, 88, 255, 0.22);
+  --studio-glow-b: rgba(255, 105, 189, 0.16);
+  --studio-glow-c: rgba(70, 210, 193, 0.14);
+  --studio-spark-a: rgba(216, 255, 114, 0.95);
+  --studio-spark-b: rgba(255, 126, 187, 0.95);
+  --studio-shadow: rgba(0, 0, 0, 0.75);
+}
+
+@media (min-width: 640px) {
+  .studio {
+    background-attachment: fixed;
+  }
 }
 
 @layer base {
@@ -107,8 +178,288 @@
 }
 
 @layer components {
+  .glass-panel {
+    background-color: var(--glass-panel-bg);
+    background-image: linear-gradient(135deg, var(--glass-sheen), rgba(255, 255, 255, 0) 46%);
+    border: 1px solid var(--c-line);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      var(--soft-shadow);
+    -webkit-backdrop-filter: blur(44px) saturate(180%);
+    backdrop-filter: blur(44px) saturate(180%);
+  }
+
+  .glass-card {
+    background-color: var(--glass-card-bg);
+    background-image: linear-gradient(135deg, var(--glass-sheen), rgba(255, 255, 255, 0) 60%);
+    border: 1px solid var(--c-line);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 20px 50px -36px rgba(0, 0, 0, 0.8);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+  }
+
+  .glass-strong {
+    background-color: var(--glass-panel-strong);
+    background-image: linear-gradient(135deg, var(--glass-sheen), rgba(255, 255, 255, 0) 55%);
+    border: 1px solid var(--c-line-strong);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 40px 120px -40px rgba(0, 0, 0, 0.9);
+    -webkit-backdrop-filter: blur(52px) saturate(190%);
+    backdrop-filter: blur(52px) saturate(190%);
+  }
+
+  .studio-display {
+    font-family: var(--font-studio-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .studio-card {
+    position: relative;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.12), transparent 46%),
+      var(--studio-panel);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 26px 70px -46px var(--studio-shadow);
+    -webkit-backdrop-filter: blur(30px) saturate(175%);
+    backdrop-filter: blur(30px) saturate(175%);
+  }
+
+  .studio-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      var(--studio-line-strong),
+      transparent 32%,
+      var(--studio-glow-b) 66%,
+      var(--studio-accent)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0.52;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .studio-card::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 2;
+    border-radius: inherit;
+    background-image:
+      radial-gradient(circle at 5% 7%, var(--studio-spark-a) 0 1px, transparent 1.7px),
+      radial-gradient(circle at 95% 6%, var(--studio-spark-b) 0 1.2px, transparent 1.9px),
+      radial-gradient(circle at 98% 53%, var(--studio-spark-a) 0 0.9px, transparent 1.6px),
+      radial-gradient(circle at 91% 95%, var(--studio-spark-b) 0 1px, transparent 1.7px),
+      radial-gradient(circle at 8% 93%, var(--studio-spark-a) 0 1.1px, transparent 1.8px),
+      radial-gradient(circle at 1% 46%, var(--studio-spark-b) 0 0.9px, transparent 1.6px);
+    background-repeat: no-repeat;
+    opacity: 0.5;
+    pointer-events: none;
+    animation: studio-sparkle 5.5s ease-in-out infinite;
+  }
+
+  .studio-card:hover::before {
+    opacity: 0.85;
+  }
+
+  .studio-header {
+    border-color: var(--studio-line);
+    background: color-mix(in srgb, var(--studio-bg) 74%, transparent);
+    -webkit-backdrop-filter: blur(30px) saturate(170%);
+    backdrop-filter: blur(30px) saturate(170%);
+  }
+
+  .studio-tab {
+    border: 1px solid var(--studio-line);
+    background: color-mix(in srgb, var(--studio-panel) 58%, transparent);
+    color: var(--studio-muted);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.15s ease;
+  }
+
+  .studio-tab:hover {
+    border-color: var(--studio-line-strong);
+    color: var(--studio-ink);
+  }
+
+  .studio-tab:active {
+    transform: scale(0.96);
+  }
+
+  .studio-tab[data-active="true"] {
+    border-color: transparent;
+    background: var(--studio-accent);
+    color: var(--studio-accent-ink);
+    box-shadow: 0 14px 32px -16px color-mix(in srgb, var(--studio-accent) 72%, transparent);
+  }
+
+  .studio-icon-btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    touch-action: manipulation;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border: 1px solid var(--studio-line);
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--studio-panel) 62%, transparent);
+    padding: 0.6rem 0.9rem;
+    color: var(--studio-muted);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .studio-icon-btn:hover {
+    border-color: var(--studio-line-strong);
+    background: var(--studio-panel);
+    color: var(--studio-ink);
+  }
+
+  .studio .field {
+    border-color: var(--studio-line);
+    border-radius: 14px;
+    background: var(--studio-panel);
+    color: var(--studio-ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .studio .field::placeholder {
+    color: color-mix(in srgb, var(--studio-muted) 62%, transparent);
+  }
+
+  .studio .field:focus {
+    border-color: var(--studio-accent);
+    background: var(--studio-panel-strong);
+  }
+
+  .studio .label {
+    color: var(--studio-muted);
+  }
+
+  .studio .btn-primary {
+    background: var(--studio-accent);
+    color: var(--studio-accent-ink);
+    box-shadow: 0 16px 34px -18px color-mix(in srgb, var(--studio-accent) 75%, transparent);
+  }
+
+  .studio .btn-ghost {
+    border-color: var(--studio-line);
+    background: var(--studio-panel);
+    color: var(--studio-ink);
+  }
+
+  .studio .btn-ghost:hover {
+    border-color: var(--studio-line-strong);
+    background: var(--studio-panel-strong);
+  }
+
+  .studio .btn-quiet {
+    color: var(--studio-muted);
+  }
+
+  .studio .btn-quiet:hover {
+    color: var(--studio-ink);
+  }
+
+  .confess-card {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(150deg, rgba(255, 255, 255, 0.16), transparent 46%),
+      var(--glass-card-bg);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 24px 60px -42px rgba(0, 0, 0, 0.85);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    backdrop-filter: blur(30px) saturate(180%);
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease;
+  }
+
+  .confess-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from 160deg,
+      var(--pastel-pink),
+      var(--pastel-lavender),
+      var(--pastel-blue),
+      var(--pastel-sage),
+      var(--pastel-peach),
+      var(--pastel-pink)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0.55;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .confess-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    background-image:
+      radial-gradient(circle at 7% 12%, rgba(255, 255, 255, 0.95) 0 1.1px, transparent 1.9px),
+      radial-gradient(circle at 93% 9%, var(--pastel-pink) 0 1.3px, transparent 2.1px),
+      radial-gradient(circle at 97% 55%, var(--pastel-lavender) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 89% 93%, rgba(255, 255, 255, 0.9) 0 1.1px, transparent 1.9px),
+      radial-gradient(circle at 11% 91%, var(--pastel-blue) 0 1.2px, transparent 2px),
+      radial-gradient(circle at 2% 48%, var(--pastel-peach) 0 1px, transparent 1.8px);
+    background-repeat: no-repeat;
+    opacity: 0.55;
+    pointer-events: none;
+    animation: confess-sparkle 4.8s ease-in-out infinite;
+  }
+
+  .confess-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 32px 78px -36px rgba(201, 143, 150, 0.55);
+  }
+
+  .confess-card:hover::before {
+    opacity: 0.95;
+  }
+
   .field {
-    @apply w-full rounded-none border-x-0 border-t-0 border-b border-line bg-transparent px-0 py-3.5 text-[17px] text-ink transition-colors placeholder:text-muted/50 focus:border-ink focus:outline-none;
+    @apply w-full rounded-[14px] border border-line bg-surface px-4 py-3.5 text-[17px] text-ink transition-colors placeholder:text-muted/60 focus:border-line-strong focus:bg-surface-2 focus:outline-none;
+    box-shadow: inset 0 1px 0 var(--glass-highlight);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
   }
 
   .label {
@@ -120,7 +471,9 @@
   }
 
   .btn-ghost {
-    @apply inline-flex min-h-11 touch-manipulation items-center justify-center gap-2 rounded-full border border-line px-5 py-3 text-[13px] uppercase tracking-[0.12em] text-ink transition hover:border-line-strong hover:bg-surface;
+    @apply inline-flex min-h-11 touch-manipulation items-center justify-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-[13px] uppercase tracking-[0.12em] text-ink transition hover:border-line-strong hover:bg-surface-2;
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    backdrop-filter: blur(20px) saturate(150%);
   }
 
   .btn-quiet {
@@ -236,6 +589,30 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes confess-sparkle {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.998);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.002);
+  }
+}
+
+@keyframes studio-sparkle {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.998);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.002);
   }
 }
 

@@ -1,49 +1,111 @@
+import { useEffect, useRef, useState } from 'react'
+import { X } from 'lucide-react'
 import { useStore } from '../store'
 import { useMediaUrl } from '../lib/useMediaUrl'
 
 export function ProfileSection() {
   const { data } = useStore()
   const avatar = useMediaUrl(data.profile.avatarUrl)
+  const [photoOpen, setPhotoOpen] = useState(false)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+
+  const closePhoto = () => {
+    setPhotoOpen(false)
+    triggerRef.current?.focus()
+  }
+
+  useEffect(() => {
+    if (!photoOpen) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setPhotoOpen(false)
+        triggerRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [photoOpen])
 
   return (
-    <section className="flex flex-col items-center pt-7 text-center sm:pt-11">
-      <div className="relative">
-        <div className="rounded-full border border-line bg-surface/70 p-2 shadow-soft">
-          <div className="h-28 w-28 overflow-hidden rounded-full bg-surface sm:h-32 sm:w-32">
-            {avatar.src ? (
-              <img
-                src={avatar.src}
-                alt={data.profile.name}
-                className="h-full w-full object-cover"
-                loading="eager"
-                decoding="async"
-              />
-            ) : (
-              <div className="h-full w-full animate-pulse bg-surface-2" />
-            )}
-          </div>
+    <>
+      <section className="flex flex-col items-center pt-7 text-center sm:pt-11">
+        <div className="relative">
+          {avatar.src ? (
+            <button
+              ref={triggerRef}
+              type="button"
+              onClick={() => setPhotoOpen(true)}
+              aria-label="View profile photo"
+              className="group block cursor-zoom-in rounded-full border border-line bg-surface/60 p-2 shadow-soft backdrop-blur-2xl transition hover:border-line-strong active:scale-[0.99]"
+            >
+              <span className="block h-28 w-28 overflow-hidden rounded-full bg-surface sm:h-32 sm:w-32">
+                <img
+                  src={avatar.src}
+                  alt={data.profile.name}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                  loading="eager"
+                  decoding="async"
+                />
+              </span>
+            </button>
+          ) : (
+            <div className="rounded-full border border-line bg-surface/60 p-2 shadow-soft backdrop-blur-2xl">
+              <div className="h-28 w-28 animate-pulse rounded-full bg-surface-2 sm:h-32 sm:w-32" />
+            </div>
+          )}
+          <span className="absolute -bottom-0.5 -right-0.5 grid h-7 w-7 place-items-center rounded-full border-2 border-bg bg-sage shadow-sm">
+            <span className="h-2 w-2 rounded-full bg-ink/40" />
+          </span>
         </div>
-        <span className="absolute -bottom-0.5 -right-0.5 grid h-7 w-7 place-items-center rounded-full border-2 border-bg bg-sage shadow-sm">
-          <span className="h-2 w-2 rounded-full bg-ink/40" />
-        </span>
-      </div>
 
-      <h1 className="mt-6 font-serif text-[56px] font-semibold leading-[0.94] tracking-[-0.035em] text-ink sm:text-[72px]">
-        {data.profile.name}
-      </h1>
+        <h1 className="mt-6 font-serif text-[56px] font-semibold leading-[0.94] tracking-[-0.035em] text-ink sm:text-[72px]">
+          {data.profile.name}
+        </h1>
 
-      {data.profile.bio && (
-        <p className="mt-4 max-w-[34ch] text-[17px] leading-relaxed text-muted sm:text-[18px]">
-          {data.profile.bio}
-        </p>
+        {data.profile.bio && (
+          <p className="mt-4 max-w-[34ch] text-[17px] leading-relaxed text-muted sm:text-[18px]">
+            {data.profile.bio}
+          </p>
+        )}
+
+        {data.profile.location && (
+          <p className="mt-5 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.2em] text-muted/90">
+            <span className="h-1.5 w-1.5 rounded-full bg-blush" />
+            {data.profile.location}
+          </p>
+        )}
+      </section>
+
+      {photoOpen && avatar.src && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${data.profile.name} profile photo`}
+          onClick={closePhoto}
+          className="fixed inset-0 z-[60] flex animate-fade-in items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
+        >
+          <button
+            type="button"
+            onClick={closePhoto}
+            aria-label="Close profile photo"
+            autoFocus
+            className="absolute right-[calc(0.75rem_+_env(safe-area-inset-right))] top-[calc(0.75rem_+_env(safe-area-inset-top))] z-20 grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white/80 backdrop-blur transition hover:bg-white/20 hover:text-white active:scale-95"
+          >
+            <X className="h-6 w-6" />
+          </button>
+          <img
+            src={avatar.src}
+            alt={`${data.profile.name} profile photo`}
+            onClick={(event) => event.stopPropagation()}
+            className="relative z-10 max-h-[calc(100svh-6rem)] max-w-full animate-rise rounded-[20px] object-contain shadow-soft sm:max-h-[86svh] sm:max-w-[86vw]"
+          />
+        </div>
       )}
-
-      {data.profile.location && (
-        <p className="mt-5 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.2em] text-muted/90">
-          <span className="h-1.5 w-1.5 rounded-full bg-blush" />
-          {data.profile.location}
-        </p>
-      )}
-    </section>
+    </>
   )
 }

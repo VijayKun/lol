@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+﻿import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { defaultData } from './defaults'
 import type {
   BackgroundSettings,
@@ -20,6 +20,8 @@ const TRACK_MIGRATION_KEY = 'rogor.track.carmichael.v1'
 const PROFILE_MIGRATION_KEY = 'rogor.profile.clean.v1'
 const STATUS_MIGRATION_KEY = 'rogor.profile.status-clean.v1'
 const AVATAR_MIGRATION_KEY = 'rogor.avatar.photo.v1'
+const NAME_MIGRATION_KEY = 'rogor.profile.name-vijay.v1'
+const BACKGROUND_MIGRATION_KEY = 'rogor.background.dtla.v1'
 
 function mergeData(raw: unknown): SiteData {
   if (!raw || typeof raw !== 'object') return defaultData
@@ -57,7 +59,7 @@ function loadData(): SiteData {
     }
 
     if (localStorage.getItem(PROFILE_MIGRATION_KEY) !== '1') {
-      if (data.profile.bio === 'a collection of little things — soft light, late songs, and the quiet in between.') {
+      if (data.profile.bio === 'a collection of little things â€” soft light, late songs, and the quiet in between.') {
         data.profile.bio = ''
       }
       if (data.profile.location === 'earth, lately') {
@@ -71,6 +73,31 @@ function loadData(): SiteData {
         data.profile.status = ''
       }
       localStorage.setItem(STATUS_MIGRATION_KEY, '1')
+    }
+
+    if (localStorage.getItem(NAME_MIGRATION_KEY) !== '1') {
+      if (data.profile.name === 'Rogor' || data.profile.name === 'rogor') {
+        data.profile.name = 'Vijay'
+      }
+      localStorage.setItem(NAME_MIGRATION_KEY, '1')
+    }
+
+    if (localStorage.getItem(BACKGROUND_MIGRATION_KEY) !== '1') {
+      if (
+        data.background.type === 'color' &&
+        data.background.color === 'auto' &&
+        !data.background.mediaUrl &&
+        !data.background.fallbackUrl
+      ) {
+        data.background = {
+          ...data.background,
+          type: 'video',
+          mediaUrl: defaultData.background.mediaUrl,
+          overlay: defaultData.background.overlay,
+          overlayTint: defaultData.background.overlayTint,
+        }
+      }
+      localStorage.setItem(BACKGROUND_MIGRATION_KEY, '1')
     }
 
     if (localStorage.getItem(AVATAR_MIGRATION_KEY) !== '1') {
@@ -107,7 +134,7 @@ export interface StoreValue {
   updateStory: (id: string, patch: Partial<Story>) => void
   removeStory: (id: string) => void
   moveStory: (id: string, direction: -1 | 1) => void
-  addConfession: (text: string, category: string) => void
+  addConfession: (text: string) => void
   removeConfession: (id: string) => void
   addMessage: (name: string, text: string) => void
   removeMessage: (id: string) => void
@@ -126,7 +153,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setStorageWarning(null)
     } catch {
       setStorageWarning(
-        'Browser storage is full. Large uploads may not be saved — paste a URL instead, or connect Supabase in Phase 3.',
+        'Browser storage is full. Large uploads may not be saved â€” paste a URL instead, or connect Supabase in Phase 3.',
       )
     }
   }, [data])
@@ -207,11 +234,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return { ...current, stories: moveItem(current.stories, index, direction) }
     })
 
-  const addConfession = (text: string, category: string) => {
+  const addConfession = (text: string) => {
     const entry: Confession = {
       id: uid(),
       text: text.trim(),
-      category,
+      category: 'thought',
       createdAt: new Date().toISOString(),
     }
     setData((current) => ({ ...current, confessions: [entry, ...current.confessions] }))
@@ -272,3 +299,4 @@ export function useStore(): StoreValue {
   if (!context) throw new Error('useStore must be used inside StoreProvider')
   return context
 }
+
