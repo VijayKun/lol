@@ -12,51 +12,38 @@ function readRoute(): Route {
   return 'home'
 }
 
-let isOverlayActive = false
-
 export default function App() {
   const [route, setRoute] = useState<Route>(readRoute())
   const [showOverlay, setShowOverlay] = useState(true)
   const [ready, setReady] = useState(false)
+  const [blockClicks, setBlockClicks] = useState(false)
 
   useEffect(() => {
     const sync = () => setRoute(readRoute())
     window.addEventListener('popstate', sync)
     window.addEventListener('hashchange', sync)
-
-    const stopPropagation = (e: Event) => {
-      if (isOverlayActive) {
-        e.stopPropagation()
-      }
-    }
-
-    if (showOverlay) {
-      isOverlayActive = true
-      document.addEventListener('mousedown', stopPropagation, true)
-      document.addEventListener('touchstart', stopPropagation, true)
-    }
-
     return () => {
-      isOverlayActive = false
       window.removeEventListener('popstate', sync)
       window.removeEventListener('hashchange', sync)
-      document.removeEventListener('mousedown', stopPropagation, true)
-      document.removeEventListener('touchstart', stopPropagation, true)
     }
-  }, [showOverlay])
+  }, [])
 
-  const handleInteraction = () => {
-    isOverlayActive = false
+  const handleInteraction = (e: React.SyntheticEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
     setHasInteracted(true)
     setShowOverlay(false)
-    setTimeout(() => setReady(true), 300)
+    setBlockClicks(true)
+    setTimeout(() => {
+      setBlockClicks(false)
+      setReady(true)
+    }, 400)
   }
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      isOverlayActive = false
       setShowOverlay(false)
-      setTimeout(() => setReady(true), 300)
+      setReady(true)
     }, 10000)
     return () => clearTimeout(timer)
   }, [])
@@ -66,22 +53,27 @@ export default function App() {
   return (
     <>
       {showOverlay && (
-        <div 
-          className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center cursor-pointer"
+        <div
+          className="fixed inset-0 z-50 flex cursor-pointer items-center justify-center bg-black/60 select-none"
           onClick={handleInteraction}
-          onTouchStart={handleInteraction}
+          onPointerDown={handleInteraction}
           role="button"
           tabIndex={0}
           aria-label="Click to continue"
           style={{ backdropFilter: 'blur(12px)' }}
         >
-          <div className="text-center">
+          <div className="pointer-events-none text-center">
             <div className="mb-4 text-3xl font-bold text-white">rogor.fun</div>
             <div className="text-gray-400">click to continue</div>
           </div>
         </div>
       )}
-      <div style={{ opacity: ready ? 1 : 0, transition: 'opacity 0.5s ease' }}>
+
+      {blockClicks && (
+        <div className="fixed inset-0 z-40 bg-transparent" />
+      )}
+
+      <div style={{ opacity: ready ? 1 : 0, transition: 'opacity 0.4s ease' }}>
         {children}
       </div>
     </>
