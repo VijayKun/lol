@@ -15,13 +15,12 @@ export function AmbientAudio() {
 
     element.volume = 0.7
 
-    const tryPlayUnmuted = () => {
-      element.muted = false
+    const tryPlay = () => {
       element.play().catch(() => undefined)
     }
 
     const onInteraction = () => {
-      tryPlayUnmuted()
+      tryPlay()
       setPlaying(true)
       document.removeEventListener('touchstart', onInteraction, true)
       document.removeEventListener('click', onInteraction, true)
@@ -34,7 +33,7 @@ export function AmbientAudio() {
 
     const isDesktop = window.matchMedia('(pointer: fine)').matches
     if (isDesktop && window.innerWidth >= 640) {
-      tryPlayUnmuted()
+      tryPlay()
       setPlaying(true)
     }
 
@@ -56,9 +55,8 @@ export function AmbientAudio() {
       return
     }
 
-    element.muted = false
-    setPlaying(true)
     element.play().catch(() => undefined)
+    setPlaying(true)
   }
 
   if (!data.features.music || !audio.src) return null
@@ -69,7 +67,7 @@ export function AmbientAudio() {
         ref={ref}
         src={audio.src}
         loop
-        muted={false}
+        muted={true}
         playsInline
         preload="auto"
         onPlay={() => setPlaying(true)}
