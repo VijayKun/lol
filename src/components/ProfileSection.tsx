@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import { Check, X } from 'lucide-react'
 import { useStore } from '../store'
 import { useMediaUrl } from '../lib/useMediaUrl'
 
@@ -58,8 +58,8 @@ export function ProfileSection() {
               <div className="h-28 w-28 animate-pulse rounded-full bg-surface-2 sm:h-32 sm:w-32" />
             </div>
           )}
-          <span className="absolute -bottom-0.5 -right-0.5 grid h-7 w-7 place-items-center rounded-full border-2 border-bg bg-sage shadow-sm">
-            <span className="h-2 w-2 rounded-full bg-ink/40" />
+          <span className="absolute -bottom-0.5 -right-0.5 grid h-7 w-7 place-items-center rounded-full border-2 border-bg bg-[#2870DF] text-white shadow-sm">
+            <Check className="h-3.5 w-3.5 stroke-[3]" />
           </span>
         </div>
 
