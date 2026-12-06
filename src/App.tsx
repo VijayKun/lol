@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Admin } from './pages/Admin'
 import { Home } from './pages/Home'
 import { setHasInteracted } from './components/AmbientAudio'
@@ -16,16 +16,41 @@ export default function App() {
   const [route, setRoute] = useState<Route>(readRoute())
   const [showOverlay, setShowOverlay] = useState(true)
   const [ready, setReady] = useState(false)
+  const overlayRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const sync = () => setRoute(readRoute())
     window.addEventListener('popstate', sync)
     window.addEventListener('hashchange', sync)
+    
+    const handleTouchStart = (e: TouchEvent) => {
+      if (overlayRef.current && !overlayRef.current.contains(e.target as Node)) {
+        return
+      }
+      e.preventDefault()
+      handleInteraction()
+    }
+    
+    const handleClick = (e: MouseEvent) => {
+      if (overlayRef.current && !overlayRef.current.contains(e.target as Node)) {
+        return
+      }
+      e.preventDefault()
+      handleInteraction()
+    }
+    
+    if (showOverlay) {
+      document.addEventListener('touchend', handleTouchStart, { capture: true })
+      document.addEventListener('click', handleClick, { capture: true })
+    }
+    
     return () => {
       window.removeEventListener('popstate', sync)
       window.removeEventListener('hashchange', sync)
+      document.removeEventListener('touchend', handleTouchStart, { capture: true })
+      document.removeEventListener('click', handleClick, { capture: true })
     }
-  }, [])
+  }, [showOverlay])
 
   const handleInteraction = () => {
     setHasInteracted(true)
@@ -47,15 +72,10 @@ export default function App() {
     <>
       {showOverlay && (
         <div 
+          ref={overlayRef}
           className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center cursor-pointer"
-          onClick={(e) => {
-            e.stopPropagation()
-            handleInteraction()
-          }}
-          onTouchStart={(e) => {
-            e.stopPropagation()
-            handleInteraction()
-          }}
+          onClick={handleInteraction}
+          onTouchStart={handleInteraction}
           role="button"
           tabIndex={0}
           aria-label="Click to continue"
