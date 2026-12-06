@@ -114,8 +114,8 @@ export function NavigationDrawer({
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-[#243651] p-4">
             <div>
-              <div className="text-lg font-semibold text-[#E6EDF7]">Rogor</div>
-              <div className="text-xs text-[#91A5C2]">Dashboard</div>
+              <div className="text-2xl font-medium text-[#E6EDF7]">Rogor</div>
+              <div className="text-xs text-[#91A5C2] uppercase tracking-wider">Dashboard</div>
             </div>
             <button
               type="button"
@@ -133,7 +133,7 @@ export function NavigationDrawer({
           <nav className="flex-1 overflow-y-auto p-2">
             {navigationGroups.map((group) => (
               <div key={group.label} className="mb-4">
-                <div className="mb-1 px-3 text-xs uppercase tracking-[0.1em] text-[#91A5C2]">
+                <div className="mb-1 px-3 text-xs uppercase tracking-[0.12em] text-[#91A5C2] font-medium">
                   {group.label}
                 </div>
                 {group.items.map((item) => {
@@ -160,7 +160,7 @@ export function NavigationDrawer({
                           isActive ? 'text-[#2870DF]' : 'text-[#91A5C2]'
                         )}
                       />
-                      <span className="text-sm">{item.label}</span>
+                      <span className="text-sm leading-tight">{item.label}</span>
                     </button>
                   )
                 })}
