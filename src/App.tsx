@@ -63,7 +63,7 @@ export default function App() {
           style={{ backdropFilter: 'blur(12px)' }}
         >
           <div className="pointer-events-none text-center">
-            <div className="mb-4 text-3xl font-bold text-white">rogor.fun</div>
+            <div className="mb-4 text-3xl font-bold text-white">^_^</div>
             <div className="text-gray-400">click to continue</div>
           </div>
         </div>
