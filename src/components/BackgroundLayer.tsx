@@ -12,6 +12,7 @@ export function BackgroundLayer() {
   const fallback = useMediaUrl(background.fallbackUrl)
   const videoRef = useRef<HTMLVideoElement>(null)
   const [videoFailed, setVideoFailed] = useState(false)
+  const [videoLoaded, setVideoLoaded] = useState(false)
 
   const baseColor = background.color === 'auto' ? 'var(--c-bg)' : background.color
   const tint = background.overlayTint === 'dark' ? '#0b0b09' : '#f6f1e6'
@@ -35,10 +36,6 @@ export function BackgroundLayer() {
       video.play().catch(() => setVideoFailed(true))
     }
 
-    const onCanPlay = () => {
-      tryPlay()
-    }
-
     const onInteraction = () => {
       tryPlay()
       window.removeEventListener('touchstart', onInteraction)
@@ -46,14 +43,19 @@ export function BackgroundLayer() {
       window.removeEventListener('keydown', onInteraction)
     }
 
-    video.addEventListener('canplaythrough', onCanPlay)
-    
+    video.addEventListener('loadeddata', () => {
+      setVideoLoaded(true)
+    })
+
+    video.addEventListener('error', () => {
+      setVideoFailed(true)
+    })
+
     window.addEventListener('touchstart', onInteraction, { once: true })
     window.addEventListener('click', onInteraction, { once: true })
     window.addEventListener('keydown', onInteraction, { once: true })
 
     return () => {
-      video.removeEventListener('canplaythrough', onCanPlay)
       window.removeEventListener('touchstart', onInteraction)
       window.removeEventListener('click', onInteraction)
       window.removeEventListener('keydown', onInteraction)
@@ -66,11 +68,11 @@ export function BackgroundLayer() {
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
       style={{ backgroundColor: baseColor }}
     >
-      {shouldShowFallback && fallback.src && (
+      {(shouldShowFallback || (!videoLoaded && isVideo && hasVideoSource)) && fallback.src && (
         <img
           src={fallback.src}
           alt=""
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover transition-opacity duration-300"
           style={mediaStyle}
           decoding="async"
           fetchPriority="high"
