@@ -13,10 +13,10 @@ export function AdminCard({
   children: ReactNode
 }) {
   return (
-    <section className="studio-card rounded-[16px] sm:rounded-[24px] p-4 sm:p-5">
-      <div className="flex flex-col gap-2.5 sm:gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+    <section className="studio-card rounded-[16px] sm:rounded-[24px] p-4 sm:p-6">
+      <div className="flex flex-col gap-2 sm:gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div>
-          <h2 className="studio-display text-[24px] sm:text-[30px] leading-[0.95] text-[var(--studio-ink)]">
+          <h2 className="studio-display text-[22px] sm:text-[28px] leading-[0.95] text-[var(--studio-ink)]">
             {title}
           </h2>
           {description && (
@@ -27,7 +27,7 @@ export function AdminCard({
         </div>
         {action}
       </div>
-      <div className="mt-3.5 sm:mt-4 space-y-4">{children}</div>
+      <div className="mt-4 sm:mt-5 space-y-4">{children}</div>
     </section>
   )
 }
@@ -35,9 +35,15 @@ export function AdminCard({
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <div>
-      <span className="label">{label}</span>
+      <label className="block text-[12px] uppercase tracking-[0.1em] text-[var(--studio-muted)]">
+        {label}
+      </label>
       {children}
-      {hint && <p className="mt-1.5 text-[12px] text-[var(--studio-muted)]">{hint}</p>}
+      {hint && (
+        <p className="mt-1 text-[11px] text-[var(--studio-muted)]">
+          {hint}
+        </p>
+      )}
     </div>
   )
 }
@@ -54,33 +60,29 @@ export function Toggle({
   onChange: (value: boolean) => void
 }) {
   return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      onClick={() => onChange(!checked)}
-      className="flex w-full items-center justify-between gap-4 rounded-[18px] border border-[var(--studio-line)] bg-[var(--studio-panel)] px-4 py-3 text-left transition hover:border-[var(--studio-line-strong)] min-h-[44px]"
-    >
-      <span>
-        <span className="block text-[14px] text-[var(--studio-ink)] sm:text-[15px]">{label}</span>
+    <div className="flex items-center justify-between rounded-[16px] border border-[var(--studio-line)] bg-[var(--studio-panel)] px-4 py-3 transition hover:border-[var(--studio-line-strong)]">
+      <div>
+        <div className="text-[14px] text-[var(--studio-ink)]">{label}</div>
         {description && (
-          <span className="mt-1 block text-[12px] leading-snug text-[var(--studio-muted)]">{description}</span>
+          <div className="text-[12px] text-[var(--studio-muted)]">{description}</div>
         )}
-      </span>
-      <span
-        className={[
-          'relative h-6 w-11 shrink-0 rounded-full transition',
-          checked ? 'bg-[var(--studio-accent)]' : 'bg-[var(--studio-line-strong)]',
-        ].join(' ')}
+      </div>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        onClick={() => onChange(!checked)}
+        className="relative h-6 w-11 rounded-full transition"
+        style={{
+          backgroundColor: checked ? 'var(--studio-accent)' : 'var(--studio-line)',
+        }}
       >
         <span
-          className={[
-            'absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-all',
-            checked ? 'left-[22px]' : 'left-0.5',
-          ].join(' ')}
+          className="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform"
+          style={{ transform: checked ? 'translateX(14px)' : 'translateX(1px)' }}
         />
-      </span>
-    </button>
+      </button>
+    </div>
   )
 }
 
@@ -114,7 +116,7 @@ export function UploadButton({
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={busy}
-        className="btn-ghost disabled:opacity-50 min-h-[44px] px-3 text-[13px] sm:text-[14px]"
+        className="inline-flex items-center gap-1.5 rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] px-3 py-1.5 text-[13px] text-[var(--studio-ink)] transition hover:border-[var(--studio-line-strong)] disabled:opacity-50"
       >
         <Upload className="h-4 w-4" />
         {busy ? 'uploading…' : label}
