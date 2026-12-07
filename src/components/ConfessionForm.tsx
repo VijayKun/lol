@@ -8,21 +8,35 @@ export function ConfessionForm({ open, onClose }: { open: boolean; onClose: () =
   const [text, setText] = useState('')
   const [sent, setSent] = useState(false)
   const [cooldown, setCooldown] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
-    if (open) setSent(false)
+    if (open) {
+      setSent(false)
+      setError('')
+    }
   }, [open])
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const value = text.trim()
-    if (value.length < 2 || cooldown) return
-    addConfession(value)
-    setText('')
-    setSent(true)
-    setCooldown(true)
-    window.setTimeout(() => setCooldown(false), 15000)
+    if (value.length < 2 || cooldown || sending) return
+    setSending(true)
+    setError('')
+    try {
+      await addConfession(value)
+      setText('')
+      setSent(true)
+      setCooldown(true)
+      window.setTimeout(() => setCooldown(false), 15000)
+    } catch {
+      setError('that note did not arrive. try again.')
+    } finally {
+      setSending(false)
+    }
   }
+
 
   return (
     <Modal open={open} onClose={onClose} title="confess something" subtitle="no name, no login, no trace.">
@@ -56,17 +70,19 @@ export function ConfessionForm({ open, onClose }: { open: boolean; onClose: () =
               <span>anonymous</span>
               <span>{text.length}/1000</span>
             </div>
+            {error && <p className="mt-2 text-[12px] text-[#b4574a]">{error}</p>}
           </div>
 
           <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[13px] text-muted">no login. no trace.</p>
             <button
               type="submit"
-              disabled={text.trim().length < 2 || cooldown}
+              disabled={text.trim().length < 2 || cooldown || sending}
               className="btn-primary w-full sm:w-auto"
             >
-              {cooldown ? 'sent' : 'send quietly'}
+              {sending ? 'sending…' : cooldown ? 'sent' : 'send quietly'}
             </button>
+
           </div>
         </form>
       )}

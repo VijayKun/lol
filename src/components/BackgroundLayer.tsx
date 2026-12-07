@@ -12,6 +12,9 @@ export function BackgroundLayer() {
   const fallback = useMediaUrl(background.fallbackUrl)
   const videoRef = useRef<HTMLVideoElement>(null)
   const [videoFailed, setVideoFailed] = useState(false)
+  const [desktop, setDesktop] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(min-width: 640px)').matches,
+  )
 
   const baseColor = background.color === 'auto' ? 'var(--c-bg)' : background.color
   const tint = background.overlayTint === 'dark' ? '#0b0b09' : '#f6f1e6'
@@ -23,24 +26,69 @@ export function BackgroundLayer() {
 
   const isDefaultVideo = media.src === DEFAULT_MOBILE_VIDEO || media.src === DEFAULT_DESKTOP_VIDEO
   const isVideo = background.type === 'video'
-  const hasVideoSource = Boolean(media.src)
+  const videoSrc = isDefaultVideo
+    ? desktop
+      ? DEFAULT_DESKTOP_VIDEO
+      : DEFAULT_MOBILE_VIDEO
+    : media.src
+  const hasVideoSource = Boolean(videoSrc)
 
   const shouldShowFallback = isVideo && videoFailed
 
   useEffect(() => {
+    const query = window.matchMedia('(min-width: 640px)')
+    const update = () => setDesktop(query.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  useEffect(() => {
     const video = videoRef.current
     if (!video || !isVideo || !hasVideoSource) return
+    setVideoFailed(false)
 
-    video.addEventListener('loadeddata', () => {
-      video.play().catch(() => setVideoFailed(true))
-    })
+    const play = () => {
+      video.muted = true
+      video.playsInline = true
+      const result = video.play()
+      if (result) result.catch(() => undefined)
+    }
 
-    video.addEventListener('error', () => {
-      setVideoFailed(true)
-    })
+    const fail = () => setVideoFailed(true)
+    video.addEventListener('loadeddata', play)
+    video.addEventListener('canplay', play)
+    video.addEventListener('error', fail)
+    play()
 
-    video.play().catch(() => setVideoFailed(true))
-  }, [isVideo, hasVideoSource])
+    return () => {
+      video.removeEventListener('loadeddata', play)
+      video.removeEventListener('canplay', play)
+      video.removeEventListener('error', fail)
+    }
+  }, [isVideo, hasVideoSource, videoSrc])
+
+  useEffect(() => {
+    if (!isVideo) return
+    const resume = () => {
+      const video = videoRef.current
+      if (video && video.paused) {
+        video.muted = true
+        const result = video.play()
+        if (result) result.catch(() => undefined)
+      }
+    }
+    document.addEventListener('pointerdown', resume)
+    return () => document.removeEventListener('pointerdown', resume)
+  }, [isVideo, videoSrc])
+
+  const retryPlay = () => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = true
+    video.playsInline = true
+    const result = video.play()
+    if (result) result.catch(() => undefined)
+  }
 
   return (
     <div
@@ -59,11 +107,11 @@ export function BackgroundLayer() {
         />
       )}
 
-      {isVideo && hasVideoSource && (
+      {isVideo && hasVideoSource && !videoFailed && (
         <video
-          key={media.src}
+          key={videoSrc}
           ref={videoRef}
-          src={isDefaultVideo ? undefined : media.src}
+          src={videoSrc}
           poster={fallback.src || undefined}
           className="absolute inset-0 h-full w-full object-cover"
           style={mediaStyle}
@@ -73,16 +121,10 @@ export function BackgroundLayer() {
           playsInline
           preload="auto"
           disablePictureInPicture
-          onLoadedData={() => {}}
+          onLoadedData={retryPlay}
+          onCanPlay={retryPlay}
           onError={() => setVideoFailed(true)}
-        >
-          {isDefaultVideo && (
-            <>
-              <source src={DEFAULT_DESKTOP_VIDEO} media="(min-width: 640px)" />
-              <source src={DEFAULT_MOBILE_VIDEO} />
-            </>
-          )}
-        </video>
+        />
       )}
 
       {!isVideo && background.type === 'image' && hasVideoSource && (

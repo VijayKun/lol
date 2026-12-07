@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720">
+  <defs>
+    <linearGradient id="sunday-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8ead7" />
+      <stop offset="0.55" stop-color="#ecc8aa" />
+      <stop offset="1" stop-color="#c78f78" />
+    </linearGradient>
+    <radialGradient id="sunday-glow" cx="30%" cy="22%" r="65%">
+      <stop offset="0" stop-color="#fff9ea" stop-opacity="0.95" />
+      <stop offset="1" stop-color="#fff3dc" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sunday-cup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf7ec" />
+      <stop offset="1" stop-color="#d9b49c" />
+    </linearGradient>
+    <filter id="sunday-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </defs>
+  <rect width="720" height="720" fill="url(#sunday-bg)" />
+  <circle cx="190" cy="160" r="360" fill="url(#sunday-glow)" />
+  <path d="M0 512h720v208H0Z" fill="#a96f62" opacity="0.55" />
+  <path d="M0 512h720" stroke="#6d443d" stroke-opacity="0.2" stroke-width="2" />
+  <path d="M548 236c64 0 92 62 48 110" fill="none" stroke="#8f5f51" stroke-opacity="0.28" stroke-width="12" stroke-linecap="round" />
+  <ellipse cx="360" cy="520" rx="214" ry="44" fill="#f8eee0" />
+  <ellipse cx="360" cy="514" rx="214" ry="44" fill="#e4c3ad" />
+  <ellipse cx="360" cy="512" rx="156" ry="28" fill="#b6816e" />
+  <path d="M238 338h244l-28 168c-6 34-36 58-94 58s-88-24-94-58Z" fill="url(#sunday-cup)" />
+  <path d="M238 338h244l-8 44c-66 24-158 26-228 0Z" fill="#fffaf1" opacity="0.8" />
+  <path d="M482 366c58-6 72 92 10 104" fill="none" stroke="#e2c0a8" stroke-width="26" stroke-linecap="round" />
+  <path d="M302 276c-22-26 22-44 0-72" fill="none" stroke="#fff8ec" stroke-opacity="0.8" stroke-width="12" stroke-linecap="round" />
+  <path d="M360 268c-24-28 24-46 0-78" fill="none" stroke="#fff8ec" stroke-opacity="0.9" stroke-width="13" stroke-linecap="round" />
+  <path d="M418 278c-22-26 22-44 0-72" fill="none" stroke="#fff8ec" stroke-opacity="0.75" stroke-width="11" stroke-linecap="round" />
+  <circle cx="578" cy="176" r="5" fill="#fff7e8" opacity="0.8" />
+  <circle cx="610" cy="212" r="3" fill="#fff7e8" opacity="0.6" />
+  <rect width="720" height="720" filter="url(#sunday-grain)" opacity="0.07" />
+</svg>

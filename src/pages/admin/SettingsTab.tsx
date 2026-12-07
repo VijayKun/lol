@@ -1,11 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Moon, RotateCcw, Sun } from 'lucide-react'
 import { useStore } from '../../store'
-import { AdminCard, Toggle } from './fields'
+import { getAdminToken, setAdminToken } from '../../lib/contentApi'
+import { AdminCard, Field, Toggle } from './fields'
 
 export function SettingsTab() {
   const { data, updateFeatures, updateSettings, resetAll, storageWarning } = useStore()
   const [confirming, setConfirming] = useState(false)
+  const [token, setToken] = useState('')
+
+  useEffect(() => {
+    setToken(getAdminToken())
+  }, [])
 
   return (
     <div className="space-y-4">
@@ -67,11 +73,25 @@ export function SettingsTab() {
         </div>
       </AdminCard>
 
+      <AdminCard title="content api" description="the token that unlocks story edits and moderation.">
+        <Field label="admin token" hint="stored only in this browser. must match the server's ADMIN_TOKEN.">
+          <input
+            type="password"
+            className="field"
+            value={token}
+            onChange={(event) => setToken(event.target.value)}
+            onBlur={() => setAdminToken(token)}
+            placeholder="server admin token"
+            autoComplete="off"
+          />
+        </Field>
+      </AdminCard>
+
       <AdminCard title="security" description="a soft lock, for now.">
         <p className="text-[12px] leading-relaxed text-muted">
           The dashboard password is set with the <code className="text-ink">VITE_ADMIN_PASSWORD</code> environment
           variable. Without one, the default is <code className="text-ink">askmefuck</code>. This is a client-side gate —
-          real accounts and server checks arrive with Supabase in Phase 3.
+          story and confession writes are checked by the server.
         </p>
       </AdminCard>
 

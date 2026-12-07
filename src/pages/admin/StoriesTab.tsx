@@ -3,10 +3,10 @@ import { ChevronDown, ChevronUp, Trash2 } from 'lucide-react'
 import { useStore } from '../../store'
 import type { Story } from '../../types'
 import { STORY_FALLBACKS } from '../../defaults'
-import { managedUrl, useMediaUrl } from '../../lib/useMediaUrl'
-import { putMedia } from '../../lib/idb'
+import { useMediaUrl } from '../../lib/useMediaUrl'
+import { uploadStoryMedia } from '../../lib/contentApi'
 import { optimizeImageBlob } from '../../lib/media'
-import { formatRelative, uid } from '../../lib/utils'
+import { formatRelative } from '../../lib/utils'
 import { AdminCard, Field, UploadButton } from './fields'
 
 function StoryRow({ story, index, total }: { story: Story; index: number; total: number }) {
@@ -34,7 +34,7 @@ function StoryRow({ story, index, total }: { story: Story; index: number; total:
       <div className="flex shrink-0 items-center gap-0.5">
         <button
           type="button"
-          onClick={() => moveStory(story.id, -1)}
+          onClick={() => void moveStory(story.id, -1)}
           disabled={index === 0}
           aria-label="Move up"
           className="grid h-7 w-7 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-ink disabled:opacity-30"
@@ -43,7 +43,7 @@ function StoryRow({ story, index, total }: { story: Story; index: number; total:
         </button>
         <button
           type="button"
-          onClick={() => moveStory(story.id, 1)}
+          onClick={() => void moveStory(story.id, 1)}
           disabled={index === total - 1}
           aria-label="Move down"
           className="grid h-7 w-7 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-ink disabled:opacity-30"
@@ -52,7 +52,7 @@ function StoryRow({ story, index, total }: { story: Story; index: number; total:
         </button>
         <button
           type="button"
-          onClick={() => removeStory(story.id)}
+          onClick={() => void removeStory(story.id)}
           aria-label="Delete story"
           className="grid h-7 w-7 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-ink"
         >
@@ -78,16 +78,15 @@ export function StoriesTab() {
     setError('')
     try {
       const isVideo = file.type.startsWith('video/')
-      const id = uid()
       let blob: Blob = file
       if (!isVideo) blob = await optimizeImageBlob(file, 2000, 0.84)
-      await putMedia(id, blob)
-      const url = managedUrl(id)
-      addStory({
+      const uploaded = await uploadStoryMedia(blob)
+      await addStory({
         title: title.trim() || (isVideo ? 'a small clip' : 'a small moment'),
-        thumbnailUrl: isVideo ? '' : url,
-        mediaUrl: url,
+        thumbnailUrl: isVideo ? '' : uploaded.url,
+        mediaUrl: uploaded.url,
         mediaType: isVideo ? 'video' : 'image',
+        mediaKey: uploaded.key,
       })
       setTitle('')
     } catch {

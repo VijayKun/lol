@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720">
+  <defs>
+    <linearGradient id="street-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2d3b45" />
+      <stop offset="0.55" stop-color="#182129" />
+      <stop offset="1" stop-color="#090d11" />
+    </linearGradient>
+    <radialGradient id="street-lamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe6ad" stop-opacity="0.9" />
+      <stop offset="0.38" stop-color="#f5c376" stop-opacity="0.42" />
+      <stop offset="1" stop-color="#f5c376" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="street-road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f3942" />
+      <stop offset="1" stop-color="#0b1014" />
+    </linearGradient>
+    <filter id="street-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+  </defs>
+  <rect width="720" height="720" fill="url(#street-sky)" />
+  <path d="M0 430V110l150 34v286Z" fill="#131b22" />
+  <path d="M720 430V110l-150 34v286Z" fill="#10171d" />
+  <path d="M0 480h720v240H0Z" fill="url(#street-road)" />
+  <path d="M294 480h132l158 240H136Z" fill="#1c262e" />
+  <path d="M338 480h44l30 240h-104Z" fill="#39444c" opacity="0.4" />
+  <path d="M360 480v240" stroke="#efe1bd" stroke-opacity="0.35" stroke-width="5" stroke-dasharray="24 28" />
+  <circle cx="360" cy="270" r="210" fill="url(#street-lamp)" />
+  <path d="M348 270v270" stroke="#0a0e12" stroke-width="16" stroke-linecap="round" />
+  <path d="M360 300c-48 0-78-30-78-62 0-34 34-62 78-62s78 28 78 62c0 32-30 62-78 62Z" fill="#ffdf9f" />
+  <path d="M360 306c-28 0-46-18-46-36 0-21 20-37 46-37s46 16 46 37c0 18-18 36-46 36Z" fill="#fff6d9" />
+  <path d="M346 300h28l-6 22h-16Z" fill="#10161c" />
+  <g fill="#f7e5bb" opacity="0.7">
+    <circle cx="184" cy="212" r="3" />
+    <circle cx="542" cy="190" r="2.5" />
+    <circle cx="590" cy="310" r="2" />
+  </g>
+  <rect width="720" height="720" filter="url(#street-grain)" opacity="0.09" />
+</svg>

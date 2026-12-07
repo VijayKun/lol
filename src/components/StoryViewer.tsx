@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
-import { Loader2, X } from 'lucide-react'
+import { Loader2, Play, X } from 'lucide-react'
 import type { Story } from '../types'
 import { useMediaUrl } from '../lib/useMediaUrl'
 import { formatRelative } from '../lib/utils'
@@ -21,6 +21,7 @@ export function StoryViewer({ stories, initialIndex, ownerName, ownerAvatar, onC
   const [paused, setPaused] = useState(false)
   const [token, setToken] = useState(0)
   const [videoProgress, setVideoProgress] = useState(0)
+  const [needsTap, setNeedsTap] = useState(false)
   const dialogRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const pressStart = useRef<{ time: number; x: number; y: number } | null>(null)
@@ -48,7 +49,19 @@ export function StoryViewer({ stories, initialIndex, ownerName, ownerAvatar, onC
   useEffect(() => {
     setVideoProgress(0)
     setPaused(false)
+    setNeedsTap(false)
   }, [index])
+
+  const playVideo = useCallback(() => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = true
+    video.playsInline = true
+    const result = video.play()
+    if (result) {
+      result.then(() => setNeedsTap(false)).catch(() => setNeedsTap(true))
+    }
+  }, [])
 
   useEffect(() => {
     const previous = document.body.style.overflow
@@ -79,9 +92,12 @@ export function StoryViewer({ stories, initialIndex, ownerName, ownerAvatar, onC
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
-    if (paused) video.pause()
-    else video.play().catch(() => undefined)
-  }, [paused, media.src, index])
+    if (paused) {
+      video.pause()
+      return
+    }
+    playVideo()
+  }, [paused, media.src, index, token, playVideo])
 
   if (!current) return null
 
@@ -150,10 +166,13 @@ export function StoryViewer({ stories, initialIndex, ownerName, ownerAvatar, onC
               muted
               autoPlay
               loop
-              preload="metadata"
+              preload="auto"
+              onLoadedData={playVideo}
+              onCanPlay={playVideo}
               onTimeUpdate={(event) => {
                 const { currentTime, duration } = event.currentTarget
                 setVideoProgress(duration > 0 ? currentTime / duration : 0)
+                if (currentTime > 0) setNeedsTap(false)
               }}
               onLoadedMetadata={() => setVideoProgress(0)}
               onEnded={goNext}
@@ -179,6 +198,17 @@ export function StoryViewer({ stories, initialIndex, ownerName, ownerAvatar, onC
             onPointerCancel={stopPress}
             role="presentation"
           />
+
+          {needsTap && current.mediaType === 'video' && !paused && (
+            <button
+              type="button"
+              onClick={playVideo}
+              aria-label="Play video"
+              className="absolute inset-0 z-40 m-auto grid h-16 w-16 place-items-center rounded-full bg-black/55 text-white backdrop-blur transition hover:bg-black/75 active:scale-95"
+            >
+              <Play className="h-7 w-7 translate-x-0.5" fill="currentColor" />
+            </button>
+          )}
         </div>
 
         <div

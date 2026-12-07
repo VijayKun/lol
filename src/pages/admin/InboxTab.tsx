@@ -22,7 +22,7 @@ export function InboxTab() {
                 <span className="text-[10.5px] text-muted">{formatRelative(confession.createdAt)}</span>
                 <button
                   type="button"
-                  onClick={() => removeConfession(confession.id)}
+                  onClick={() => void removeConfession(confession.id)}
                   aria-label="Delete confession"
                   className="grid h-6 w-6 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-ink"
                 >

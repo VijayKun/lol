@@ -2,8 +2,8 @@
 import { defaultData } from './defaults'
 import type {
   BackgroundSettings,
-  Confession,
   Features,
+
   Message,
   Profile,
   Settings,
@@ -13,6 +13,17 @@ import type {
   Track,
 } from './types'
 import { moveItem, uid } from './lib/utils'
+import {
+  createStory,
+  deleteConfession,
+  deleteStory,
+  fetchConfessions,
+  fetchStories,
+  reorderStory,
+  submitConfession,
+  type NewStory as RemoteStory,
+} from './lib/contentApi'
+
 
 const STORAGE_KEY = 'rogor.data.v1'
 const TRACK_MIGRATION_KEY = 'rogor.track.carmichael.v1'
@@ -124,7 +135,9 @@ function loadData(): SiteData {
 export type NewStory = Omit<Story, 'id' | 'createdAt'> & {
   id?: string
   createdAt?: string
+  mediaKey?: string
 }
+
 
 export interface StoreValue {
   data: SiteData
@@ -138,12 +151,13 @@ export interface StoreValue {
   updateSocial: (id: string, patch: Partial<SocialLink>) => void
   removeSocial: (id: string) => void
   moveSocial: (id: string, direction: -1 | 1) => void
-  addStory: (story: NewStory) => void
+  addStory: (story: NewStory) => Promise<void>
   updateStory: (id: string, patch: Partial<Story>) => void
-  removeStory: (id: string) => void
-  moveStory: (id: string, direction: -1 | 1) => void
-  addConfession: (text: string) => void
-  removeConfession: (id: string) => void
+  removeStory: (id: string) => Promise<void>
+  moveStory: (id: string, direction: -1 | 1) => Promise<void>
+  addConfession: (text: string) => Promise<void>
+  removeConfession: (id: string) => Promise<void>
+
   addMessage: (name: string, text: string) => void
   removeMessage: (id: string) => void
   resetAll: () => void
@@ -156,6 +170,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [storageWarning, setStorageWarning] = useState<string | null>(null)
 
   useEffect(() => {
+    let cancelled = false
+    Promise.allSettled([fetchStories(), fetchConfessions()]).then(([stories, confessions]) => {
+      if (cancelled) return
+      setData((current) => ({
+        ...current,
+        stories: stories.status === 'fulfilled' ? stories.value : current.stories,
+        confessions: confessions.status === 'fulfilled' ? confessions.value : current.confessions,
+      }))
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
       setStorageWarning(null)
@@ -214,16 +244,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return { ...current, socials: moveItem(current.socials, index, direction) }
     })
 
-  const addStory = (story: NewStory) => {
-    const entry: Story = {
-      id: story.id ?? uid(),
+  const addStory = async (story: NewStory) => {
+    const remote: RemoteStory = {
       title: story.title,
       thumbnailUrl: story.thumbnailUrl,
       mediaUrl: story.mediaUrl,
       mediaType: story.mediaType,
-      createdAt: story.createdAt ?? new Date().toISOString(),
+      mediaKey: story.mediaKey,
     }
-    setData((current) => ({ ...current, stories: [entry, ...current.stories] }))
+    const items = await createStory(remote)
+    setData((current) => ({ ...current, stories: items }))
   }
 
   const updateStory = (id: string, patch: Partial<Story>) =>
@@ -232,31 +262,26 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       stories: current.stories.map((item) => (item.id === id ? { ...item, ...patch } : item)),
     }))
 
-  const removeStory = (id: string) =>
-    setData((current) => ({ ...current, stories: current.stories.filter((item) => item.id !== id) }))
-
-  const moveStory = (id: string, direction: -1 | 1) =>
-    setData((current) => {
-      const index = current.stories.findIndex((item) => item.id === id)
-      if (index < 0) return current
-      return { ...current, stories: moveItem(current.stories, index, direction) }
-    })
-
-  const addConfession = (text: string) => {
-    const entry: Confession = {
-      id: uid(),
-      text: text.trim(),
-      category: 'thought',
-      createdAt: new Date().toISOString(),
-    }
-    setData((current) => ({ ...current, confessions: [entry, ...current.confessions] }))
+  const removeStory = async (id: string) => {
+    const items = await deleteStory(id)
+    setData((current) => ({ ...current, stories: items }))
   }
 
-  const removeConfession = (id: string) =>
-    setData((current) => ({
-      ...current,
-      confessions: current.confessions.filter((item) => item.id !== id),
-    }))
+  const moveStory = async (id: string, direction: -1 | 1) => {
+    const items = await reorderStory(id, direction)
+    setData((current) => ({ ...current, stories: items }))
+  }
+
+  const addConfession = async (text: string) => {
+    const items = await submitConfession(text.trim())
+    setData((current) => ({ ...current, confessions: items }))
+  }
+
+  const removeConfession = async (id: string) => {
+    const items = await deleteConfession(id)
+    setData((current) => ({ ...current, confessions: items }))
+  }
+
 
   const addMessage = (name: string, text: string) => {
     const entry: Message = {

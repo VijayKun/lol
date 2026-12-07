@@ -83,8 +83,8 @@ export function BrandIcon({ icon, className = 'h-5 w-5', mono = false }: BrandIc
 }
 
 export function SocialTile({ icon }: { icon: SocialIcon }) {
+  const tileGradientId = `social-${icon}-${useId().replace(/:/g, '')}`
   if (icon === 'threads' || icon === 'pinterest') {
-    const tileGradientId = `social-${icon}-${useId().replace(/:/g, '')}`
     return (
       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
         <defs>
