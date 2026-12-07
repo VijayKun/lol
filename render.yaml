@@ -28,9 +28,12 @@ services:
 
   - type: web
     name: personal-site
-    runtime: static
+    runtime: node
+    region: oregon
+    plan: 0.5c-512mb
     buildCommand: npm ci && npm run build
-    staticPublishPath: dist
+    startCommand: npm start
+    healthCheckPath: /health
     envVars:
       - key: VITE_VISITOR_API_URL
         value: https://visitor-count-api.onrender.com
