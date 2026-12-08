@@ -1,4 +1,4 @@
-﻿import { useState, type FormEvent } from 'react'
+﻿import { useEffect, useState, type FormEvent } from 'react'
 import { AlertTriangle, ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { ProfileTab } from './admin/ProfileTab'
 import { AppearanceTab } from './admin/AppearanceTab'
@@ -29,6 +29,21 @@ const TAB_META: Record<TabKey, { title: string; description: string }> = {
   inbox: { title: 'inbox', description: 'notes and stories people left behind.' },
   templates: { title: 'templates', description: 'ready-made profile designs to apply instantly.' },
   settings: { title: 'settings', description: 'the quiet controls behind the scenes.' },
+}
+
+const DEFAULT_TAB: TabKey = 'inbox'
+
+function readTabFromHash(): TabKey {
+  const hash = window.location.hash.replace('#/', '')
+  const validTabs: TabKey[] = ['inbox', 'socials', 'appearance', 'templates', 'settings', 'profile']
+  return validTabs.includes(hash as TabKey) ? (hash as TabKey) : DEFAULT_TAB
+}
+
+function writeTabToHash(tab: TabKey) {
+  const newHash = `#/${tab}`
+  if (window.location.hash !== newHash) {
+    history.replaceState(null, '', newHash)
+  }
 }
 
 function AuthGate({ onUnlock }: { onUnlock: () => void }) {
@@ -118,15 +133,32 @@ function AuthGate({ onUnlock }: { onUnlock: () => void }) {
 
 function Dashboard({ onLogout }: { onLogout: () => void }) {
   const { data } = useStore()
-  const [tab, setTab] = useState<TabKey>('profile')
+  const [tab, setTab] = useState<TabKey>(() => readTabFromHash())
   const meta = TAB_META[tab]
   const position = TAB_POSITIONS[tab]
   const unread = data.messages.length + data.confessions.length
 
+  useEffect(() => {
+    writeTabToHash(tab)
+  }, [tab])
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const newTab = readTabFromHash()
+      setTab(newTab)
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  const handleTabChange = (newTab: TabKey) => {
+    setTab(newTab)
+  }
+
   return (
     <div className="studio relative min-h-svh overflow-x-hidden bg-[var(--studio-bg)] text-[var(--studio-ink)]">
       <Navbar
-        onTabChange={setTab}
+        onTabChange={handleTabChange}
         onLogout={onLogout}
         profilePicture={data.profile.avatarUrl || undefined}
         initials={data.profile.name?.charAt(0)}
@@ -151,14 +183,14 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
               </p>
             </div>
             <span className="hidden shrink-0 rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-[var(--studio-muted)] sm:block">
-              {position ? `${String(position).padStart(2, '0')} / 04` : 'menu'}
+              {position ? `${String(position).padStart(2, '0')} / 05` : 'menu'}
             </span>
           </header>
         )}
 
         <div key={tab} className="animate-rise">
           {tab === 'profile' && <ProfileTab />}
-          {tab === 'appearance' && <AppearanceTab onOpenTemplates={() => setTab('templates')} />}
+          {tab === 'appearance' && <AppearanceTab onOpenTemplates={() => handleTabChange('templates')} />}
           {tab === 'socials' && <SocialsTab />}
           {tab === 'inbox' && <InboxTab />}
           {tab === 'templates' && <TemplatesTab />}
@@ -166,7 +198,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
         </div>
       </main>
 
-      <BottomNav active={tab} onChange={setTab} unread={unread} />
+      <BottomNav active={tab} onChange={handleTabChange} unread={unread} />
     </div>
   )
 }
