@@ -170,15 +170,12 @@ export function Toggle({
         aria-checked={checked}
         aria-label={label}
         onClick={() => onChange(!checked)}
-        className="relative h-6 w-11 shrink-0 rounded-full transition"
+        className="relative block h-7 w-12 shrink-0 rounded-full p-0 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--studio-accent)]"
         style={{ backgroundColor: checked ? 'var(--studio-switch)' : 'var(--studio-line-strong)' }}
       >
         <span
-          className="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform"
-          style={{
-            transform: checked ? 'translateX(22px)' : 'translateX(2px)',
-            backgroundColor: checked ? 'var(--studio-accent-ink)' : '#ffffff',
-          }}
+          className="absolute left-0.5 top-0.5 block h-6 w-6 rounded-full bg-white shadow-sm transition-transform"
+          style={{ transform: checked ? 'translateX(20px)' : 'translateX(0)' }}
         />
       </button>
     </div>

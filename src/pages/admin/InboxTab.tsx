@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { BookOpen, Mail, MessageCircle, Trash2 } from 'lucide-react'
+import { BookOpen, MessageCircle, Search, Trash2, X } from 'lucide-react'
 import { useStore } from '../../store'
 import { formatRelative } from '../../lib/utils'
-import { AdminCard, EmptyState, Segmented, StatTile } from './fields'
+import { AdminCard, Segmented } from './fields'
 import { StoriesTab } from './StoriesTab'
 
 type View = 'notes' | 'stories'
@@ -14,19 +14,17 @@ export function InboxTab() {
   const { data, removeConfession, removeMessage } = useStore()
   const [view, setView] = useState<View>('notes')
   const [filter, setFilter] = useState<CategoryFilter>('all')
+  const [query, setQuery] = useState('')
 
-  const notes = filter === 'all'
-    ? data.confessions
-    : data.confessions.filter((confession) => confession.category === filter)
+  const notes = data.confessions.filter(
+    (confession) =>
+      (filter === 'all' || confession.category === filter) &&
+      confession.text.toLowerCase().includes(query.trim().toLowerCase()),
+  )
+  const total = data.confessions.length + data.messages.length
 
   return (
-    <div className="space-y-5">
-      <div className="grid grid-cols-3 gap-2">
-        <StatTile label="notes" value={data.confessions.length} icon={MessageCircle} />
-        <StatTile label="messages" value={data.messages.length} icon={Mail} />
-        <StatTile label="stories" value={data.stories.length} icon={BookOpen} />
-      </div>
-
+    <div className="space-y-4">
       <Segmented
         value={view}
         onChange={setView}
@@ -39,121 +37,127 @@ export function InboxTab() {
       {view === 'stories' ? (
         <StoriesTab />
       ) : (
-        <>
-          <AdminCard
-            icon={MessageCircle}
-            kicker="anonymous"
-            title="confessions"
-            description="little things people trusted you with."
-            action={
-              <span className="rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] px-3 py-1.5 text-[11px] text-[var(--studio-muted)]">
-                {data.confessions.length} total
-              </span>
-            }
-          >
-            <div className="flex flex-wrap gap-1.5">
-              {CATEGORIES.map((category) => (
+        <AdminCard
+          icon={MessageCircle}
+          kicker="inbox"
+          title="everything left behind"
+          description="confessions and messages, together in one quiet place."
+          action={
+            <span className="rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] px-3 py-1.5 text-[11px] text-[var(--studio-muted)]">
+              {total} total
+            </span>
+          }
+        >
+          <div className="flex gap-2">
+            <div className="relative min-w-0 flex-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--studio-muted)]" strokeWidth={1.8} />
+              <input
+                className="field pl-9 pr-9"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="search notes"
+                aria-label="Search notes"
+              />
+              {query && (
                 <button
-                  key={category}
                   type="button"
-                  onClick={() => setFilter(category)}
-                  aria-pressed={filter === category}
-                  className={
-                    filter === category
-                      ? 'rounded-full bg-[var(--studio-accent)] px-3 py-1.5 text-[10px] uppercase tracking-[0.1em] text-[var(--studio-accent-ink)]'
-                      : 'rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] px-3 py-1.5 text-[10px] uppercase tracking-[0.1em] text-[var(--studio-muted)] transition hover:text-[var(--studio-ink)]'
-                  }
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search"
+                  className="absolute right-2 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-[var(--studio-muted)] transition hover:bg-[var(--studio-panel-strong)] hover:text-[var(--studio-ink)]"
                 >
-                  {category}
+                  <X className="h-3.5 w-3.5" />
                 </button>
+              )}
+            </div>
+            <select
+              className="field w-auto min-w-[108px] py-2.5 text-[12px]"
+              value={filter}
+              onChange={(event) => setFilter(event.target.value as CategoryFilter)}
+              aria-label="Filter by category"
+            >
+              {CATEGORIES.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
               ))}
+            </select>
+          </div>
+
+          <div className="studio-inset">
+            <div className="studio-row flex items-center justify-between bg-[var(--studio-panel-strong)]">
+              <span className="text-[10px] uppercase tracking-[0.16em] text-[var(--studio-muted)]">
+                confessions
+              </span>
+              <span className="text-[10px] text-[var(--studio-muted)]">{notes.length}</span>
             </div>
 
             {notes.length === 0 ? (
-              <EmptyState
-                icon={MessageCircle}
-                title="no notes here yet"
-                hint="When someone sends a confession, it will land quietly in this space."
-              />
+              <p className="studio-row py-6 text-center text-[12px] text-[var(--studio-muted)]">
+                no notes match this view.
+              </p>
             ) : (
-              <div className="studio-inset">
-                {notes.map((confession) => (
-                  <article
-                    key={confession.id}
-                    className="studio-row group transition hover:bg-[var(--studio-panel-strong)]"
+              notes.map((confession) => (
+                <article key={confession.id} className="studio-row group flex items-start gap-3">
+                  <span className="mt-0.5 shrink-0 rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel-strong)] px-2 py-0.5 text-[9px] uppercase tracking-[0.12em] text-[var(--studio-accent)]">
+                    {confession.category}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[13px] leading-relaxed text-[var(--studio-ink)]">{confession.text}</p>
+                    <time className="mt-1 block text-[10px] text-[var(--studio-muted)]">
+                      {formatRelative(confession.createdAt)}
+                    </time>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void removeConfession(confession.id)}
+                    aria-label="Delete confession"
+                    className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[var(--studio-muted)] transition hover:bg-[var(--studio-panel-strong)] hover:text-[var(--studio-danger)]"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel-strong)] px-2 py-0.5 text-[9.5px] uppercase tracking-[0.14em] text-[var(--studio-accent)]">
-                        {confession.category}
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <time className="text-[10px] text-[var(--studio-muted)]">
-                          {formatRelative(confession.createdAt)}
-                        </time>
-                        <button
-                          type="button"
-                          onClick={() => void removeConfession(confession.id)}
-                          aria-label="Delete confession"
-                          className="grid h-6 w-6 place-items-center rounded-full text-[var(--studio-muted)] transition hover:bg-[var(--studio-panel-strong)] hover:text-[var(--studio-danger)]"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                    <p className="mt-2.5 text-[13px] leading-relaxed text-[var(--studio-ink)]">
-                      {confession.text}
-                    </p>
-                  </article>
-                ))}
-              </div>
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </article>
+              ))
             )}
-          </AdminCard>
 
-          <AdminCard
-            icon={Mail}
-            kicker="visitors"
-            title="messages"
-            description="small hellos, left without a name."
-          >
+            <div className="studio-row flex items-center justify-between bg-[var(--studio-panel-strong)]">
+              <span className="text-[10px] uppercase tracking-[0.16em] text-[var(--studio-muted)]">
+                messages
+              </span>
+              <span className="text-[10px] text-[var(--studio-muted)]">{data.messages.length}</span>
+            </div>
+
             {data.messages.length === 0 ? (
-              <EmptyState icon={Mail} title="nothing in the mailbox" hint="Visitor messages will appear here." />
+              <p className="studio-row py-6 text-center text-[12px] text-[var(--studio-muted)]">
+                no messages yet.
+              </p>
             ) : (
-              <div className="studio-inset">
-                {data.messages.map((message) => (
-                  <article
-                    key={message.id}
-                    className="studio-row group flex items-start gap-3 transition hover:bg-[var(--studio-panel-strong)]"
-                  >
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel-strong)] text-[11px] uppercase text-[var(--studio-accent)]">
-                      {(message.name || '?').charAt(0)}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="truncate text-[12px] text-[var(--studio-ink)]">
-                          {message.name || 'someone'}
-                        </p>
-                        <time className="shrink-0 text-[10px] text-[var(--studio-muted)]">
-                          {formatRelative(message.createdAt)}
-                        </time>
-                      </div>
-                      <p className="mt-1 text-[13px] leading-relaxed text-[var(--studio-ink)]">
-                        {message.text}
-                      </p>
+              data.messages.map((message) => (
+                <article key={message.id} className="studio-row flex items-start gap-3">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel-strong)] text-[11px] uppercase text-[var(--studio-accent)]">
+                    {(message.name || '?').charAt(0)}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="truncate text-[12px] text-[var(--studio-ink)]">{message.name || 'someone'}</p>
+                      <time className="shrink-0 text-[10px] text-[var(--studio-muted)]">
+                        {formatRelative(message.createdAt)}
+                      </time>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => removeMessage(message.id)}
-                      aria-label="Delete message"
-                      className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[var(--studio-muted)] transition hover:bg-[var(--studio-panel-strong)] hover:text-[var(--studio-danger)]"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </article>
-                ))}
-              </div>
+                    <p className="mt-1 text-[13px] leading-relaxed text-[var(--studio-ink)]">{message.text}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => removeMessage(message.id)}
+                    aria-label="Delete message"
+                    className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[var(--studio-muted)] transition hover:bg-[var(--studio-panel-strong)] hover:text-[var(--studio-danger)]"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </article>
+              ))
             )}
-          </AdminCard>
-        </>
+          </div>
+        </AdminCard>
       )}
     </div>
   )

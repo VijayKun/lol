@@ -92,7 +92,11 @@ export function Navbar({
             </button>
 
             {showUserMenu && (
-              <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-[var(--studio-line)] bg-[var(--studio-panel-strong)] p-2 shadow-xl backdrop-blur-xl">
+              <div className="absolute right-0 mt-2 w-52 rounded-[18px] border border-[var(--studio-line)] bg-[var(--studio-panel-strong)] p-2 shadow-xl backdrop-blur-xl">
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-1.5 right-5 h-3 w-3 rotate-45 border-l border-t border-[var(--studio-line)] bg-[var(--studio-panel-strong)]"
+                />
                 <div className="px-3 pt-1 pb-2 text-[9px] uppercase tracking-[0.18em] text-[var(--studio-muted)]">
                   {activeTab} / quick jumps
                 </div>
