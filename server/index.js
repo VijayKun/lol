@@ -47,10 +47,10 @@ async function initSchema() {
       CREATE TABLE IF NOT EXISTS confessions (
         id text PRIMARY KEY,
         text text NOT NULL,
-        category text NOT NULL DEFAULT 'thought',
         created_at timestamptz NOT NULL DEFAULT now()
       )
     `)
+    await client.query('ALTER TABLE confessions DROP COLUMN IF EXISTS category')
     await client.query(`
       CREATE TABLE IF NOT EXISTS stories (
         id text PRIMARY KEY,
@@ -65,9 +65,9 @@ async function initSchema() {
     `)
     await client.query(
       `
-      INSERT INTO confessions (id, text, category) VALUES
-        ($1, $2, 'secret'),
-        ($3, $4, 'compliment')
+      INSERT INTO confessions (id, text) VALUES
+        ($1, $2),
+        ($3, $4)
       ON CONFLICT (id) DO NOTHING
     `,
       [
@@ -152,7 +152,6 @@ function mapConfession(row) {
   return {
     id: row.id,
     text: row.text,
-    category: row.category,
     createdAt: new Date(row.created_at).toISOString(),
   }
 }
@@ -214,15 +213,8 @@ async function handleRequest(req, res) {
   if (req.method === 'POST' && path === '/api/confessions') {
     const body = await readJson(req)
     const text = typeof body?.text === 'string' ? body.text.trim() : ''
-    const category = typeof body?.category === 'string' ? body.category : 'thought'
     if (text.length < 2 || text.length > 1000) throw fail(400, 'Invalid confession')
-    if (!['thought', 'secret', 'compliment', 'question', 'other'].includes(category)) {
-      throw fail(400, 'Invalid category')
-    }
-    await pool.query(
-      'INSERT INTO confessions (id, text, category) VALUES ($1, $2, $3)',
-      [randomUUID(), text, category],
-    )
+    await pool.query('INSERT INTO confessions (id, text) VALUES ($1, $2)', [randomUUID(), text])
     sendJson(res, 201, { items: await getConfessions() })
     return
   }

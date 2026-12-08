@@ -6,7 +6,6 @@ CREATE TABLE IF NOT EXISTS visitors (
 CREATE TABLE IF NOT EXISTS confessions (
   id text PRIMARY KEY,
   text text NOT NULL,
-  category text NOT NULL DEFAULT 'thought',
   created_at timestamptz NOT NULL DEFAULT now()
 );
 
@@ -21,7 +20,7 @@ CREATE TABLE IF NOT EXISTS stories (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 
-INSERT INTO confessions (id, text, category) VALUES
-  ('confession-1', 'i still replay that one conversation. you probably don''t even remember it.', 'secret'),
-  ('confession-2', 'this site feels like a deep breath. thank you for making it.', 'compliment')
+INSERT INTO confessions (id, text) VALUES
+  ('confession-1', 'i still replay that one conversation. you probably don''t even remember it.'),
+  ('confession-2', 'this site feels like a deep breath. thank you for making it.')
 ON CONFLICT (id) DO NOTHING;

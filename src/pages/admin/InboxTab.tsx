@@ -6,20 +6,14 @@ import { AdminCard, Segmented } from './fields'
 import { StoriesTab } from './StoriesTab'
 
 type View = 'notes' | 'stories'
-type CategoryFilter = 'all' | 'thought' | 'secret' | 'compliment' | 'question' | 'other'
-
-const CATEGORIES: CategoryFilter[] = ['all', 'thought', 'secret', 'compliment', 'question', 'other']
 
 export function InboxTab() {
   const { data, removeConfession, removeMessage } = useStore()
   const [view, setView] = useState<View>('notes')
-  const [filter, setFilter] = useState<CategoryFilter>('all')
   const [query, setQuery] = useState('')
 
-  const notes = data.confessions.filter(
-    (confession) =>
-      (filter === 'all' || confession.category === filter) &&
-      confession.text.toLowerCase().includes(query.trim().toLowerCase()),
+  const notes = data.confessions.filter((confession) =>
+    confession.text.toLowerCase().includes(query.trim().toLowerCase()),
   )
   const total = data.confessions.length + data.messages.length
 
@@ -69,18 +63,6 @@ export function InboxTab() {
                 </button>
               )}
             </div>
-            <select
-              className="field w-auto min-w-[108px] py-2.5 text-[12px]"
-              value={filter}
-              onChange={(event) => setFilter(event.target.value as CategoryFilter)}
-              aria-label="Filter by category"
-            >
-              {CATEGORIES.map((category) => (
-                <option key={category} value={category}>
-                  {category}
-                </option>
-              ))}
-            </select>
           </div>
 
           <div className="studio-inset">
@@ -97,10 +79,7 @@ export function InboxTab() {
               </p>
             ) : (
               notes.map((confession) => (
-                <article key={confession.id} className="studio-row group flex items-start gap-3">
-                  <span className="mt-0.5 shrink-0 rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel-strong)] px-2 py-0.5 text-[9px] uppercase tracking-[0.12em] text-[var(--studio-accent)]">
-                    {confession.category}
-                  </span>
+                <article key={confession.id} className="studio-row flex items-start gap-3">
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px] leading-relaxed text-[var(--studio-ink)]">{confession.text}</p>
                     <time className="mt-1 block text-[10px] text-[var(--studio-muted)]">

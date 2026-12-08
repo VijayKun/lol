@@ -79,6 +79,108 @@ export function BrandIcon({ icon, className = 'h-5 w-5', mono = false }: BrandIc
     )
   }
 
+  if (icon === 'facebook') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+        <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H17V3.6c-.3 0-1.3-.13-2.48-.13-2.45 0-4.13 1.5-4.13 4.25V9.9H7.7V13h2.69v8h3.11Z" />
+      </svg>
+    )
+  }
+
+  if (icon === 'whatsapp') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.25.7-1.4 1.3-1.95 1.35-.52.06-1.17.06-1.9-.12-.44-.1-1-.32-1.72-.63-3.03-1.3-5-4.35-5.16-4.55-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.37.81-.37h.58c.19 0 .44-.07.69.53.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.15.31-.29.48l-.44.48c-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.16.28.1 1.78.84 2.08.99.3.15.5.22.57.34.07.13.07.74-.17 1.42Z" />
+      </svg>
+    )
+  }
+
+  if (icon === 'linkedin') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+        <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.54v16.92c0 .86.69 1.54 1.55 1.54h16.9c.86 0 1.55-.68 1.55-1.54V3.54C22 2.68 21.31 2 20.45 2ZM8.06 18.75H4.98V9.9h3.08v8.85ZM6.52 8.5a1.79 1.79 0 1 1 0-3.58 1.79 1.79 0 0 1 0 3.58Zm12.23 10.25h-3.07v-4.3c0-1.03-.02-2.36-1.43-2.36-1.44 0-1.66 1.12-1.66 2.28v4.38H9.52V9.9h2.95v1.21h.04c.41-.78 1.42-1.6 2.92-1.6 3.12 0 3.7 2.05 3.7 4.72v4.52Z" />
+      </svg>
+    )
+  }
+
+  if (icon === 'spotify') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeLinecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" strokeWidth="1.4" />
+        <path d="M6.5 9.2c4-1.1 8.4-.7 11.7 1" strokeWidth="1.7" />
+        <path d="M7 12.5c3.3-.9 7-.6 9.8.9" strokeWidth="1.6" />
+        <path d="M7.6 15.6c2.7-.7 5.7-.5 8 .7" strokeWidth="1.5" />
+      </svg>
+    )
+  }
+
+  if (icon === 'telegram') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+        <path d="M21.9 4.3 2.2 11.6c-.9.4-.9 1.6-.1 1.9l4.8 1.5 1.8 5.4c.3.9 1.4 1.1 2 .4l2.6-2.7 4.8 3.5c.8.6 1.9.2 2.1-.8l3.2-15c.2-1.1-.9-1.9-1.7-1.5ZM8.5 14.6l9.4-6.1-7.6 8.1.2 2.7-1.8-4.7Z" />
+      </svg>
+    )
+  }
+
+  if (icon === 'reddit') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <circle cx="12" cy="13" r="8.5" />
+        <circle cx="9" cy="12" r="1" fill="currentColor" stroke="none" />
+        <circle cx="15" cy="12" r="1" fill="currentColor" stroke="none" />
+        <path d="M8.7 16.2c2 1.3 4.6 1.3 6.6 0" strokeLinecap="round" />
+        <path d="m18.5 5.8 1.2-1.6" strokeLinecap="round" />
+      </svg>
+    )
+  }
+
+  if (icon === 'twitch') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+        <path d="M4 3h17v11l-5 5h-4l-3 3v-3H4V3Zm4 4v7h3V7H8Zm6 0v7h3V7h-3Z" />
+      </svg>
+    )
+  }
+
+  if (icon === 'dribbble') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M4.6 6.5c4 3 7 8 8 14.4M2.9 12.5c5.2-2 10.4-1 15 2.2M8.3 3.4c4 4 7 9.2 8.1 17.3" />
+      </svg>
+    )
+  }
+
+  const monograms: Partial<Record<SocialIcon, string>> = {
+    messenger: 'M',
+    vimeo: 'v',
+    snapchat: 'S',
+    tumblr: 't',
+    line: 'LINE',
+    wechat: 'W',
+    skype: 'S',
+    soundcloud: 'S',
+    behance: 'Bē',
+  }
+  const label = monograms[icon]
+  if (label) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+        <text
+          x="12"
+          y="16"
+          textAnchor="middle"
+          fontSize={label.length > 2 ? 6.5 : label.length > 1 ? 9 : 13}
+          fontWeight="700"
+          fill="currentColor"
+          fontFamily="inherit"
+        >
+          {label}
+        </text>
+      </svg>
+    )
+  }
+
   return <LinkIcon className={className} strokeWidth={1.6} aria-hidden="true" />
 }
 

@@ -53,7 +53,7 @@ export async function submitConfession(text: string): Promise<Confession[]> {
   const response = await fetch(`${API_URL}/api/confessions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, category: 'thought' }),
+    body: JSON.stringify({ text }),
   })
   return (await parse<ListResponse<Confession>>(response)).items
 }

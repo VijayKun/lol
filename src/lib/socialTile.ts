@@ -16,6 +16,40 @@ export function socialTile(icon: SocialIcon): string {
       return 'from-[#ff7278]/95 to-[#d40000]/95 shadow-[0_16px_36px_-14px_rgba(212,0,0,0.8)]'
     case 'tiktok':
       return 'from-[#25f4ee]/90 via-[#8a3ab9]/85 to-[#fe2c55]/95 shadow-[0_16px_36px_-14px_rgba(254,44,85,0.8)]'
+    case 'facebook':
+      return 'from-[#5b8cff]/95 to-[#1877f2]/95 shadow-[0_16px_36px_-14px_rgba(24,119,242,0.8)]'
+    case 'messenger':
+      return 'from-[#00b2ff]/95 via-[#5b5bff]/95 to-[#a64bff]/95 shadow-[0_16px_36px_-14px_rgba(91,91,255,0.8)]'
+    case 'whatsapp':
+      return 'from-[#4ee46b]/95 to-[#128c7e]/95 shadow-[0_16px_36px_-14px_rgba(18,140,126,0.8)]'
+    case 'linkedin':
+      return 'from-[#4aa4ff]/95 to-[#0a66c2]/95 shadow-[0_16px_36px_-14px_rgba(10,102,194,0.8)]'
+    case 'spotify':
+      return 'from-[#4ee47a]/95 to-[#1db954]/95 shadow-[0_16px_36px_-14px_rgba(29,185,84,0.8)]'
+    case 'vimeo':
+      return 'from-[#5ce1ff]/95 to-[#00adef]/95 shadow-[0_16px_36px_-14px_rgba(0,173,239,0.8)]'
+    case 'snapchat':
+      return 'from-[#ffe970]/95 to-[#ffd400]/95 shadow-[0_16px_36px_-14px_rgba(255,212,0,0.7)]'
+    case 'tumblr':
+      return 'from-[#4a6fa5]/95 to-[#35475c]/95 shadow-[0_16px_36px_-16px_rgba(0,0,0,0.8)]'
+    case 'line':
+      return 'from-[#5ce870]/95 to-[#06c755]/95 shadow-[0_16px_36px_-14px_rgba(6,199,85,0.8)]'
+    case 'wechat':
+      return 'from-[#6ee870]/95 to-[#09bb07]/95 shadow-[0_16px_36px_-14px_rgba(9,187,7,0.8)]'
+    case 'twitch':
+      return 'from-[#c79cff]/95 to-[#9146ff]/95 shadow-[0_16px_36px_-14px_rgba(145,70,255,0.8)]'
+    case 'skype':
+      return 'from-[#6fd6ff]/95 to-[#00aff0]/95 shadow-[0_16px_36px_-14px_rgba(0,175,240,0.8)]'
+    case 'reddit':
+      return 'from-[#ff9c5b]/95 to-[#ff4500]/95 shadow-[0_16px_36px_-14px_rgba(255,69,0,0.8)]'
+    case 'dribbble':
+      return 'from-[#ff9bd6]/95 to-[#ea4c89]/95 shadow-[0_16px_36px_-14px_rgba(234,76,137,0.8)]'
+    case 'telegram':
+      return 'from-[#65d6ff]/95 to-[#229ed9]/95 shadow-[0_16px_36px_-14px_rgba(34,158,217,0.8)]'
+    case 'soundcloud':
+      return 'from-[#ffb35c]/95 to-[#ff5500]/95 shadow-[0_16px_36px_-14px_rgba(255,85,0,0.8)]'
+    case 'behance':
+      return 'from-[#6ca8ff]/95 to-[#1769ff]/95 shadow-[0_16px_36px_-14px_rgba(23,105,255,0.8)]'
     default:
       return 'from-[#cec4e3]/90 to-[#93aec4]/90 shadow-[0_16px_36px_-14px_rgba(147,174,196,0.8)]'
   }

@@ -9,6 +9,23 @@ export type SocialIcon =
   | 'github'
   | 'tiktok'
   | 'youtube'
+  | 'facebook'
+  | 'messenger'
+  | 'whatsapp'
+  | 'linkedin'
+  | 'spotify'
+  | 'vimeo'
+  | 'snapchat'
+  | 'tumblr'
+  | 'line'
+  | 'wechat'
+  | 'twitch'
+  | 'skype'
+  | 'reddit'
+  | 'dribbble'
+  | 'telegram'
+  | 'soundcloud'
+  | 'behance'
   | 'link'
 
 export interface Profile {
@@ -57,7 +74,6 @@ export interface Story {
 export interface Confession {
   id: string
   text: string
-  category: string
   createdAt: string
 }
 
@@ -90,13 +106,3 @@ export interface SiteData {
   features: Features
   settings: Settings
 }
-
-export const CONFESSION_CATEGORIES = [
-  'thought',
-  'secret',
-  'compliment',
-  'question',
-  'other',
-] as const
-
-export type ConfessionCategory = (typeof CONFESSION_CATEGORIES)[number]

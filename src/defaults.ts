@@ -42,13 +42,11 @@ socials: [
     {
       id: 'confession-1',
       text: "i still replay that one conversation. you probably don't even remember it.",
-      category: 'secret',
       createdAt: '2026-12-05T22:10:00.000Z',
     },
     {
       id: 'confession-2',
       text: 'this site feels like a deep breath. thank you for making it.',
-      category: 'compliment',
       createdAt: '2026-12-02T09:31:00.000Z',
     },
   ],
