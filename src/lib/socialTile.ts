@@ -1,5 +1,48 @@
 import type { SocialIcon } from '../types'
 
+const HOST_ICONS: [string[], SocialIcon][] = [
+  [['instagram.com'], 'instagram'],
+  [['x.com', 'twitter.com'], 'x'],
+  [['threads.net'], 'threads'],
+  [['facebook.com', 'fb.com'], 'facebook'],
+  [['messenger.com', 'm.me'], 'messenger'],
+  [['whatsapp.com', 'wa.me'], 'whatsapp'],
+  [['linkedin.com'], 'linkedin'],
+  [['spotify.com'], 'spotify'],
+  [['vimeo.com'], 'vimeo'],
+  [['snapchat.com'], 'snapchat'],
+  [['tumblr.com'], 'tumblr'],
+  [['line.me'], 'line'],
+  [['wechat.com', 'weixin.qq.com'], 'wechat'],
+  [['twitch.tv'], 'twitch'],
+  [['skype.com'], 'skype'],
+  [['reddit.com'], 'reddit'],
+  [['dribbble.com'], 'dribbble'],
+  [['t.me', 'telegram.me', 'telegram.org'], 'telegram'],
+  [['soundcloud.com'], 'soundcloud'],
+  [['behance.net'], 'behance'],
+  [['github.com'], 'github'],
+  [['youtube.com', 'youtu.be'], 'youtube'],
+  [['tiktok.com'], 'tiktok'],
+  [['pinterest.com', 'pin.it'], 'pinterest'],
+]
+
+export function iconFromUrl(url: string): SocialIcon {
+  const raw = url.trim()
+  if (!raw) return 'link'
+  try {
+    const host = new URL(raw.includes('://') ? raw : `https://${raw}`)
+      .hostname.replace(/^www\./, '')
+      .toLowerCase()
+    for (const [hosts, icon] of HOST_ICONS) {
+      if (hosts.some((match) => host === match || host.endsWith(`.${match}`))) return icon
+    }
+  } catch {
+    return 'link'
+  }
+  return 'link'
+}
+
 export function socialTile(icon: SocialIcon): string {
   switch (icon) {
     case 'instagram':
