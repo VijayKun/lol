@@ -1,5 +1,5 @@
 ﻿import { useState, type FormEvent } from 'react'
-import { Check } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react'
 import { ProfileTab } from './admin/ProfileTab'
 import { AppearanceTab } from './admin/AppearanceTab'
 import { SocialsTab } from './admin/SocialsTab'
@@ -30,6 +30,7 @@ const TAB_META: Record<TabKey, { title: string; description: string }> = {
 function AuthGate({ onUnlock }: { onUnlock: () => void }) {
   const [value, setValue] = useState('')
   const [error, setError] = useState(false)
+  const [visible, setVisible] = useState(false)
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -42,46 +43,79 @@ function AuthGate({ onUnlock }: { onUnlock: () => void }) {
   }
 
   return (
-    <div className="studio grid min-h-svh place-items-center px-4 py-10">
-      <form
-        onSubmit={submit}
-        className="studio-card w-full max-w-[430px] animate-rise rounded-[16px] sm:rounded-[30px] p-5 sm:p-7"
-      >
-        <div className="mx-auto grid h-14 w-14 place-items-center rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] text-[var(--studio-ink)]">
-          <Check className="h-6 w-6" strokeWidth={1.7} />
+    <div className="studio grid min-h-svh place-items-center overflow-hidden px-4 py-10">
+      <div className="relative w-full max-w-[420px] animate-rise">
+        <div className="mb-6 text-center">
+          <div
+            className="mx-auto grid h-16 w-16 place-items-center rounded-[18px] text-[var(--studio-accent-ink)]"
+            style={{
+              backgroundColor: 'var(--studio-accent)',
+              boxShadow: '0 18px 40px -16px color-mix(in srgb, var(--studio-accent) 70%, transparent)',
+            }}
+          >
+            <LockKeyhole className="h-7 w-7" strokeWidth={1.6} />
+          </div>
+          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] px-3 py-1 text-[9px] uppercase tracking-[0.18em] text-[var(--studio-muted)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--studio-switch)]" />
+            private studio
+          </div>
+          <h1 className="studio-display studio-title mt-4 text-[40px] leading-[1.05] text-[var(--studio-ink)] sm:text-[46px]">
+            dashboard<span className="text-[var(--studio-accent)]">.rogor</span>
+          </h1>
+          <p className="mt-2 text-[13px] text-[var(--studio-muted)]">a small door, just for you.</p>
         </div>
-        <p className="studio-display mt-5 text-center text-[38px] leading-[0.9] text-[var(--studio-ink)] sm:text-[48px]">
-          dashboard<span className="text-[var(--studio-accent)]">.rogor</span>
+
+        <form onSubmit={submit} className="studio-card rounded-[24px] p-5 sm:p-6">
+          <label className="mb-2 block text-[11px] uppercase tracking-[0.14em] text-[var(--studio-muted)]">
+            password
+          </label>
+          <div className="relative">
+            <input
+              type={visible ? 'text' : 'password'}
+              value={value}
+              onChange={(event) => {
+                setValue(event.target.value)
+                setError(false)
+              }}
+              placeholder="enter your password"
+              autoFocus
+              aria-label="Password"
+              className="field pr-11"
+            />
+            <button
+              type="button"
+              onClick={() => setVisible((current) => !current)}
+              aria-label={visible ? 'Hide password' : 'Show password'}
+              className="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-[var(--studio-muted)] transition hover:bg-[var(--studio-panel-strong)] hover:text-[var(--studio-ink)]"
+            >
+              {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          </div>
+
+          {error && (
+            <p className="mt-2.5 flex items-center gap-1.5 text-[12px] text-[var(--studio-danger)]">
+              <AlertTriangle className="h-3.5 w-3.5" />
+              not quite. try again.
+            </p>
+          )}
+
+          <button type="submit" className="btn-primary mt-4 w-full">
+            unlock
+            <ArrowRight className="h-4 w-4" />
+          </button>
+          <a
+            href="#/"
+            className="mt-2 flex min-h-11 w-full items-center justify-center gap-1.5 text-[12px] text-[var(--studio-muted)] transition hover:text-[var(--studio-ink)]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            back to the site
+          </a>
+        </form>
+
+        <p className="mt-4 text-center text-[10px] text-[var(--studio-muted)]">
+          only you hold this key
         </p>
-        <p className="mt-3 text-center text-[13px] text-[var(--studio-muted)]">a small door, just for you.</p>
-
-        <input
-          type="password"
-          value={value}
-          onChange={(event) => {
-            setValue(event.target.value)
-            setError(false)
-          }}
-          placeholder="password"
-          autoFocus
-          aria-label="Password"
-          className="field mt-5 text-center"
-        />
-
-        {error && (
-          <p className="mt-2 text-center text-[13px] text-[var(--studio-danger)]">not quite. try again.</p>
-        )}
-
-        <button type="submit" className="btn-primary mt-3 w-full">
-          unlock
-        </button>
-        <a
-          href="#/"
-          className="mt-4 inline-flex min-h-11 w-full items-center justify-center text-[12px] uppercase tracking-[0.16em] text-[var(--studio-muted)] transition hover:text-[var(--studio-ink)]"
-        >
-          back to the site
-        </a>
-      </form>
+      </div>
     </div>
   )
 }
