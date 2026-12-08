@@ -1,5 +1,5 @@
 ﻿import { useState, type FormEvent } from 'react'
-import { AlertTriangle, ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react'
 import { ProfileTab } from './admin/ProfileTab'
 import { AppearanceTab } from './admin/AppearanceTab'
 import { SocialsTab } from './admin/SocialsTab'
@@ -8,6 +8,7 @@ import { SettingsTab } from './admin/SettingsTab'
 import { BottomNav, type TabKey } from '../components/BottomNav'
 import { Navbar } from '../components/Navbar'
 import { useStore } from '../store'
+import { LogoMark } from '../components/Logo'
 
 const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || 'askmefuck'
 const SESSION_KEY = 'rogor.admin'
@@ -46,21 +47,13 @@ function AuthGate({ onUnlock }: { onUnlock: () => void }) {
     <div className="studio grid min-h-svh place-items-center overflow-hidden px-4 py-10">
       <div className="relative w-full max-w-[420px] animate-rise">
         <div className="mb-6 text-center">
-          <div
-            className="mx-auto grid h-16 w-16 place-items-center rounded-[18px] text-[var(--studio-accent-ink)]"
-            style={{
-              backgroundColor: 'var(--studio-accent)',
-              boxShadow: '0 18px 40px -16px color-mix(in srgb, var(--studio-accent) 70%, transparent)',
-            }}
-          >
-            <LockKeyhole className="h-7 w-7" strokeWidth={1.6} />
-          </div>
+          <LogoMark size={56} className="mx-auto text-[var(--studio-accent)] drop-shadow-[0_12px_32px_rgba(0,113,227,0.35)]" />
           <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] px-3 py-1 text-[9px] uppercase tracking-[0.18em] text-[var(--studio-muted)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--studio-switch)]" />
             private studio
           </div>
           <h1 className="studio-display studio-title mt-4 text-[40px] leading-[1.05] text-[var(--studio-ink)] sm:text-[46px]">
-            dashboard<span className="text-[var(--studio-accent)]">.rogor</span>
+            studio<span className="text-[var(--studio-accent)]">.rogor</span>
           </h1>
           <p className="mt-2 text-[13px] text-[var(--studio-muted)]">a small door, just for you.</p>
         </div>

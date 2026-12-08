@@ -2,6 +2,7 @@ import { Bell, ChevronDown, LogOut, MessageCircle, Settings, User } from 'lucide
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store'
 import type { TabKey } from './BottomNav'
+import { Logo, LogoText, LogoMark } from './Logo'
 
 export function Navbar({
   activeTab,
@@ -44,13 +45,9 @@ export function Navbar({
           className="flex items-center gap-2.5 text-left"
           aria-label="Go to profile"
         >
-          <span className="grid h-8 w-8 place-items-center rounded-xl border border-[var(--studio-line)] bg-[var(--studio-panel)] text-[13px] font-semibold text-[var(--studio-accent)]">
-            R
-          </span>
+          <LogoMark size={28} className="text-[var(--studio-accent)]" />
           <span className="hidden sm:block">
-            <span className="studio-display block text-[17px] leading-none text-[var(--studio-ink)]">
-              dashboard<span className="text-[var(--studio-accent)]">.rogor</span>
-            </span>
+            <LogoText className="text-[var(--studio-ink)]" />
             <span className="mt-1 block text-[9px] uppercase tracking-[0.18em] text-[var(--studio-muted)]">
               your quiet control room
             </span>
