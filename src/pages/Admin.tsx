@@ -137,23 +137,29 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
         initials={data.profile.name?.charAt(0)}
       />
 
-      <main className="mx-auto w-full max-w-3xl px-4 pt-20 pb-32 sm:px-6 sm:pt-24">
-        <header className="mb-5 flex items-end justify-between gap-4">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--studio-muted)]">
-              studio / {tab}
-            </p>
-            <h1 className="studio-display studio-title mt-1 text-[32px] leading-[1.05] text-[var(--studio-ink)] sm:text-[42px]">
-              {meta.title}
-            </h1>
-            <p className="mt-2 max-w-[52ch] text-[12px] text-[var(--studio-muted)] sm:text-[13px]">
-              {meta.description}
-            </p>
-          </div>
-          <span className="hidden shrink-0 rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-[var(--studio-muted)] sm:block">
-            {position ? `${String(position).padStart(2, '0')} / 04` : 'menu'}
-          </span>
-        </header>
+      <main
+        className={`mx-auto w-full max-w-3xl px-4 pb-32 sm:px-6 ${
+          tab === 'socials' ? 'pt-16 sm:pt-20' : 'pt-20 sm:pt-24'
+        }`}
+      >
+        {tab !== 'socials' && (
+          <header className="mb-5 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--studio-muted)]">
+                studio / {tab}
+              </p>
+              <h1 className="studio-display studio-title mt-1 text-[32px] leading-[1.05] text-[var(--studio-ink)] sm:text-[42px]">
+                {meta.title}
+              </h1>
+              <p className="mt-2 max-w-[52ch] text-[12px] text-[var(--studio-muted)] sm:text-[13px]">
+                {meta.description}
+              </p>
+            </div>
+            <span className="hidden shrink-0 rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-[var(--studio-muted)] sm:block">
+              {position ? `${String(position).padStart(2, '0')} / 04` : 'menu'}
+            </span>
+          </header>
+        )}
 
         <div key={tab} className="animate-rise">
           {tab === 'profile' && <ProfileTab />}
