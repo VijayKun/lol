@@ -108,7 +108,7 @@ export function Navbar({
                 {/* Templates Link */}
                 <button
                   type="button"
-                  onClick={() => go('appearance')}
+                  onClick={() => go('templates')}
                   className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[13px] text-[var(--studio-ink)] transition hover:bg-[var(--studio-panel)]"
                 >
                   <LayoutGrid className="h-4 w-4 text-[var(--studio-muted)]" />
