@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react'
-import { Check, Trash2 } from 'lucide-react'
+import { Check, Music2, Trash2 } from 'lucide-react'
 import { useStore } from '../../store'
 import type { Track } from '../../types'
 import { managedUrl, useMediaUrl } from '../../lib/useMediaUrl'
@@ -59,24 +59,48 @@ export function MusicTab() {
   }
 
   return (
-    <AdminCard title="music" description="the background song. it starts when someone opens the page.">
-      <div className="flex items-center gap-4 rounded-[18px] border border-[var(--studio-line)] bg-[var(--studio-panel)] p-3.5 backdrop-blur-xl">
+    <AdminCard
+      icon={Music2}
+      kicker="soundtrack"
+      title="music"
+      description="the song that begins when someone arrives."
+      action={
+        <button type="button" onClick={publish} className="btn-primary min-h-10">
+          {saved ? (
+            <>
+              <Check className="h-3.5 w-3.5" />
+              saved
+            </>
+          ) : (
+            'publish track'
+          )}
+        </button>
+      }
+    >
+      <div className="flex items-center gap-4 rounded-[16px] border border-[var(--studio-line)] bg-[var(--studio-panel)] p-3.5">
         <div className="h-16 w-16 shrink-0 overflow-hidden rounded-[14px] border border-[var(--studio-line)] bg-[var(--studio-panel-strong)]">
           {artwork.src && <img src={artwork.src} alt="" className="h-full w-full object-cover" />}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-[9.5px] uppercase tracking-[0.22em] text-muted">now playing</p>
-          <p className="studio-display truncate text-[22px] leading-tight text-[var(--studio-ink)]">
+          <p className="text-[9px] uppercase tracking-[0.2em] text-[var(--studio-muted)]">now playing</p>
+          <p className="studio-display mt-1 truncate text-[21px] leading-tight text-[var(--studio-ink)]">
             {draft.title || 'nothing yet'}
           </p>
-          <p className="truncate text-[12px] text-muted">{draft.artist || 'a song will live here'}</p>
+          <p className="mt-0.5 truncate text-[12px] text-[var(--studio-muted)]">
+            {draft.artist || 'a song will live here'}
+          </p>
         </div>
+        <Music2 className="h-5 w-5 shrink-0 text-[var(--studio-accent)]" strokeWidth={1.5} />
       </div>
 
       {audio.src ? (
-        <audio src={audio.src} controls className="w-full" />
+        <div className="rounded-[14px] border border-[var(--studio-line)] bg-[var(--studio-panel)] px-3 py-2.5">
+          <audio src={audio.src} controls className="w-full" />
+        </div>
       ) : (
-        <p className="text-[11.5px] text-muted">no audio uploaded yet.</p>
+        <p className="rounded-[14px] border border-dashed border-[var(--studio-line)] px-3 py-3 text-center text-[11px] text-[var(--studio-muted)]">
+          no audio uploaded yet.
+        </p>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -100,58 +124,46 @@ export function MusicTab() {
         </Field>
       </div>
 
-      <Field label="audio file" hint="upload your own track. browsers may wait for a first tap before sound starts.">
-        <div className="flex flex-wrap items-center gap-2">
-          <UploadButton
-            accept="audio/*"
-            label="upload audio"
-            busy={busy === 'audio'}
-            onFile={uploadAudio}
-          />
-          {draft.audioUrl && (
-            <button type="button" onClick={() => patch({ audioUrl: '' })} className="btn-quiet">
-              <Trash2 className="h-3.5 w-3.5" />
-              remove audio
-            </button>
-          )}
-        </div>
-      </Field>
-
-      <Field label="cover art" hint="square images look best.">
-        <div className="flex flex-wrap items-center gap-2">
-          <UploadButton
-            accept="image/*"
-            label="upload cover"
-            busy={busy === 'artwork'}
-            onFile={uploadArtwork}
-          />
-          {draft.artworkUrl && (
-            <button type="button" onClick={() => patch({ artworkUrl: '' })} className="btn-quiet">
-              <Trash2 className="h-3.5 w-3.5" />
-              remove cover
-            </button>
-          )}
-        </div>
-      </Field>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label="audio file" hint="browsers may wait for a first tap before sound starts.">
+          <div className="flex flex-wrap items-center gap-2">
+            <UploadButton
+              accept="audio/*"
+              label="upload audio"
+              busy={busy === 'audio'}
+              onFile={uploadAudio}
+            />
+            {draft.audioUrl && (
+              <button type="button" onClick={() => patch({ audioUrl: '' })} className="btn-quiet">
+                <Trash2 className="h-3.5 w-3.5" />
+                remove
+              </button>
+            )}
+          </div>
+        </Field>
+        <Field label="cover art" hint="square images look best.">
+          <div className="flex flex-wrap items-center gap-2">
+            <UploadButton
+              accept="image/*"
+              label="upload cover"
+              busy={busy === 'artwork'}
+              onFile={uploadArtwork}
+            />
+            {draft.artworkUrl && (
+              <button type="button" onClick={() => patch({ artworkUrl: '' })} className="btn-quiet">
+                <Trash2 className="h-3.5 w-3.5" />
+                remove
+              </button>
+            )}
+          </div>
+        </Field>
+      </div>
 
       {error && <p className="text-[11px] text-[var(--studio-danger)]">{error}</p>}
 
-      <div className="flex flex-wrap items-center gap-2 pt-1">
-        <button type="button" onClick={publish} className="btn-primary">
-          {saved ? (
-            <>
-              <Check className="h-3.5 w-3.5" />
-              saved
-            </>
-          ) : (
-            'publish track'
-          )}
-        </button>
-        <button type="button" onClick={() => setDraft(data.track)} className="btn-ghost">
-          discard
-        </button>
-      </div>
+      <button type="button" onClick={() => setDraft(data.track)} className="btn-ghost">
+        discard changes
+      </button>
     </AdminCard>
   )
 }
-

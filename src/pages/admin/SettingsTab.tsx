@@ -1,80 +1,112 @@
-import { useEffect, useState } from 'react'
-import { Moon, RotateCcw, Sun } from 'lucide-react'
+import { useState } from 'react'
+import {
+  AlertTriangle,
+  KeyRound,
+  LayoutGrid,
+  Moon,
+  RotateCcw,
+  Shield,
+  Sun,
+} from 'lucide-react'
+import { cn } from '../../lib/utils'
 import { useStore } from '../../store'
 import { getAdminToken, setAdminToken } from '../../lib/contentApi'
-import { AdminCard, Field, Toggle } from './fields'
+import { AdminCard, Field, StatTile, Toggle } from './fields'
 
 export function SettingsTab() {
   const { data, updateFeatures, updateSettings, resetAll, storageWarning } = useStore()
   const [confirming, setConfirming] = useState(false)
-  const [token, setToken] = useState('')
+  const [token, setToken] = useState(() => getAdminToken())
 
-  useEffect(() => {
-    setToken(getAdminToken())
-  }, [])
+  const enabled = Object.values(data.features).filter(Boolean).length
 
   return (
-    <div className="space-y-4">
-      <AdminCard title="sections" description="choose what the page shows. hidden sections disappear completely.">
-        <Toggle
-          label="stories"
-          description="the ring row near the top."
-          checked={data.features.stories}
-          onChange={(value) => updateFeatures({ stories: value })}
-        />
-        <Toggle
-          label="music"
-          description="background song, starts on arrival."
-          checked={data.features.music}
-          onChange={(value) => updateFeatures({ music: value })}
-        />
-        <Toggle
-          label="confessions"
-          description="anonymous notes form."
-          checked={data.features.confessions}
-          onChange={(value) => updateFeatures({ confessions: value })}
-        />
-        <Toggle
-          label="social links"
-          description="floating brand icons and the elsewhere panel."
-          checked={data.features.elsewhere}
-          onChange={(value) => updateFeatures({ elsewhere: value })}
-        />
-      </AdminCard>
+    <div className="space-y-5">
+      <div className="grid grid-cols-3 gap-2">
+        <StatTile label="sections" value={`${enabled}/4`} icon={LayoutGrid} />
+        <StatTile label="theme" value={data.settings.theme} icon={data.settings.theme === 'dark' ? Moon : Sun} />
+        <StatTile label="api token" value={token ? 'set' : 'empty'} icon={KeyRound} />
+      </div>
 
-      <AdminCard title="appearance" description="the palette switches the whole site, gently.">
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <button
-            type="button"
-            onClick={() => updateSettings({ theme: 'light' })}
-            className={[
-              'flex items-center justify-center gap-2 rounded-[12px] sm:rounded-[14px] border px-4 py-2.5 text-[13px] sm:text-[14px] transition min-h-[44px]',
-              data.settings.theme === 'light'
-                ? 'border-ink bg-bg text-ink'
-                : 'border-line bg-bg/50 text-muted hover:text-ink',
-            ].join(' ')}
-          >
-            <Sun className="h-4 w-4" />
-            light
-          </button>
-          <button
-            type="button"
-            onClick={() => updateSettings({ theme: 'dark' })}
-            className={[
-              'flex items-center justify-center gap-2 rounded-[12px] sm:rounded-[14px] border px-4 py-2.5 text-[13px] sm:text-[14px] transition min-h-[44px]',
-              data.settings.theme === 'dark'
-                ? 'border-ink bg-bg text-ink'
-                : 'border-line bg-bg/50 text-muted hover:text-ink',
-            ].join(' ')}
-          >
-            <Moon className="h-4 w-4" />
-            dark
-          </button>
+      <AdminCard
+        icon={LayoutGrid}
+        kicker="visibility"
+        title="sections"
+        description="switch off anything you do not want the world to see."
+      >
+        <div className="studio-inset">
+          <div className="studio-row">
+            <Toggle
+              label="stories"
+              description="the ring row near the top."
+              checked={data.features.stories}
+              onChange={(value) => updateFeatures({ stories: value })}
+            />
+          </div>
+          <div className="studio-row">
+            <Toggle
+              label="music"
+              description="background song, starts on arrival."
+              checked={data.features.music}
+              onChange={(value) => updateFeatures({ music: value })}
+            />
+          </div>
+          <div className="studio-row">
+            <Toggle
+              label="confessions"
+              description="the anonymous notes form."
+              checked={data.features.confessions}
+              onChange={(value) => updateFeatures({ confessions: value })}
+            />
+          </div>
+          <div className="studio-row">
+            <Toggle
+              label="social links"
+              description="floating brand icons and the elsewhere panel."
+              checked={data.features.elsewhere}
+              onChange={(value) => updateFeatures({ elsewhere: value })}
+            />
+          </div>
         </div>
       </AdminCard>
 
-      <AdminCard title="content api" description="the token that unlocks story edits and moderation.">
-        <Field label="admin token" hint="stored only in this browser. must match the server's ADMIN_TOKEN.">
+      <AdminCard
+        icon={data.settings.theme === 'dark' ? Moon : Sun}
+        kicker="palette"
+        title="theme"
+        description="the whole site follows this choice."
+      >
+        <div className="grid grid-cols-2 gap-2">
+          {(['light', 'dark'] as const).map((theme) => {
+            const active = data.settings.theme === theme
+            const Icon = theme === 'dark' ? Moon : Sun
+            return (
+              <button
+                key={theme}
+                type="button"
+                onClick={() => updateSettings({ theme })}
+                className={cn(
+                  'flex min-h-14 items-center justify-center gap-2 rounded-[14px] border text-[13px] transition',
+                  active
+                    ? 'border-[var(--studio-accent)] bg-[var(--studio-accent)] text-[var(--studio-accent-ink)]'
+                    : 'border-[var(--studio-line)] bg-[var(--studio-panel)] text-[var(--studio-muted)] hover:text-[var(--studio-ink)]',
+                )}
+              >
+                <Icon className="h-4 w-4" />
+                {theme}
+              </button>
+            )
+          })}
+        </div>
+      </AdminCard>
+
+      <AdminCard
+        icon={KeyRound}
+        kicker="content api"
+        title="admin token"
+        description="unlocks story edits and moderation on the live site."
+      >
+        <Field label="server token" hint="kept only in this browser. must match the server's ADMIN_TOKEN.">
           <input
             type="password"
             className="field"
@@ -87,39 +119,64 @@ export function SettingsTab() {
         </Field>
       </AdminCard>
 
-      <AdminCard title="security" description="a soft lock, for now.">
-        <p className="text-[12px] leading-relaxed text-muted">
-          The dashboard password is set with the <code className="text-ink">VITE_ADMIN_PASSWORD</code> environment
-          variable. Without one, the default is <code className="text-ink">askmefuck</code>. This is a client-side gate —
-          story and confession writes are checked by the server.
+      <AdminCard icon={Shield} kicker="security" title="how the lock works">
+        <p className="text-[12px] leading-relaxed text-[var(--studio-muted)]">
+          The dashboard password comes from the{' '}
+          <code className="text-[var(--studio-ink)]">VITE_ADMIN_PASSWORD</code> environment variable. Story and
+          confession writes are checked again by the server with its admin token.
         </p>
       </AdminCard>
 
       {storageWarning && (
-        <div className="rounded-[14px] border border-peach/60 bg-peach/20 px-4 py-3 text-[12px] text-ink">
+        <div
+          className="rounded-[14px] border px-4 py-3 text-[12px] text-[var(--studio-ink)]"
+          style={{
+            borderColor: 'color-mix(in srgb, var(--studio-danger) 50%, transparent)',
+            backgroundColor: 'color-mix(in srgb, var(--studio-danger) 10%, transparent)',
+          }}
+        >
           {storageWarning}
         </div>
       )}
 
-      <AdminCard title="danger zone" description="start over, with the sample content.">
+      <AdminCard
+        icon={AlertTriangle}
+        kicker="careful"
+        title="danger zone"
+        description="start over with the original sample content."
+        tone="danger"
+      >
         {confirming ? (
-          <div className="flex flex-col sm:flex-row items-center gap-2">
+          <div className="flex flex-col gap-2 sm:flex-row">
             <button
               type="button"
               onClick={() => {
                 resetAll()
                 setConfirming(false)
               }}
-              className="btn-primary w-full sm:w-auto"
+              className="btn-primary min-h-10 w-full sm:w-auto"
             >
               yes, reset everything
             </button>
-            <button type="button" onClick={() => setConfirming(false)} className="btn-ghost w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => setConfirming(false)}
+              className="btn-ghost min-h-10 w-full sm:w-auto"
+            >
               cancel
             </button>
           </div>
         ) : (
-          <button type="button" onClick={() => setConfirming(true)} className="btn-ghost w-full sm:w-auto">
+          <button
+            type="button"
+            onClick={() => setConfirming(true)}
+            className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-[12px] transition hover:brightness-110 sm:w-auto"
+            style={{
+              borderColor: 'color-mix(in srgb, var(--studio-danger) 60%, transparent)',
+              backgroundColor: 'color-mix(in srgb, var(--studio-danger) 10%, transparent)',
+              color: 'var(--studio-danger)',
+            }}
+          >
             <RotateCcw className="h-3.5 w-3.5" />
             reset everything
           </button>

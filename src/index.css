@@ -74,22 +74,23 @@
 }
 
 .studio {
-  --font-studio-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-studio-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --studio-bg: #f4efe4;
-  --studio-panel: rgba(255, 255, 255, 0.75);
-  --studio-panel-strong: rgba(255, 255, 255, 0.92);
-  --studio-ink: #211e17;
-  --studio-muted: #6f685a;
-  --studio-line: rgba(33, 30, 23, 0.2);
-  --studio-line-strong: rgba(33, 30, 23, 0.35);
-  --studio-accent: #5b3df0;
+  --font-studio-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, system-ui, sans-serif;
+  --font-studio-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, system-ui, sans-serif;
+  --studio-bg: #f5f5f7;
+  --studio-panel: rgba(255, 255, 255, 0.72);
+  --studio-panel-strong: rgba(255, 255, 255, 0.94);
+  --studio-ink: #1d1d1f;
+  --studio-muted: #6e6e73;
+  --studio-line: rgba(0, 0, 0, 0.1);
+  --studio-line-strong: rgba(0, 0, 0, 0.2);
+  --studio-accent: #0071e3;
   --studio-accent-ink: #ffffff;
-  --studio-shadow: rgba(75, 55, 28, 0.15);
-  --studio-spark-a: rgba(91, 61, 240, 0.5);
-  --studio-spark-b: rgba(244, 145, 196, 0.5);
-  --studio-glow-b: rgba(127, 219, 184, 0.3);
-  --studio-danger: #b4574a;
+  --studio-shadow: rgba(0, 0, 0, 0.12);
+  --studio-switch: #34c759;
+  --studio-spark-a: rgba(0, 113, 227, 0.35);
+  --studio-spark-b: rgba(255, 122, 89, 0.3);
+  --studio-glow-b: rgba(0, 113, 227, 0.16);
+  --studio-danger: #d70015;
   --studio-preview: #e8694b;
   --studio-preview-ink: #fff8f4;
   --c-bg: var(--studio-bg);
@@ -107,20 +108,21 @@
 }
 
 .dark .studio {
-  --studio-bg: #0b0a11;
-  --studio-panel: rgba(28, 25, 38, 0.7);
-  --studio-panel-strong: rgba(24, 21, 33, 0.88);
-  --studio-ink: #f6f1ff;
-  --studio-muted: #aba2c0;
-  --studio-line: rgba(255, 255, 255, 0.18);
-  --studio-line-strong: rgba(255, 255, 255, 0.4);
-  --studio-accent: #d8ff72;
-  --studio-accent-ink: #111309;
-  --studio-shadow: rgba(0, 0, 0, 0.5);
-  --studio-spark-a: rgba(216, 255, 114, 0.45);
-  --studio-spark-b: rgba(244, 145, 196, 0.4);
-  --studio-glow-b: rgba(127, 219, 184, 0.2);
-  --studio-danger: #ff9b8e;
+  --studio-bg: #0b0b0d;
+  --studio-panel: rgba(28, 28, 30, 0.72);
+  --studio-panel-strong: rgba(44, 44, 46, 0.94);
+  --studio-ink: #f5f5f7;
+  --studio-muted: #98989d;
+  --studio-line: rgba(255, 255, 255, 0.12);
+  --studio-line-strong: rgba(255, 255, 255, 0.25);
+  --studio-accent: #0a84ff;
+  --studio-accent-ink: #ffffff;
+  --studio-shadow: rgba(0, 0, 0, 0.6);
+  --studio-switch: #30d158;
+  --studio-spark-a: rgba(10, 132, 255, 0.4);
+  --studio-spark-b: rgba(255, 122, 89, 0.35);
+  --studio-glow-b: rgba(10, 132, 255, 0.2);
+  --studio-danger: #ff453a;
   --studio-preview: #ff9c7a;
   --studio-preview-ink: #2a1209;
 }
@@ -128,9 +130,9 @@
 @media (min-width: 640px) {
   .studio {
     background-image:
-      radial-gradient(72% 54% at 4% -8%, rgba(255, 205, 99, 0.34), transparent 70%),
-      radial-gradient(58% 48% at 102% 2%, rgba(244, 145, 196, 0.26), transparent 72%),
-      radial-gradient(70% 52% at 48% 112%, rgba(127, 219, 184, 0.24), transparent 70%);
+      radial-gradient(70% 50% at 2% -10%, rgba(0, 113, 227, 0.1), transparent 70%),
+      radial-gradient(60% 46% at 100% 0%, rgba(232, 105, 75, 0.07), transparent 72%),
+      radial-gradient(70% 50% at 50% 110%, rgba(0, 113, 227, 0.06), transparent 70%);
     background-attachment: fixed;
   }
 }
@@ -222,8 +224,8 @@
     border: 1px solid var(--studio-line);
     background: var(--studio-panel);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      0 16px 50px -24px var(--studio-shadow);
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      0 18px 50px -30px var(--studio-shadow);
   }
 
   @media (min-width: 640px) {
@@ -233,11 +235,11 @@
         linear-gradient(145deg, rgba(255, 255, 255, 0.12), transparent 46%),
         var(--studio-panel);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 26px 70px -46px var(--studio-shadow);
-      -webkit-backdrop-filter: blur(30px) saturate(175%);
-      backdrop-filter: blur(30px) saturate(175%);
-      border-radius: 24px;
+        0 1px 2px rgba(0, 0, 0, 0.04),
+        0 26px 70px -44px var(--studio-shadow);
+      -webkit-backdrop-filter: blur(30px) saturate(180%);
+      backdrop-filter: blur(30px) saturate(180%);
+      border-radius: 28px;
     }
 
     .studio-card::before {
@@ -302,8 +304,29 @@
     border-top: 1px solid var(--studio-line);
     background: color-mix(in srgb, var(--studio-bg) 88%, transparent);
     box-shadow: 0 -16px 40px -30px var(--studio-shadow);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+  }
+
+  .studio-title {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  .studio-inset {
+    overflow: hidden;
+    border: 1px solid var(--studio-line);
+    border-radius: 18px;
+    background: var(--studio-panel);
+  }
+
+  .studio-row {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--studio-line);
+  }
+
+  .studio-row:last-child {
+    border-bottom: 0;
   }
 
   .studio-tab {

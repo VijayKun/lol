@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, ChevronUp, Trash2 } from 'lucide-react'
+import { BookOpen, ChevronDown, ChevronUp, ImageIcon, Trash2, Video } from 'lucide-react'
 import { useStore } from '../../store'
 import type { Story } from '../../types'
 import { STORY_FALLBACKS } from '../../defaults'
@@ -7,7 +7,7 @@ import { useMediaUrl } from '../../lib/useMediaUrl'
 import { uploadStoryMedia } from '../../lib/contentApi'
 import { optimizeImageBlob } from '../../lib/media'
 import { formatRelative } from '../../lib/utils'
-import { AdminCard, Field, UploadButton } from './fields'
+import { AdminCard, EmptyState, Field, StatTile, UploadButton } from './fields'
 
 function StoryRow({ story, index, total }: { story: Story; index: number; total: number }) {
   const { moveStory, removeStory } = useStore()
@@ -16,8 +16,11 @@ function StoryRow({ story, index, total }: { story: Story; index: number; total:
   const src = failed || !media.src ? STORY_FALLBACKS[index % STORY_FALLBACKS.length] : media.src
 
   return (
-    <div className="flex items-center gap-3 rounded-[14px] border border-line bg-bg p-3">
-      <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-line bg-surface-2">
+    <div className="studio-row flex items-center gap-3 transition hover:bg-[var(--studio-panel-strong)]">
+      <span className="w-4 shrink-0 text-center text-[10px] text-[var(--studio-muted)]">
+        {String(index + 1).padStart(2, '0')}
+      </span>
+      <div className="h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel-strong)]">
         <img
           src={src}
           alt=""
@@ -26,9 +29,11 @@ function StoryRow({ story, index, total }: { story: Story; index: number; total:
         />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[13px] text-ink">{story.title}</p>
-        <p className="text-[10.5px] text-muted">
-          {story.mediaType} · {formatRelative(story.createdAt)}
+        <p className="truncate text-[13px] text-[var(--studio-ink)]">{story.title}</p>
+        <p className="mt-0.5 flex items-center gap-1.5 text-[10px] text-[var(--studio-muted)]">
+          <span className="uppercase tracking-[0.1em] text-[var(--studio-accent)]">{story.mediaType}</span>
+          <span>·</span>
+          <span>{formatRelative(story.createdAt)}</span>
         </p>
       </div>
       <div className="flex shrink-0 items-center gap-0.5">
@@ -37,7 +42,7 @@ function StoryRow({ story, index, total }: { story: Story; index: number; total:
           onClick={() => void moveStory(story.id, -1)}
           disabled={index === 0}
           aria-label="Move up"
-          className="grid h-7 w-7 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-ink disabled:opacity-30"
+          className="grid h-7 w-7 place-items-center rounded-full text-[var(--studio-muted)] transition hover:bg-[var(--studio-panel-strong)] hover:text-[var(--studio-ink)] disabled:opacity-30"
         >
           <ChevronUp className="h-4 w-4" />
         </button>
@@ -46,7 +51,7 @@ function StoryRow({ story, index, total }: { story: Story; index: number; total:
           onClick={() => void moveStory(story.id, 1)}
           disabled={index === total - 1}
           aria-label="Move down"
-          className="grid h-7 w-7 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-ink disabled:opacity-30"
+          className="grid h-7 w-7 place-items-center rounded-full text-[var(--studio-muted)] transition hover:bg-[var(--studio-panel-strong)] hover:text-[var(--studio-ink)] disabled:opacity-30"
         >
           <ChevronDown className="h-4 w-4" />
         </button>
@@ -54,7 +59,7 @@ function StoryRow({ story, index, total }: { story: Story; index: number; total:
           type="button"
           onClick={() => void removeStory(story.id)}
           aria-label="Delete story"
-          className="grid h-7 w-7 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-ink"
+          className="grid h-7 w-7 place-items-center rounded-full text-[var(--studio-muted)] transition hover:bg-[var(--studio-panel-strong)] hover:text-[var(--studio-danger)]"
         >
           <Trash2 className="h-3.5 w-3.5" />
         </button>
@@ -96,36 +101,71 @@ export function StoriesTab() {
     }
   }
 
+  const images = data.stories.filter((story) => story.mediaType !== 'video').length
+  const videos = data.stories.length - images
+
   return (
-    <AdminCard title="stories" description="the row of rings. newest first, reorder as you like.">
-      <div className="rounded-[14px] border border-line bg-bg p-3.5">
-        <Field label="new story" hint="add a title, then upload a photo or a short video.">
-          <input
-            className="field"
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-            maxLength={60}
-            placeholder="morning light"
-          />
-        </Field>
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <UploadButton
-            accept="image/*,video/*"
-            label={busy ? 'adding…' : 'upload story'}
-            busy={busy}
-            onFile={add}
-          />
-          {error && <span className="text-[11px] text-[var(--studio-danger)]">{error}</span>}
-        </div>
+    <div className="space-y-5">
+      <div className="grid grid-cols-3 gap-2">
+        <StatTile label="stories" value={data.stories.length} icon={BookOpen} />
+        <StatTile label="photos" value={images} icon={ImageIcon} />
+        <StatTile label="videos" value={videos} icon={Video} />
       </div>
 
-      {data.stories.length === 0 && (
-        <p className="py-3 text-center text-[12.5px] text-muted">no stories yet. add the first one above.</p>
-      )}
+      <AdminCard
+        icon={BookOpen}
+        kicker="composer"
+        title="add a story"
+        description="a title and one small moment — photo or short video."
+      >
+        <div className="rounded-[14px] border border-[var(--studio-line)] bg-[var(--studio-panel)] p-3.5">
+          <Field label="story title" hint="leave it empty and we will use a quiet default.">
+            <input
+              className="field"
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+              maxLength={60}
+              placeholder="morning light"
+            />
+          </Field>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <UploadButton
+              accept="image/*,video/*"
+              label={busy ? 'adding…' : 'upload story'}
+              busy={busy}
+              onFile={add}
+            />
+            {error && <span className="text-[11px] text-[var(--studio-danger)]">{error}</span>}
+          </div>
+        </div>
+      </AdminCard>
 
-      {data.stories.map((story, index) => (
-        <StoryRow key={story.id} story={story} index={index} total={data.stories.length} />
-      ))}
-    </AdminCard>
+      <AdminCard
+        icon={BookOpen}
+        kicker="collection"
+        title="your stories"
+        description="drag-free ordering — use the arrows to arrange them."
+        action={
+          <span className="rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] px-3 py-1.5 text-[11px] text-[var(--studio-muted)]">
+            {data.stories.length} in row
+          </span>
+        }
+      >
+        {data.stories.length === 0 ? (
+          <EmptyState icon={BookOpen} title="the story row is empty" hint="Upload a photo or a short video above to begin." />
+        ) : (
+          <div className="studio-inset">
+            {data.stories.map((story, index) => (
+              <StoryRow
+                key={story.id}
+                story={story}
+                index={index}
+                total={data.stories.length}
+              />
+            ))}
+          </div>
+        )}
+      </AdminCard>
+    </div>
   )
 }

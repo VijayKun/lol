@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { Check, RotateCcw, Trash2 } from 'lucide-react'
+import { Check, Palette, RotateCcw, Trash2 } from 'lucide-react'
 import { useStore } from '../../store'
 import type { BackgroundSettings } from '../../types'
 import { managedUrl, useMediaUrl } from '../../lib/useMediaUrl'
 import { putMedia } from '../../lib/idb'
 import { optimizeImageBlob } from '../../lib/media'
 import { cn, uid } from '../../lib/utils'
-import { AdminCard, Field, Toggle, UploadButton } from './fields'
+import { AdminCard, Field, StatTile, Toggle, UploadButton } from './fields'
 import { MusicTab } from './MusicTab'
 
 const SWATCHES = ['#f8f5ef', '#f6eee9', '#eef1ec', '#f1edf4', '#e9edf1', '#1b1a17']
@@ -89,11 +89,19 @@ export function AppearanceTab() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
+      <div className="grid grid-cols-3 gap-2">
+        <StatTile label="layer" value={draft.type} icon={Palette} />
+        <StatTile label="grain" value={draft.grain ? 'on' : 'off'} icon={Palette} />
+        <StatTile label="overlay" value={`${Math.round(draft.overlay * 100)}%`} icon={Palette} />
+      </div>
+
     <AdminCard
-      title="background"
-      description="your own light — a color, a photo, or a quiet video."
-      action={busy ? <span className="text-[12px] text-muted">uploading…</span> : undefined}
+      icon={Palette}
+      kicker="background"
+      title="your light"
+      description="a color, a photo, or a quiet video under everything."
+      action={busy ? <span className="text-[12px] text-[var(--studio-muted)]">uploading…</span> : undefined}
     >
       <div
         className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-line"

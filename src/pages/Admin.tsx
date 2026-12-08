@@ -109,7 +109,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--studio-muted)]">
               studio / {tab}
             </p>
-            <h1 className="studio-display mt-1 text-[32px] leading-[0.95] text-[var(--studio-ink)] sm:text-[42px]">
+            <h1 className="studio-display studio-title mt-1 text-[32px] leading-[1.05] text-[var(--studio-ink)] sm:text-[42px]">
               {meta.title}
             </h1>
             <p className="mt-2 max-w-[52ch] text-[12px] text-[var(--studio-muted)] sm:text-[13px]">
