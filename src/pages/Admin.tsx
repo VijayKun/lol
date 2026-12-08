@@ -5,6 +5,7 @@ import { AppearanceTab } from './admin/AppearanceTab'
 import { SocialsTab } from './admin/SocialsTab'
 import { InboxTab } from './admin/InboxTab'
 import { SettingsTab } from './admin/SettingsTab'
+import { TemplatesTab } from './admin/TemplatesTab'
 import { BottomNav, type TabKey } from '../components/BottomNav'
 import { Navbar } from '../components/Navbar'
 import { useStore } from '../store'
@@ -17,7 +18,8 @@ const TAB_POSITIONS: Partial<Record<TabKey, number>> = {
   inbox: 1,
   socials: 2,
   appearance: 3,
-  settings: 4,
+  templates: 4,
+  settings: 5,
 }
 
 const TAB_META: Record<TabKey, { title: string; description: string }> = {
@@ -25,6 +27,7 @@ const TAB_META: Record<TabKey, { title: string; description: string }> = {
   appearance: { title: 'appearance', description: 'colors, motion, and the song that plays.' },
   socials: { title: 'elsewhere', description: 'the places you live online, in your order.' },
   inbox: { title: 'inbox', description: 'notes and stories people left behind.' },
+  templates: { title: 'templates', description: 'ready-made profile designs to apply instantly.' },
   settings: { title: 'settings', description: 'the quiet controls behind the scenes.' },
 }
 
@@ -155,9 +158,10 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
 
         <div key={tab} className="animate-rise">
           {tab === 'profile' && <ProfileTab />}
-          {tab === 'appearance' && <AppearanceTab />}
+          {tab === 'appearance' && <AppearanceTab onOpenTemplates={() => setTab('templates')} />}
           {tab === 'socials' && <SocialsTab />}
           {tab === 'inbox' && <InboxTab />}
+          {tab === 'templates' && <TemplatesTab />}
           {tab === 'settings' && <SettingsTab />}
         </div>
       </main>

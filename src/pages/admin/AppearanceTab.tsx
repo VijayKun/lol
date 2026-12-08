@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Palette, RotateCcw, Trash2 } from 'lucide-react'
+import { Check, LayoutGrid, Palette, RotateCcw, Trash2 } from 'lucide-react'
 import { useStore } from '../../store'
 import type { BackgroundSettings } from '../../types'
 import { managedUrl, useMediaUrl } from '../../lib/useMediaUrl'
@@ -14,7 +14,7 @@ const TYPES = ['color', 'image', 'video'] as const
 
 type Busy = 'image' | 'video' | 'fallback' | null
 
-export function AppearanceTab() {
+export function AppearanceTab({ onOpenTemplates }: { onOpenTemplates: () => void }) {
   const { data, updateBackground } = useStore()
   const [draft, setDraft] = useState<BackgroundSettings>(data.background)
   const [busy, setBusy] = useState<Busy>(null)
@@ -366,6 +366,30 @@ export function AppearanceTab() {
         {dirty && <span className="text-[12px] text-muted">unpublished changes</span>}
       </div>
     </AdminCard>
+
+    {/* Templates Quick Access */}
+    <AdminCard
+      icon={LayoutGrid}
+      kicker="templates"
+      title="profile templates"
+      description="browse and apply ready-made designs instantly."
+    >
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-[13px] font-medium text-[var(--studio-ink)]">Template Gallery</p>
+          <p className="mt-0.5 text-[11px] text-[var(--studio-muted)]">Saved image & video layouts for your profile.</p>
+        </div>
+        <button
+          type="button"
+          onClick={onOpenTemplates}
+          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--studio-accent)] bg-[var(--studio-accent)] px-4 py-2 text-[12px] font-medium text-[var(--studio-accent-ink)] transition hover:opacity-90"
+        >
+          <LayoutGrid className="h-4 w-4" />
+          Open Templates
+        </button>
+      </div>
+    </AdminCard>
+
       <MusicTab />
     </div>
   )

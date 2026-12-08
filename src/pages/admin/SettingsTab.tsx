@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   AlertTriangle,
+  BarChart2,
   BookOpen,
   Globe,
   KeyRound,
@@ -281,6 +282,30 @@ export function SettingsTab() {
             </div>
           </div>
         </Field>
+      </AdminCard>
+
+      {/* Analytics */}
+      <AdminCard
+        icon={BarChart2}
+        kicker="insights"
+        title="analytics"
+        description="view your profile visits and engagement."
+      >
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-[13px] font-medium text-[var(--studio-ink)]">Profile Analytics</p>
+            <p className="mt-0.5 text-[11px] text-[var(--studio-muted)]">Track views, clicks, and visitor sources.</p>
+          </div>
+          <a
+            href="https://analytics.example.com"  // Replace with actual analytics URL
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--studio-accent)] bg-[var(--studio-accent)] px-4 py-2 text-[12px] font-medium text-[var(--studio-accent-ink)] transition hover:opacity-90"
+          >
+            <BarChart2 className="h-4 w-4" />
+            Open Dashboard
+          </a>
+        </div>
       </AdminCard>
 
       {/* Security Info */}

@@ -1,7 +1,7 @@
 import { Eye, Link2, MessageCircle, Palette, Settings } from 'lucide-react'
 import { cn } from '../lib/utils'
 
-export type TabKey = 'profile' | 'appearance' | 'socials' | 'inbox' | 'settings'
+export type TabKey = 'profile' | 'appearance' | 'socials' | 'inbox' | 'settings' | 'templates'
 
 type NavItem = {
   key: Exclude<TabKey, 'profile'>
