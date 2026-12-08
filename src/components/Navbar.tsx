@@ -39,9 +39,9 @@ export function Navbar({
       <div className="mx-auto flex h-14 w-full max-w-3xl items-center justify-between px-4 sm:px-6">
         <button
           type="button"
-          onClick={() => go('profile')}
+          onClick={() => go('inbox')}
           className="flex items-center gap-2.5 text-left"
-          aria-label="Go to profile"
+          aria-label="Go to dashboard"
         >
           <LogoMark size={28} className="text-[var(--studio-accent)]" />
           <span className="hidden sm:block">
