@@ -12,9 +12,36 @@ export function InboxTab() {
   const [view, setView] = useState<View>('notes')
   const [query, setQuery] = useState('')
 
-  const notes = data.confessions.filter((confession) =>
-    confession.text.toLowerCase().includes(query.trim().toLowerCase()),
+  const allMessages = [
+    ...data.confessions.map((c) => ({
+      id: c.id,
+      name: 'anonymous',
+      text: c.text,
+      createdAt: c.createdAt,
+      type: 'confession' as const,
+    })),
+    ...data.messages.map((m) => ({
+      id: m.id,
+      name: m.name || 'someone',
+      text: m.text,
+      createdAt: m.createdAt,
+      type: 'message' as const,
+    })),
+  ].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+
+  const filteredMessages = allMessages.filter(
+    (msg) =>
+      msg.text.toLowerCase().includes(query.trim().toLowerCase()) ||
+      msg.name.toLowerCase().includes(query.trim().toLowerCase()),
   )
+
+  const handleDelete = (msg: (typeof allMessages)[0]) => {
+    if (msg.type === 'confession') {
+      void removeConfession(msg.id)
+    } else {
+      removeMessage(msg.id)
+    }
+  }
 
   return (
     <div className="space-y-4">
@@ -22,7 +49,7 @@ export function InboxTab() {
         value={view}
         onChange={setView}
         options={[
-          { value: 'notes', label: 'notes', icon: MessageCircle },
+          { value: 'notes', label: 'messages', icon: MessageCircle },
           { value: 'stories', label: 'stories', icon: BookOpen },
         ]}
       />
@@ -40,7 +67,7 @@ export function InboxTab() {
               className="field pl-9 pr-9"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="search notes and messages"
+              placeholder="search messages..."
               aria-label="Search inbox"
             />
             {query && (
@@ -55,86 +82,48 @@ export function InboxTab() {
             )}
           </div>
 
-          <div className="mt-5 space-y-5">
-            <div>
-              <div className="mb-2 flex items-center justify-between px-1">
-                <h2 className="text-[11px] uppercase tracking-[0.16em] text-[var(--studio-muted)]">
-                  confessions
-                </h2>
-                <span className="text-[10px] text-[var(--studio-muted)]">{notes.length}</span>
-              </div>
-
-              <div className="studio-inset">
-                {notes.length === 0 ? (
-                  <p className="studio-row py-7 text-center text-[12px] text-[var(--studio-muted)]">
-                    no notes here yet.
-                  </p>
-                ) : (
-                  notes.map((confession) => (
-                    <article key={confession.id} className="studio-row flex items-start gap-3">
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[13px] leading-relaxed text-[var(--studio-ink)]">
-                          {confession.text}
-                        </p>
-                        <time className="mt-1.5 block text-[10px] text-[var(--studio-muted)]">
-                          {formatRelative(confession.createdAt)}
-                        </time>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => void removeConfession(confession.id)}
-                        aria-label="Delete confession"
-                        className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[var(--studio-muted)] transition hover:bg-[var(--studio-panel-strong)] hover:text-[var(--studio-danger)]"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </article>
-                  ))
-                )}
-              </div>
+          <div className="mt-5 space-y-3">
+            <div className="mb-2 flex items-center justify-between px-1">
+              <h2 className="text-[11px] uppercase tracking-[0.16em] text-[var(--studio-muted)]">
+                all messages
+              </h2>
+              <span className="text-[10px] text-[var(--studio-muted)]">
+                {filteredMessages.length}
+              </span>
             </div>
 
-            <div>
-              <div className="mb-2 flex items-center justify-between px-1">
-                <h2 className="text-[11px] uppercase tracking-[0.16em] text-[var(--studio-muted)]">
-                  messages
-                </h2>
-                <span className="text-[10px] text-[var(--studio-muted)]">{data.messages.length}</span>
-              </div>
-
-              <div className="studio-inset">
-                {data.messages.length === 0 ? (
-                  <p className="studio-row py-7 text-center text-[12px] text-[var(--studio-muted)]">
-                    no messages yet.
-                  </p>
-                ) : (
-                  data.messages.map((message) => (
-                    <article key={message.id} className="studio-row flex items-start gap-3">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="truncate text-[12px] font-medium text-[var(--studio-ink)]">
-                            {message.name || 'someone'}
-                          </p>
-                          <time className="shrink-0 text-[10px] text-[var(--studio-muted)]">
-                            {formatRelative(message.createdAt)}
-                          </time>
-                        </div>
-                        <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--studio-ink)]">
-                          {message.text}
+            <div className="studio-inset">
+              {filteredMessages.length === 0 ? (
+                <p className="studio-row py-7 text-center text-[12px] text-[var(--studio-muted)]">
+                  no messages here yet.
+                </p>
+              ) : (
+                filteredMessages.map((msg) => (
+                  <article key={msg.id} className="studio-row flex items-start gap-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="truncate text-[12px] font-medium text-[var(--studio-ink)]">
+                          {msg.name}
                         </p>
+                        <time className="shrink-0 text-[10px] text-[var(--studio-muted)]">
+                          {formatRelative(msg.createdAt)}
+                        </time>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => removeMessage(message.id)}
-                        aria-label="Delete message"
-                        className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[var(--studio-muted)] transition hover:bg-[var(--studio-panel-strong)] hover:text-[var(--studio-danger)]"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </article>
-                  ))
-                )}
-              </div>
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--studio-ink)]">
+                        {msg.text}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(msg)}
+                      aria-label="Delete message"
+                      className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[var(--studio-muted)] transition hover:bg-[var(--studio-panel-strong)] hover:text-[var(--studio-danger)]"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </article>
+                ))
+              )}
             </div>
           </div>
         </section>
