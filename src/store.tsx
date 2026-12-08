@@ -34,32 +34,29 @@ const NAME_MIGRATION_KEY = 'rogor.profile.name-vijay.v1'
 const BACKGROUND_MIGRATION_KEY = 'rogor.background.dtla.v1'
 const BACKGROUND_SIZE_MIGRATION_KEY = 'rogor.background.mobile-video.v1'
 
-function mergeData(raw: unknown): SiteData {
-  if (!raw || typeof raw !== 'object') return defaultData
-  const value = raw as Partial<SiteData>
-  return {
-    profile: { ...defaultData.profile, ...(value.profile ?? {}) },
-    background: { ...defaultData.background, ...(value.background ?? {}) },
-    track: { ...defaultData.track, ...(value.track ?? {}) },
-    socials: Array.isArray(value.socials)
-      ? value.socials.map((social) => ({
-          ...social,
-          visible: social.visible !== false,
-          mode: social.mode === 'text' ? 'text' : 'link',
-        }))
-      : defaultData.socials,
-    stories: Array.isArray(value.stories) ? value.stories : defaultData.stories,
-    confessions: Array.isArray(value.confessions) ? value.confessions : defaultData.confessions,
-    messages: Array.isArray(value.messages) ? value.messages : defaultData.messages,
-    features: { ...defaultData.features, ...(value.features ?? {}) },
-    settings: { ...defaultData.settings, ...(value.settings ?? {}) },
-  }
-}
-
 function loadData(): SiteData {
   try {
+    let data = structuredClone(defaultData)
+    
     const raw = localStorage.getItem(STORAGE_KEY)
-    const data = raw ? mergeData(JSON.parse(raw)) : structuredClone(defaultData)
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<SiteData>
+      data = {
+        ...data,
+        profile: { ...data.profile, ...(parsed.profile ?? {}) },
+        background: { ...data.background, ...(parsed.background ?? {}) },
+        track: { ...data.track, ...(parsed.track ?? {}) },
+        socials: Array.isArray(parsed.socials)
+          ? parsed.socials.map((social) => ({
+              ...social,
+              visible: social.visible !== false,
+              mode: social.mode === 'text' ? 'text' : 'link',
+            }))
+          : data.socials,
+        features: { ...data.features, ...(parsed.features ?? {}) },
+        settings: { ...data.settings, ...(parsed.settings ?? {}) },
+      }
+    }
 
     if (localStorage.getItem(TRACK_MIGRATION_KEY) !== '1') {
       if (!data.track.audioUrl) {
@@ -132,7 +129,12 @@ function loadData(): SiteData {
       localStorage.setItem(AVATAR_MIGRATION_KEY, '1')
     }
 
-    return data
+    return {
+      ...data,
+      stories: [],
+      confessions: [],
+      messages: data.messages ?? defaultData.messages,
+    }
   } catch {
     return structuredClone(defaultData)
   }
