@@ -49,10 +49,11 @@ export default function App() {
   }, [])
 
   const children = route === 'admin' ? <Admin /> : <Home />
+  const shouldShowOverlay = showOverlay && route === 'home'
 
   return (
     <>
-      {showOverlay && (
+      {shouldShowOverlay && (
         <div
           className="fixed inset-0 z-50 flex cursor-pointer items-center justify-center bg-black/60 select-none"
           onClick={handleInteraction}

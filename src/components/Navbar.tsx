@@ -2,7 +2,7 @@ import { Bell, ChevronDown, LogOut, MessageCircle, Settings, User } from 'lucide
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store'
 import type { TabKey } from './BottomNav'
-import { Logo, LogoText, LogoMark } from './Logo'
+import { LogoText, LogoMark } from './Logo'
 
 export function Navbar({
   activeTab,
