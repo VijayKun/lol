@@ -9,18 +9,6 @@ export function cn(...values: Array<string | false | null | undefined>): string 
   return values.filter(Boolean).join(' ')
 }
 
-export function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value))
-}
-
-export function formatTime(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
-  const total = Math.floor(seconds)
-  const minutes = Math.floor(total / 60)
-  const rest = total % 60
-  return `${minutes}:${rest.toString().padStart(2, '0')}`
-}
-
 export function formatRelative(iso: string): string {
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return ''
@@ -45,12 +33,4 @@ export function moveItem<T>(items: T[], index: number, direction: -1 | 1): T[] {
   return next
 }
 
-export function isLikelyUrl(value: string): boolean {
-  return /^(https?:\/\/|mailto:|\/)/i.test(value.trim())
-}
 
-export function safeMediaUrl(value: string): string {
-  const trimmed = value.trim()
-  if (/^(https?:\/\/|mailto:|\/|data:)/i.test(trimmed)) return trimmed
-  return ''
-}
