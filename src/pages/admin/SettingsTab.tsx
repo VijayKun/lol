@@ -126,15 +126,15 @@ function ThemeButton({
       type="button"
       onClick={onClick}
       className={cn(
-        'flex items-center justify-center gap-3 min-h-12 rounded-[14px] border px-4 py-2 transition-all duration-200',
+        'flex items-center gap-3 min-h-11 rounded-[14px] border px-4 py-2 transition-all duration-200',
         active
-          ? 'border-[var(--studio-accent)] bg-[color-mix(in_srgb,var(--studio-accent)_10%,transparent)]'
-          : 'border-[var(--studio-line)] bg-[var(--studio-panel)] hover:border-[var(--studio-line-strong)] hover:bg-[var(--studio-panel-strong)]',
+          ? 'border-[var(--studio-accent)] bg-[color-mix(in_srgb,var(--studio-accent)_10%,transparent)] justify-center'
+          : 'border-[var(--studio-line)] bg-[var(--studio-panel)] hover:border-[var(--studio-line-strong)] hover:bg-[var(--studio-panel-strong)] justify-start',
       )}
     >
       <div
         className={cn(
-          'grid h-9 w-9 shrink-0 place-items-center rounded-lg transition-colors',
+          'grid h-8 w-8 shrink-0 place-items-center rounded-lg transition-colors',
           active
             ? 'bg-[var(--studio-accent)] text-[var(--studio-accent-ink)]'
             : 'bg-[var(--studio-bg)] text-[var(--studio-muted)]',
@@ -142,14 +142,9 @@ function ThemeButton({
       >
         <Icon className="h-5 w-5" strokeWidth={1.8} />
       </div>
-      <div className="text-left">
-        <span className={cn('text-[14px] font-medium', active ? 'text-[var(--studio-accent)]' : 'text-[var(--studio-ink)]')}>
-          {theme}
-        </span>
-        <span className={cn('text-[10px] uppercase tracking-[0.14em]', active ? 'text-[var(--studio-accent)]' : 'text-[var(--studio-muted)]')}>
-          {active ? 'active' : 'inactive'}
-        </span>
-      </div>
+      <span className={cn('text-[14px] font-medium', active ? 'text-[var(--studio-accent)]' : 'text-[var(--studio-ink)]')}>
+        {theme}
+      </span>
     </button>
   )
 }
