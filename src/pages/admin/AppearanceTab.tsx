@@ -7,6 +7,7 @@ import { putMedia } from '../../lib/idb'
 import { optimizeImageBlob } from '../../lib/media'
 import { cn, uid } from '../../lib/utils'
 import { AdminCard, Field, Toggle, UploadButton } from './fields'
+import { MusicTab } from './MusicTab'
 
 const SWATCHES = ['#f8f5ef', '#f6eee9', '#eef1ec', '#f1edf4', '#e9edf1', '#1b1a17']
 const TYPES = ['color', 'image', 'video'] as const
@@ -88,6 +89,7 @@ export function AppearanceTab() {
   }
 
   return (
+    <div className="space-y-6">
     <AdminCard
       title="background"
       description="your own light — a color, a photo, or a quiet video."
@@ -356,5 +358,7 @@ export function AppearanceTab() {
         {dirty && <span className="text-[12px] text-muted">unpublished changes</span>}
       </div>
     </AdminCard>
+      <MusicTab />
+    </div>
   )
 }

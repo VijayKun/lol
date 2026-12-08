@@ -2,9 +2,7 @@
 import { Check } from 'lucide-react'
 import { ProfileTab } from './admin/ProfileTab'
 import { AppearanceTab } from './admin/AppearanceTab'
-import { MusicTab } from './admin/MusicTab'
 import { SocialsTab } from './admin/SocialsTab'
-import { StoriesTab } from './admin/StoriesTab'
 import { InboxTab } from './admin/InboxTab'
 import { SettingsTab } from './admin/SettingsTab'
 import { BottomNav, type TabKey } from '../components/BottomNav'
@@ -14,15 +12,18 @@ import { useStore } from '../store'
 const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD || 'askmefuck'
 const SESSION_KEY = 'rogor.admin'
 
-const TAB_ORDER: TabKey[] = ['profile', 'appearance', 'music', 'socials', 'stories', 'inbox', 'settings']
+const TAB_POSITIONS: Partial<Record<TabKey, number>> = {
+  inbox: 1,
+  socials: 2,
+  appearance: 3,
+  settings: 4,
+}
 
 const TAB_META: Record<TabKey, { title: string; description: string }> = {
   profile: { title: 'your profile', description: 'the face and words people see first.' },
-  appearance: { title: 'appearance', description: 'colors, motion and the space around you.' },
-  music: { title: 'music', description: 'the song that starts when someone arrives.' },
+  appearance: { title: 'appearance', description: 'colors, motion, and the song that plays.' },
   socials: { title: 'elsewhere', description: 'the places you live online, in your order.' },
-  stories: { title: 'stories', description: 'small moments, arranged exactly how you want them.' },
-  inbox: { title: 'inbox', description: 'notes people left when you were not looking.' },
+  inbox: { title: 'inbox', description: 'notes and stories people left behind.' },
   settings: { title: 'settings', description: 'the quiet controls behind the scenes.' },
 }
 
@@ -89,7 +90,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
   const { data } = useStore()
   const [tab, setTab] = useState<TabKey>('profile')
   const meta = TAB_META[tab]
-  const position = TAB_ORDER.indexOf(tab) + 1
+  const position = TAB_POSITIONS[tab]
   const unread = data.messages.length + data.confessions.length
 
   return (
@@ -116,16 +117,14 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             </p>
           </div>
           <span className="hidden shrink-0 rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-[var(--studio-muted)] sm:block">
-            {String(position).padStart(2, '0')} / {String(TAB_ORDER.length).padStart(2, '0')}
+            {position ? `${String(position).padStart(2, '0')} / 04` : 'menu'}
           </span>
         </header>
 
         <div key={tab} className="animate-rise">
           {tab === 'profile' && <ProfileTab />}
           {tab === 'appearance' && <AppearanceTab />}
-          {tab === 'music' && <MusicTab />}
           {tab === 'socials' && <SocialsTab />}
-          {tab === 'stories' && <StoriesTab />}
           {tab === 'inbox' && <InboxTab />}
           {tab === 'settings' && <SettingsTab />}
         </div>
