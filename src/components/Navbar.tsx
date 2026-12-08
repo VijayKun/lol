@@ -1,17 +1,15 @@
-import { Bell, ChevronDown, LogOut, MessageCircle, Settings, User } from 'lucide-react'
+import { Bell, ChevronDown, LayoutGrid, LogOut, User } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store'
 import type { TabKey } from './BottomNav'
 import { LogoText, LogoMark } from './Logo'
 
 export function Navbar({
-  activeTab,
   onTabChange,
   onLogout,
   profilePicture,
   initials,
 }: {
-  activeTab: TabKey
   onTabChange: (tab: TabKey) => void
   onLogout: () => void
   profilePicture?: string
@@ -55,12 +53,13 @@ export function Navbar({
           <span className="studio-display text-[17px] text-[var(--studio-ink)] sm:hidden">studio</span>
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          {/* Notification Bell - navigates to inbox */}
           <button
             type="button"
             onClick={() => go('inbox')}
-            className="relative grid h-9 w-9 place-items-center rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] text-[var(--studio-ink)] transition hover:border-[var(--studio-line-strong)]"
-            aria-label={`Inbox${unread > 0 ? ` (${unread})` : ''}`}
+            className="relative grid h-9 w-9 place-items-center rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] text-[var(--studio-ink)] transition hover:border-[var(--studio-line-strong)] hover:bg-[var(--studio-panel-strong)]"
+            aria-label={`Inbox${unread > 0 ? ` (${unread} unread)` : ''}`}
           >
             <Bell className="h-[18px] w-[18px]" strokeWidth={1.7} />
             {unread > 0 && (
@@ -70,18 +69,19 @@ export function Navbar({
             )}
           </button>
 
+          {/* User Menu Dropdown */}
           <div ref={menuRef} className="relative">
             <button
               type="button"
               onClick={() => setShowUserMenu((value) => !value)}
-              className="flex items-center gap-2 rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] py-1 pl-1 pr-2.5 text-[var(--studio-ink)] transition hover:border-[var(--studio-line-strong)]"
+              className="flex items-center gap-2 rounded-full border border-[var(--studio-line)] bg-[var(--studio-panel)] py-1 pl-1.5 pr-2.5 text-[var(--studio-ink)] transition hover:border-[var(--studio-line-strong)] hover:bg-[var(--studio-panel-strong)]"
               aria-label="User menu"
               aria-expanded={showUserMenu}
             >
               {profilePicture ? (
-                <img src={profilePicture} alt="" className="h-7 w-7 rounded-full object-cover" />
+                <img src={profilePicture} alt="" className="h-7 w-7 rounded-full object-cover ring-2 ring-[var(--studio-line)]" />
               ) : (
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-[color-mix(in_srgb,var(--studio-accent)_18%,transparent)] text-[12px] font-medium text-[var(--studio-accent)]">
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-[#f09433] via-[#e6683c] to-[#bc1888] text-[12px] font-semibold text-white">
                   {initials || 'U'}
                 </span>
               )}
@@ -89,47 +89,42 @@ export function Navbar({
             </button>
 
             {showUserMenu && (
-              <div className="absolute right-0 mt-2 w-52 rounded-[18px] border border-[var(--studio-line)] bg-[var(--studio-panel-strong)] p-2 shadow-xl backdrop-blur-xl">
+              <div className="absolute right-0 mt-2 w-48 rounded-[16px] border border-[var(--studio-line)] bg-[var(--studio-panel-strong)] p-1.5 shadow-xl backdrop-blur-xl animate-fade-in">
                 <span
                   aria-hidden="true"
-                  className="absolute -top-1.5 right-5 h-3 w-3 rotate-45 border-l border-t border-[var(--studio-line)] bg-[var(--studio-panel-strong)]"
+                  className="absolute -top-1.5 right-4 h-3 w-3 rotate-45 border-l border-t border-[var(--studio-line)] bg-[var(--studio-panel-strong)]"
                 />
-                <div className="px-3 pt-1 pb-2 text-[9px] uppercase tracking-[0.18em] text-[var(--studio-muted)]">
-                  {activeTab} / quick jumps
-                </div>
-                <button
-                  type="button"
-                  onClick={() => go('inbox')}
-                  className="mb-1 flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] text-[var(--studio-ink)] transition hover:bg-[var(--studio-panel)]"
-                >
-                  <MessageCircle className="h-4 w-4 text-[var(--studio-muted)]" />
-                  <span className="flex-1">New messages</span>
-                  <span className="text-[11px] text-[var(--studio-muted)]">{unread}</span>
-                </button>
+                
+                {/* Profile Link */}
                 <button
                   type="button"
                   onClick={() => go('profile')}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] text-[var(--studio-ink)] transition hover:bg-[var(--studio-panel)]"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[13px] text-[var(--studio-ink)] transition hover:bg-[var(--studio-panel)]"
                 >
                   <User className="h-4 w-4 text-[var(--studio-muted)]" />
-                  Profile
+                  <span>Profile</span>
                 </button>
+
+                {/* Templates Link */}
                 <button
                   type="button"
-                  onClick={() => go('settings')}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] text-[var(--studio-ink)] transition hover:bg-[var(--studio-panel)]"
+                  onClick={() => go('appearance')}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[13px] text-[var(--studio-ink)] transition hover:bg-[var(--studio-panel)]"
                 >
-                  <Settings className="h-4 w-4 text-[var(--studio-muted)]" />
-                  Settings
+                  <LayoutGrid className="h-4 w-4 text-[var(--studio-muted)]" />
+                  <span>Templates</span>
                 </button>
-                <hr className="my-1 border-[var(--studio-line)]" />
+
+                <hr className="my-1.5 border-[var(--studio-line)]" />
+
+                {/* Logout */}
                 <button
                   type="button"
                   onClick={() => {
                     setShowUserMenu(false)
                     onLogout()
                   }}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] text-[var(--studio-danger)] transition hover:bg-[var(--studio-panel)]"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[13px] text-[var(--studio-danger)] transition hover:bg-[var(--studio-panel)]"
                 >
                   <LogOut className="h-4 w-4" />
                   Logout

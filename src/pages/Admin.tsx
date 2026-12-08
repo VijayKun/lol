@@ -123,7 +123,6 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
   return (
     <div className="studio relative min-h-svh overflow-x-hidden bg-[var(--studio-bg)] text-[var(--studio-ink)]">
       <Navbar
-        activeTab={tab}
         onTabChange={setTab}
         onLogout={onLogout}
         profilePicture={data.profile.avatarUrl || undefined}
