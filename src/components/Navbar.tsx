@@ -1,4 +1,4 @@
-import { Bell, ChevronDown, LayoutGrid, LogOut, User } from 'lucide-react'
+import { Bell, ChevronDown, LogOut, User } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store'
 import type { TabKey } from './BottomNav'
@@ -103,16 +103,6 @@ export function Navbar({
                 >
                   <User className="h-4 w-4 text-[var(--studio-muted)]" />
                   <span>Profile</span>
-                </button>
-
-                {/* Templates Link */}
-                <button
-                  type="button"
-                  onClick={() => go('templates')}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[13px] text-[var(--studio-ink)] transition hover:bg-[var(--studio-panel)]"
-                >
-                  <LayoutGrid className="h-4 w-4 text-[var(--studio-muted)]" />
-                  <span>Templates</span>
                 </button>
 
                 <hr className="my-1.5 border-[var(--studio-line)]" />

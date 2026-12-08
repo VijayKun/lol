@@ -1,7 +1,7 @@
-import { Eye, Link2, LayoutGrid, MessageCircle, Palette, Settings } from 'lucide-react'
+import { Eye, Link2, MessageCircle, Palette, Settings } from 'lucide-react'
 import { cn } from '../lib/utils'
 
-export type TabKey = 'profile' | 'appearance' | 'socials' | 'inbox' | 'settings' | 'templates'
+export type TabKey = 'profile' | 'appearance' | 'socials' | 'inbox' | 'settings'
 
 type NavItem = {
   key: Exclude<TabKey, 'profile'>
@@ -16,7 +16,6 @@ const LEFT_ITEMS: NavItem[] = [
 
 const RIGHT_ITEMS: NavItem[] = [
   { key: 'appearance', label: 'customize', icon: Palette },
-  { key: 'templates', label: 'templates', icon: LayoutGrid },
   { key: 'settings', label: 'settings', icon: Settings },
 ]
 
