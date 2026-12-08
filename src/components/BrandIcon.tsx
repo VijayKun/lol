@@ -151,6 +151,72 @@ export function BrandIcon({ icon, className = 'h-5 w-5', mono = false }: BrandIc
     )
   }
 
+  if (icon === 'discord') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+        <path d="M19.5 5.3A17 17 0 0 0 15.4 4l-.5 1a15 15 0 0 1 3.9 1.3A13 13 0 0 0 12 5c-1.3 0-2.6.2-3.8.6A15 15 0 0 1 12 4l-.5-1A17 17 0 0 0 7.5 5.3C4.8 8.7 4 12 4.3 15.3a17 17 0 0 0 5.2 2.6l1-1.7a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 9.6 0l.4.3a11 11 0 0 1-1.7.8l1 1.7a17 17 0 0 0 5.2-2.6c.4-3.9-.6-7.2-2.2-10ZM9.3 14.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm5.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z" />
+      </svg>
+    )
+  }
+
+  if (icon === 'paypal') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+        <path d="M7.5 20 9 4h6.2c3.3 0 5.2 1.6 4.7 4.4-.4 3-2.8 4.7-6.2 4.7h-2.6l-.9 6.9H7.5Zm4-7h1.8c1.6 0 2.7-.7 2.9-2 .2-1.2-.6-1.9-2.2-1.9h-1.7l-.8 3.9Z" />
+      </svg>
+    )
+  }
+
+  if (icon === 'roblox') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+        <rect x="4.2" y="4.2" width="15.6" height="15.6" rx="2" transform="rotate(-12 12 12)" />
+        <path d="m9.5 10 5-1.2M8.8 14l5-1.2" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    )
+  }
+
+  if (icon === 'steam') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" />
+        <circle cx="15" cy="9" r="3.2" />
+        <path d="M5.2 17.4c2.6-1 4.7-2.6 6.3-4.9" strokeLinecap="round" />
+        <circle cx="6.6" cy="17.8" r="1.8" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  }
+
+  if (icon === 'patreon') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" />
+        <rect x="9.2" y="6.5" width="2.6" height="11" rx="1.3" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  }
+
+  if (icon === 'email') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2.8" y="5" width="18.4" height="14" rx="2.5" />
+        <path d="m3.5 7 8.5 6 8.5-6" />
+      </svg>
+    )
+  }
+
+  if (icon === 'figma') {
+    return (
+      <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+        <circle cx="9" cy="5" r="3" />
+        <circle cx="15" cy="5" r="3" />
+        <circle cx="9" cy="12" r="3" />
+        <circle cx="15" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="2" />
+        <circle cx="9" cy="19" r="3" />
+      </svg>
+    )
+  }
+
   const monograms: Partial<Record<SocialIcon, string>> = {
     messenger: 'M',
     vimeo: 'v',

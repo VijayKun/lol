@@ -13,7 +13,9 @@ export function InteractionSection() {
   const { data } = useStore()
   const [panel, setPanel] = useState<Panel>(null)
 
-  const socialLinks = data.socials.filter((social) => social.url && social.url !== 'https://')
+  const socialLinks = data.socials.filter(
+    (social) => social.visible !== false && social.url && social.url !== 'https://',
+  )
   const showSocials = data.features.elsewhere && socialLinks.length > 0
   const showConfession = data.features.confessions
 
@@ -59,22 +61,32 @@ export function InteractionSection() {
 
         {showSocials && (
           <div className="flex flex-wrap items-center justify-center gap-2.5">
-            {socialLinks.map((social) => (
-              <a
-                key={social.id}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                title={social.label}
-className={cn(
-                  'grid h-12 w-12 place-items-center rounded-full border border-ink/30 bg-gradient-to-br text-bg backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:scale-110 hover:brightness-110 active:scale-95',
-                  socialTile(social.icon),
-                )}
-              >
-                <BrandIcon icon={social.icon} mono className="h-5 w-5" />
-              </a>
-            ))}
+            {socialLinks.map((social) =>
+              social.mode === 'text' ? (
+                <span
+                  key={social.id}
+                  title={social.label}
+                  className="rounded-full border border-ink/20 bg-surface/70 px-3.5 py-2 text-[12px] text-ink backdrop-blur-xl"
+                >
+                  {social.url}
+                </span>
+              ) : (
+                <a
+                  key={social.id}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                  className={cn(
+                    'grid h-12 w-12 place-items-center rounded-full border border-ink/30 bg-gradient-to-br text-bg backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:scale-110 hover:brightness-110 active:scale-95',
+                    socialTile(social.icon),
+                  )}
+                >
+                  <BrandIcon icon={social.icon} mono className="h-5 w-5" />
+                </a>
+              ),
+            )}
           </div>
         )}
       </div>

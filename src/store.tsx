@@ -41,7 +41,13 @@ function mergeData(raw: unknown): SiteData {
     profile: { ...defaultData.profile, ...(value.profile ?? {}) },
     background: { ...defaultData.background, ...(value.background ?? {}) },
     track: { ...defaultData.track, ...(value.track ?? {}) },
-    socials: Array.isArray(value.socials) ? value.socials : defaultData.socials,
+    socials: Array.isArray(value.socials)
+      ? value.socials.map((social) => ({
+          ...social,
+          visible: social.visible !== false,
+          mode: social.mode === 'text' ? 'text' : 'link',
+        }))
+      : defaultData.socials,
     stories: Array.isArray(value.stories) ? value.stories : defaultData.stories,
     confessions: Array.isArray(value.confessions) ? value.confessions : defaultData.confessions,
     messages: Array.isArray(value.messages) ? value.messages : defaultData.messages,
@@ -148,9 +154,11 @@ export interface StoreValue {
   updateFeatures: (patch: Partial<Features>) => void
   setTrack: (patch: Partial<Track>) => void
   addSocial: () => void
+  addSocialLink: (link: Omit<SocialLink, 'id'>) => void
   updateSocial: (id: string, patch: Partial<SocialLink>) => void
   removeSocial: (id: string) => void
   moveSocial: (id: string, direction: -1 | 1) => void
+  reorderSocial: (id: string, targetId: string) => void
   addStory: (story: NewStory) => Promise<void>
   updateStory: (id: string, patch: Partial<Story>) => void
   removeStory: (id: string) => Promise<void>
@@ -228,6 +236,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       socials: [...current.socials, { id: uid(), label: 'New link', url: 'https://', icon: 'link' }],
     }))
 
+  const addSocialLink = (link: Omit<SocialLink, 'id'>) =>
+    setData((current) => ({
+      ...current,
+      socials: [...current.socials, { ...link, id: uid() }],
+    }))
+
   const updateSocial = (id: string, patch: Partial<SocialLink>) =>
     setData((current) => ({
       ...current,
@@ -242,6 +256,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const index = current.socials.findIndex((item) => item.id === id)
       if (index < 0) return current
       return { ...current, socials: moveItem(current.socials, index, direction) }
+    })
+
+  const reorderSocial = (id: string, targetId: string) =>
+    setData((current) => {
+      const from = current.socials.findIndex((item) => item.id === id)
+      const to = current.socials.findIndex((item) => item.id === targetId)
+      if (from < 0 || to < 0 || from === to) return current
+      const socials = [...current.socials]
+      const [item] = socials.splice(from, 1)
+      socials.splice(to, 0, item)
+      return { ...current, socials }
     })
 
   const addStory = async (story: NewStory) => {
@@ -310,9 +335,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     updateFeatures,
     setTrack,
     addSocial,
+    addSocialLink,
     updateSocial,
     removeSocial,
     moveSocial,
+    reorderSocial,
     addStory,
     updateStory,
     removeStory,

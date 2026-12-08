@@ -93,6 +93,20 @@ export function socialTile(icon: SocialIcon): string {
       return 'from-[#ffb35c]/95 to-[#ff5500]/95 shadow-[0_16px_36px_-14px_rgba(255,85,0,0.8)]'
     case 'behance':
       return 'from-[#6ca8ff]/95 to-[#1769ff]/95 shadow-[0_16px_36px_-14px_rgba(23,105,255,0.8)]'
+    case 'discord':
+      return 'from-[#7b8cff]/95 to-[#5865f2]/95 shadow-[0_16px_36px_-14px_rgba(88,101,242,0.8)]'
+    case 'paypal':
+      return 'from-[#7fd0ff]/95 to-[#003087]/95 shadow-[0_16px_36px_-14px_rgba(0,48,135,0.8)]'
+    case 'roblox':
+      return 'from-[#5f6062]/95 to-[#111214]/95 shadow-[0_16px_36px_-16px_rgba(0,0,0,0.9)]'
+    case 'steam':
+      return 'from-[#8f9aa6]/95 to-[#1b2838]/95 shadow-[0_16px_36px_-16px_rgba(0,0,0,0.9)]'
+    case 'patreon':
+      return 'from-[#ffb26b]/95 to-[#ff424d]/95 shadow-[0_16px_36px_-14px_rgba(255,66,77,0.8)]'
+    case 'email':
+      return 'from-[#8f8f8f]/95 to-[#3f3f46]/95 shadow-[0_16px_36px_-16px_rgba(0,0,0,0.8)]'
+    case 'figma':
+      return 'from-[#ff8a80]/95 via-[#a259ff]/95 to-[#1abcfe]/95 shadow-[0_16px_36px_-14px_rgba(162,89,255,0.8)]'
     default:
       return 'from-[#cec4e3]/90 to-[#93aec4]/90 shadow-[0_16px_36px_-14px_rgba(147,174,196,0.8)]'
   }

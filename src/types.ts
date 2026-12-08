@@ -26,6 +26,13 @@ export type SocialIcon =
   | 'telegram'
   | 'soundcloud'
   | 'behance'
+  | 'discord'
+  | 'paypal'
+  | 'roblox'
+  | 'steam'
+  | 'patreon'
+  | 'email'
+  | 'figma'
   | 'link'
 
 export interface Profile {
@@ -52,6 +59,8 @@ export interface SocialLink {
   label: string
   url: string
   icon: SocialIcon
+  visible?: boolean
+  mode?: 'link' | 'text'
 }
 
 export interface Track {

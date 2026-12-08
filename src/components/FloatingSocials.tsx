@@ -6,7 +6,9 @@ import { BrandIcon } from './BrandIcon'
 export function FloatingSocials() {
   const { data } = useStore()
 
-  const links = data.socials.filter((social) => social.url && social.url !== 'https://')
+  const links = data.socials.filter(
+    (social) => social.visible !== false && social.mode !== 'text' && social.url && social.url !== 'https://',
+  )
   if (!data.features.elsewhere || links.length === 0) return null
 
   const chipClass =
