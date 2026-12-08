@@ -134,7 +134,7 @@ export function MusicTab() {
         </div>
       </Field>
 
-      {error && <p className="text-[11px] text-[var(--studio-spark-b)]">{error}</p>}
+      {error && <p className="text-[11px] text-[var(--studio-danger)]">{error}</p>}
 
       <div className="flex flex-wrap items-center gap-2 pt-1">
         <button type="button" onClick={publish} className="btn-primary">

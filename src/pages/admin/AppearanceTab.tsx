@@ -133,7 +133,7 @@ export function AppearanceTab() {
         </span>
       </div>
 
-      {error && <p className="text-[13px] text-[#e08578]">{error}</p>}
+      {error && <p className="text-[13px] text-[var(--studio-danger)]">{error}</p>}
 
       <div className="grid grid-cols-3 gap-2">
         {TYPES.map((type) => (

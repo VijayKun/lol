@@ -86,6 +86,10 @@
   --studio-accent: #5b3df0;
   --studio-accent-ink: #ffffff;
   --studio-shadow: rgba(75, 55, 28, 0.15);
+  --studio-spark-a: rgba(91, 61, 240, 0.5);
+  --studio-spark-b: rgba(244, 145, 196, 0.5);
+  --studio-glow-b: rgba(127, 219, 184, 0.3);
+  --studio-danger: #b4574a;
   --c-bg: var(--studio-bg);
   --c-surface: var(--studio-panel);
   --c-surface-2: var(--studio-panel-strong);
@@ -111,6 +115,10 @@
   --studio-accent: #d8ff72;
   --studio-accent-ink: #111309;
   --studio-shadow: rgba(0, 0, 0, 0.5);
+  --studio-spark-a: rgba(216, 255, 114, 0.45);
+  --studio-spark-b: rgba(244, 145, 196, 0.4);
+  --studio-glow-b: rgba(127, 219, 184, 0.2);
+  --studio-danger: #ff9b8e;
 }
 
 @media (min-width: 640px) {
@@ -284,6 +292,14 @@
   .studio-header {
     border-color: var(--studio-line);
     background: color-mix(in srgb, var(--studio-bg) 65%, transparent);
+  }
+
+  .studio-nav {
+    border-top: 1px solid var(--studio-line);
+    background: color-mix(in srgb, var(--studio-bg) 88%, transparent);
+    box-shadow: 0 -16px 40px -30px var(--studio-shadow);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
   }
 
   .studio-tab {

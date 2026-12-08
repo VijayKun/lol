@@ -115,7 +115,7 @@ export function StoriesTab() {
             busy={busy}
             onFile={add}
           />
-          {error && <span className="text-[11px] text-[#b4574a]">{error}</span>}
+          {error && <span className="text-[11px] text-[var(--studio-danger)]">{error}</span>}
         </div>
       </div>
 

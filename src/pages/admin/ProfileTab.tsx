@@ -53,7 +53,7 @@ export function ProfileTab() {
           </div>
         </div>
 
-        {error && <p className="text-[13px] text-[var(--studio-spark-b)]">{error}</p>}
+        {error && <p className="text-[13px] text-[var(--studio-danger)]">{error}</p>}
 
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <Field label="name">
@@ -93,7 +93,7 @@ export function ProfileTab() {
         <button
           type="button"
           onClick={() => setShowPreview(!showPreview)}
-          className="mb-4 flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-ink text-[13px] transition hover:bg-surface-strong"
+          className="mb-4 flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-ink text-[13px] transition hover:bg-[var(--studio-panel-strong)]"
         >
           <Eye className="h-4 w-4" />
           <span>{showPreview ? 'hide' : 'show'}</span>
@@ -107,7 +107,7 @@ export function ProfileTab() {
               title="View your public profile"
             >
               <div className="flex items-center gap-4">
-                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-line bg-surface-strong">
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-line bg-[var(--studio-panel-strong)]">
                   {avatar.src && <img src={avatar.src} alt="" className="h-full w-full object-cover" />}
                 </div>
                 <div>
@@ -132,7 +132,7 @@ export function ProfileTab() {
                           href={url} 
                           target="_blank" 
                           rel="noopener noreferrer noreferrer nofollow noopener noreferrer"
-                          className="ml-1 underline text-c-accent hover:text-ink"
+                          className="ml-1 underline text-[var(--studio-accent)] hover:text-ink"
                         >
                           {url}
                         </a>
