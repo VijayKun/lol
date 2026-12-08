@@ -63,14 +63,6 @@ async function initSchema() {
         created_at timestamptz NOT NULL DEFAULT now()
       )
     `)
-    await client.query(`
-      INSERT INTO stories (id, title, thumbnail_url, media_url, media_type, position) VALUES
-        ('story-morning', 'morning light', '/sample/story-1.svg', '/sample/story-1.svg', 'image', 0),
-        ('story-street', 'quiet street', '/sample/story-2.svg', '/sample/story-2.svg', 'image', 1),
-        ('story-sunday', 'slow sunday', '/sample/story-3.svg', '/sample/story-3.svg', 'image', 2),
-        ('story-blue', 'blue hour', '/sample/story-4.svg', '/sample/story-4.svg', 'image', 3)
-      ON CONFLICT (id) DO NOTHING
-    `)
     await client.query(
       `
       INSERT INTO confessions (id, text, category) VALUES

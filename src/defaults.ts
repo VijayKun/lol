@@ -37,40 +37,7 @@ socials: [
     { id: 'social-threads', label: 'Threads', url: 'https://www.threads.com/@v1jayys', icon: 'threads' },
     { id: 'social-pinterest', label: 'Pinterest', url: 'https://pin.it/2D7lC6Kup', icon: 'pinterest' },
   ],
-  stories: [
-    {
-      id: 'story-morning',
-      title: 'morning light',
-      thumbnailUrl: '/sample/story-1.svg',
-      mediaUrl: '/sample/story-1.svg',
-      mediaType: 'image',
-      createdAt: '2026-12-04T08:12:00.000Z',
-    },
-    {
-      id: 'story-street',
-      title: 'quiet street',
-      thumbnailUrl: '/sample/story-2.svg',
-      mediaUrl: '/sample/story-2.svg',
-      mediaType: 'image',
-      createdAt: '2026-12-03T19:40:00.000Z',
-    },
-    {
-      id: 'story-sunday',
-      title: 'slow sunday',
-      thumbnailUrl: '/sample/story-3.svg',
-      mediaUrl: '/sample/story-3.svg',
-      mediaType: 'image',
-      createdAt: '2026-12-01T11:05:00.000Z',
-    },
-    {
-      id: 'story-blue',
-      title: 'blue hour',
-      thumbnailUrl: '/sample/story-4.svg',
-      mediaUrl: '/sample/story-4.svg',
-      mediaType: 'image',
-      createdAt: '2026-11-29T18:22:00.000Z',
-    },
-  ],
+  stories: [],
   confessions: [
     {
       id: 'confession-1',

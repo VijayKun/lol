@@ -21,13 +21,6 @@ CREATE TABLE IF NOT EXISTS stories (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 
-INSERT INTO stories (id, title, thumbnail_url, media_url, media_type, position) VALUES
-  ('story-morning', 'morning light', '/sample/story-1.svg', '/sample/story-1.svg', 'image', 0),
-  ('story-street', 'quiet street', '/sample/story-2.svg', '/sample/story-2.svg', 'image', 1),
-  ('story-sunday', 'slow sunday', '/sample/story-3.svg', '/sample/story-3.svg', 'image', 2),
-  ('story-blue', 'blue hour', '/sample/story-4.svg', '/sample/story-4.svg', 'image', 3)
-ON CONFLICT (id) DO NOTHING;
-
 INSERT INTO confessions (id, text, category) VALUES
   ('confession-1', 'i still replay that one conversation. you probably don''t even remember it.', 'secret'),
   ('confession-2', 'this site feels like a deep breath. thank you for making it.', 'compliment')
