@@ -298,29 +298,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }
 
   const addConfession = async (text: string) => {
-    const trimmed = text.trim()
-    const newConfession = {
-      id: uid(),
-      text: trimmed,
-      createdAt: new Date().toISOString(),
-    }
-    setData((current) => ({ ...current, confessions: [newConfession, ...current.confessions] }))
-    try {
-      const items = await submitConfession(trimmed)
-      setData((current) => ({ ...current, confessions: items }))
-    } catch {
-      // API failed — keep local confession, will retry on next load
-    }
+    const items = await submitConfession(text.trim())
+    setData((current) => ({ ...current, confessions: items }))
   }
 
   const removeConfession = async (id: string) => {
-    setData((current) => ({ ...current, confessions: current.confessions.filter((c) => c.id !== id) }))
-    try {
-      const items = await deleteConfession(id)
-      setData((current) => ({ ...current, confessions: items }))
-    } catch {
-      // API failed — local removal already done
-    }
+    const items = await deleteConfession(id)
+    setData((current) => ({ ...current, confessions: items }))
   }
 
 
