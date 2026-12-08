@@ -34,14 +34,14 @@ function FeatureToggle({
   onChange: (value: boolean) => void
 }) {
   return (
-    <div className="studio-row flex items-center justify-between gap-4">
+    <div className="studio-row flex items-center justify-between gap-3 py-1">
       <div className="flex items-center gap-3 min-w-0 flex-1">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--studio-panel)] text-[var(--studio-accent)] border border-[var(--studio-line)]">
-          <Icon className="h-5 w-5" strokeWidth={1.8} />
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[var(--studio-panel)] text-[var(--studio-accent)] border border-[var(--studio-line)]">
+          <Icon className="h-4 w-4" strokeWidth={1.8} />
         </span>
         <div className="min-w-0">
-          <p className="text-[14px] font-medium text-[var(--studio-ink)] truncate">{label}</p>
-          <p className="mt-0.5 text-[12px] text-[var(--studio-muted)] truncate">{description}</p>
+          <p className="text-[13px] font-medium text-[var(--studio-ink)] truncate">{label}</p>
+          <p className="text-[11px] text-[var(--studio-muted)] truncate">{description}</p>
         </div>
       </div>
       <button
@@ -53,8 +53,8 @@ function FeatureToggle({
         style={{
           position: 'relative',
           display: 'block',
-          width: 52,
-          height: 30,
+          width: 44,
+          height: 26,
           padding: 0,
           border: 0,
           borderRadius: 999,
@@ -65,15 +65,14 @@ function FeatureToggle({
         <span
           style={{
             position: 'absolute',
-            top: 3,
-            left: checked ? 25 : 3,
-            width: 24,
-            height: 24,
+            top: 2,
+            left: checked ? 20 : 2,
+            width: 22,
+            height: 22,
             borderRadius: '50%',
             background: '#ffffff',
             boxShadow: '0 2px 6px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.1)',
-            transform: checked ? 'translateX(0)' : 'translateX(0)',
-            transition: 'left 0.22s cubic-bezier(0.4, 0, 0.2, 1), transform 0.22s cubic-bezier(0.4, 0, 0.2, 1)',
+            transition: 'left 0.22s cubic-bezier(0.4, 0, 0.2, 1)',
           }}
         >
           {checked && (
@@ -88,7 +87,7 @@ function FeatureToggle({
                 justifyContent: 'center',
               }}
             >
-              <ToggleRight className="h-4 w-4 text-[var(--studio-accent)]" />
+              <ToggleRight className="h-3.5 w-3.5 text-[var(--studio-accent)]" />
             </span>
           )}
           {!checked && (
@@ -103,7 +102,7 @@ function FeatureToggle({
                 justifyContent: 'center',
               }}
             >
-              <ToggleLeft className="h-4 w-4 text-[var(--studio-muted)]" />
+              <ToggleLeft className="h-3.5 w-3.5 text-[var(--studio-muted)]" />
             </span>
           )}
         </span>
@@ -127,28 +126,30 @@ function ThemeButton({
       type="button"
       onClick={onClick}
       className={cn(
-        'flex flex-col items-center justify-center gap-2.5 min-h-[96px] rounded-[18px] border p-4 transition-all duration-200',
+        'flex items-center justify-center gap-3 min-h-12 rounded-[14px] border px-4 py-2 transition-all duration-200',
         active
-          ? 'border-[var(--studio-accent)] bg-[color-mix(in_srgb,var(--studio-accent)_12%,transparent)] shadow-[0_0_0_1px_var(--studio-accent),0_8px_24px_-8px_var(--studio-accent)]'
+          ? 'border-[var(--studio-accent)] bg-[color-mix(in_srgb,var(--studio-accent)_10%,transparent)]'
           : 'border-[var(--studio-line)] bg-[var(--studio-panel)] hover:border-[var(--studio-line-strong)] hover:bg-[var(--studio-panel-strong)]',
       )}
     >
       <div
         className={cn(
-          'grid h-12 w-12 place-items-center rounded-xl transition-colors',
+          'grid h-9 w-9 shrink-0 place-items-center rounded-lg transition-colors',
           active
             ? 'bg-[var(--studio-accent)] text-[var(--studio-accent-ink)]'
             : 'bg-[var(--studio-bg)] text-[var(--studio-muted)]',
         )}
       >
-        <Icon className="h-6 w-6" strokeWidth={1.8} />
+        <Icon className="h-5 w-5" strokeWidth={1.8} />
       </div>
-      <span className={cn('text-[13px] font-medium', active ? 'text-[var(--studio-accent)]' : 'text-[var(--studio-ink)]')}>
-        {theme}
-      </span>
-      <span className={cn('text-[10px] uppercase tracking-[0.14em]', active ? 'text-[var(--studio-accent)]' : 'text-[var(--studio-muted)]')}>
-        {active ? 'active' : 'inactive'}
-      </span>
+      <div className="text-left">
+        <span className={cn('text-[14px] font-medium', active ? 'text-[var(--studio-accent)]' : 'text-[var(--studio-ink)]')}>
+          {theme}
+        </span>
+        <span className={cn('text-[10px] uppercase tracking-[0.14em]', active ? 'text-[var(--studio-accent)]' : 'text-[var(--studio-muted)]')}>
+          {active ? 'active' : 'inactive'}
+        </span>
+      </div>
     </button>
   )
 }
@@ -171,11 +172,11 @@ export function SettingsTab() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       {/* Stats Row */}
       <div className="grid grid-cols-3 gap-2">
         <StatTile
-          label="features on"
+          label="features"
           value={`${Object.values(data.features).filter(Boolean).length}/4`}
           icon={LayoutGrid}
         />
@@ -186,7 +187,7 @@ export function SettingsTab() {
         />
         <StatTile
           label="api token"
-          value={token ? 'configured' : 'missing'}
+          value={token ? 'set' : 'unset'}
           icon={KeyRound}
         />
       </div>
@@ -198,7 +199,7 @@ export function SettingsTab() {
         title="features"
         description="toggle what visitors see on your site."
       >
-        <div className="studio-inset space-y-0">
+        <div className="studio-inset space-y-1">
           <FeatureToggle
             icon={BookOpen}
             label="Stories"
