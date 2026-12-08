@@ -64,7 +64,7 @@ const server = http.createServer(async (req, res) => {
     const type = TYPES[path.extname(file)] ?? 'application/octet-stream'
     const cache = file.startsWith(`${ROOT}${path.sep}assets${path.sep}`)
       ? 'public, max-age=31536000, immutable'
-      : 'public, max-age=3600'
+      : 'no-cache, must-revalidate'
     const range = req.headers.range
 
     if (range) {
