@@ -50,11 +50,18 @@ export async function fetchStories(): Promise<Story[]> {
 }
 
 export async function submitConfession(text: string): Promise<Confession[]> {
+  if (!API_URL) {
+    throw new Error('VITE_VISITOR_API_URL is not configured')
+  }
   const response = await fetch(`${API_URL}/api/confessions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ text }),
   })
+  if (!response.ok) {
+    const errorText = await response.text()
+    throw new Error(`API ${response.status}: ${errorText}`)
+  }
   return (await parse<ListResponse<Confession>>(response)).items
 }
 

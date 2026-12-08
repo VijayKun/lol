@@ -30,8 +30,9 @@ export function ConfessionForm({ open, onClose }: { open: boolean; onClose: () =
       setSent(true)
       setCooldown(true)
       window.setTimeout(() => setCooldown(false), 15000)
-    } catch {
-      setError('that note did not arrive. try again.')
+    } catch (err) {
+      console.error('Confession submit failed:', err)
+      setError(`that note did not arrive. ${err instanceof Error ? err.message : 'try again.'}`)
     } finally {
       setSending(false)
     }
