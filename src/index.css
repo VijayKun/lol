@@ -90,6 +90,8 @@
   --studio-spark-b: rgba(244, 145, 196, 0.5);
   --studio-glow-b: rgba(127, 219, 184, 0.3);
   --studio-danger: #b4574a;
+  --studio-preview: #e8694b;
+  --studio-preview-ink: #fff8f4;
   --c-bg: var(--studio-bg);
   --c-surface: var(--studio-panel);
   --c-surface-2: var(--studio-panel-strong);
@@ -119,6 +121,8 @@
   --studio-spark-b: rgba(244, 145, 196, 0.4);
   --studio-glow-b: rgba(127, 219, 184, 0.2);
   --studio-danger: #ff9b8e;
+  --studio-preview: #ff9c7a;
+  --studio-preview-ink: #2a1209;
 }
 
 @media (min-width: 640px) {

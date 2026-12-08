@@ -93,8 +93,8 @@ export function BottomNav({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Preview the public site"
-            className="-mt-7 grid h-14 w-14 place-items-center rounded-full border-[3px] border-[var(--studio-bg)] bg-[var(--studio-accent)] text-[var(--studio-accent-ink)] transition hover:scale-105 active:scale-95"
-            style={{ boxShadow: '0 10px 24px -8px color-mix(in srgb, var(--studio-accent) 70%, transparent)' }}
+            className="-mt-7 grid h-14 w-14 place-items-center rounded-full border-[3px] border-[var(--studio-bg)] bg-[var(--studio-preview)] text-[var(--studio-preview-ink)] transition hover:scale-105 active:scale-95"
+            style={{ boxShadow: '0 10px 24px -8px color-mix(in srgb, var(--studio-preview) 70%, transparent)' }}
           >
             <Eye className="h-6 w-6" strokeWidth={1.8} />
           </a>
